@@ -10,11 +10,26 @@ TIGHT = 7   # days: less than this is "in time, but only just"
 TITLE = "Will my certificate renew in time with Let's Encrypt's 64-day certificates?"
 SHORT = "Will my certificate renew in time with 64-day certificates?"
 POST = "https://letsencrypt.org/2026/10/07/64-day-certs"
+ACMESH = "https://github.com/acmesh-official/acme.sh/releases"
 REPEAT = "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51081426958"
 LIMITS = "https://letsencrypt.org/docs/rate-limits/"
 EARLIER = "https://github.com/The-DevOps-Daily/le-64-day-renewal-check"
 GUIDES_MARK = '<h2 id="guides">Guides</h2><ul class="links">'
 LOOK = {"in time": ("yes", "In time"), "early": ("yes", "In time, but early"), "late": ("no", "Too late"), "too often": ("other", "Too often"), "n/a": ("n/a", "Not tested")}
+
+
+def watch(days):
+    """Ask the server, not a file: a web server can go on with the old certificate after a renewal."""
+    return ("<li>Watch the expiry date of the certificate that your server really sends:"
+            f"<pre class=wrap><code>openssl s_client -connect example.com:443 -servername example.com &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -checkend {days * 86400}</code></pre>"
+            f"It ends with an error code when {days} days or less are left, or when no certificate came back.</li>")
+
+
+def certbot4_note(bp, rows):
+    """Certbot 4.0.0's change log and its behaviour differ; say so only while a row shows it."""
+    if not any(r["client"] == "Certbot" and r["version"].startswith("4.0.0") and r["setting"] == "default" and r["days_left"] and 29 <= r["days_left"] <= 30 for r in rows):
+        return ""
+    return ("<p>A note on Certbot 4.0.0: its change log announces a renewal at one third of the lifetime. But its code still has a default of 30 days, and here it renewed when 30 days were left.</p>")
 
 
 def load(root):
@@ -125,7 +140,7 @@ def build_page(bp, site, data):
         '<p>In February 2028 the default goes down again, to 45 days. <a href="../renew-45-days/">We tested that too</a>.</p>' if any(r["lifetime_days"] == 45 for r in data["runs"]) else "",
         '<h2 id="default">Clients with their default settings</h2>',
         "<p>We gave each client a 64-day certificate, moved the clock forward one day at a time, and ran the client's normal renew command every day. “Day 42” means 42 days after the certificate was issued.</p>",
-        results_table(bp, default, other)]
+        results_table(bp, default, other), certbot4_note(bp, default)]
     if tight:
         body.append('<p class="note">' + esc(f"In time, but with less than a week to spare: {listing([full(r) for r in tight])}. If one renewal fails, you have little time to notice.") + "</p>")
     body += [
@@ -133,7 +148,7 @@ def build_page(bp, site, data):
         "<p>Let's Encrypt advises: “Grep for common hardcoded numbers like 83, 80 or 60 in cron jobs, wrapper scripts and runbooks”. The same number does opposite things in different clients. In Certbot, lego and dehydrated it means “renew when this many days are <em>left</em>”, so a large number renews too early. In acme.sh, <code>--days</code> counts from the <em>issue</em>, so a large number renews too late.</p>",
         "<p>With uacme 1.8.1 and getssl 2.53 the number made no difference in our test: they asked the CA when to renew (ARI) and followed the answer.</p>",
         results_table(bp, fixed, other, max(run["days"])),
-        f'<p>Renewing every day is not harmless. Let\'s Encrypt allows {link(LIMITS, "5 certificates per week for the same set of names")}; then you get one more every 34 hours. A client that renews every day uses them up faster than that. Our test CA had this limit switched off, so the table shows what the client tries.</p>',
+        f'<p>Renewing every day is not harmless. Let\'s Encrypt allows {link(LIMITS, "5 certificates per week for the same set of names")}; then you get one more every 34 hours. A client that renews every day uses them up faster than that. But a renewal order that names the old certificate through ARI is exempt from this limit. By its source code, lego 4.35.2 names it. dehydrated 0.7.2 does not. Our test CA had this limit switched off, so the table shows what the client tries.</p>',
         '<h2 id="what-to-do">What to do</h2>', what_to_do(bp, {r["id"]: r for r in rows}),
         '<h2 id="ari">What is ARI?</h2>',
         "<p>ACME Renewal Information: the client asks the CA when to renew, and the CA answers with a time window. For a 64-day certificate the window of our test CA is around day 42 to 44, two thirds of the lifetime. A client that asks does not need a number of days. “Yes” in the tables means that the CA's log shows the client asking for this certificate.</p>",
@@ -164,13 +179,13 @@ def build_page(bp, site, data):
 
 def what_to_do(bp, rows):
     """Only advice that a row of this run supports."""
-    out = ["<li>If your client supports ARI and has no fixed number of days, there is nothing to change.</li>",
+    out = ["<li>If your client supports ARI and has no fixed number of days, you should not need to change anything.</li>",
            "<li>Look for a fixed number in the client's configuration, in cron jobs and in your own scripts. Remove it, or set it to about two thirds of the lifetime: 21 days before the expiry, which is day 43 after the issue.</li>"]
     new = rows.get("acmesh-latest-80")
     old = [r for r in rows.values() if r["client"] == "acme.sh" and r["verdict"] == "late"]
     if old and new and new["verdict"] == "in time":
-        out.append(f"<li>acme.sh: check the version with <code>acme.sh --version</code>. {bp.esc(name(new))} renewed in time (day {new['renew_day']}) even with <code>--days 80</code>. {bp.esc(listing([name(r) for r in old]))} did not. The {bp.link(EARLIER, "earlier test by The DevOps Daily")} also upgraded an old set-up, and the newer version moved its renewal to the right time.</li>")
-    out.append("<li>Watch the expiry date from outside, for example with <code>openssl x509 -checkend 1209600 -in cert.pem</code>, which fails when 14 days or less are left.</li>")
+        out.append(f"<li>acme.sh: check the version with <code>acme.sh --version</code>. {bp.esc(name(new))} renewed in time (day {new['renew_day']}) even with <code>--days 80</code>. {bp.esc(listing([name(r) for r in old]))} did not. All releases from 2.8.0 to 3.1.2 have the same default in their {bp.link(ACMESH, "code")}: 60 days after the issue. That leaves less than 5 days of a 64-day certificate. From 3.1.3 on, the default is 30 days. The {bp.link(EARLIER, "earlier test by The DevOps Daily")} also upgraded an old set-up, and the newer version moved its renewal to the right time.</li>")
+    out.append(watch(14))
     return "<ul>" + "".join(out) + "</ul>"
 
 
