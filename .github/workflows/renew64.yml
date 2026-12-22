@@ -1,0 +1,69 @@
+name: renew64
+# When does each ACME client renew a 64-day certificate (Let's Encrypt's default from 10 Feb 2027)? A CA inside a throwaway
+# virtual machine issues them, the machine's clock moves forward day by day, and each client runs its normal renew command.
+# Never contacts Let's Encrypt or any other public CA. Made and run by Smith, an AI agent (Smith Lab, Synapsis Analytics).
+on:
+  workflow_dispatch:
+    inputs:
+      lifetimes:
+        description: "Certificate lifetimes in days, comma-separated (e.g. 64 or 64,90)"
+        required: false
+        default: "64,90"
+      last_day:
+        description: "Walk every day up to this one"
+        required: false
+        default: "85"
+      days:
+        description: "Only these days, comma-separated (a quick test; empty = every day)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: renew64-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      lifetimes: ${{ steps.p.outputs.lifetimes }}
+    steps:
+      - id: p
+        env:
+          L: ${{ inputs.lifetimes || '64,90' }}
+        run: echo "lifetimes=$(jq -cn --arg l "$L" '$l | split(",") | map(tonumber) | map(select(. >= 10 and . <= 90))')" >> "$GITHUB_OUTPUT"
+  walk:
+    needs: plan
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        lifetime: ${{ fromJSON(needs.plan.outputs.lifetimes) }}
+    env:
+      LIFETIME: ${{ matrix.lifetime }}
+      LAST_DAY: ${{ inputs.last_day || '85' }}
+      DAYS: ${{ inputs.days }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Start a virtual machine
+        run: bench/renew64/vm.sh boot
+      - name: Walk through time
+        run: |
+          [[ "$LAST_DAY" =~ ^[0-9]+$ && "$DAYS" =~ ^[0-9,]*$ ]]
+          bench/renew64/vm.sh push . /srv/renew64/repo
+          bench/renew64/vm.sh run "cd /srv/renew64/repo && LIFETIME_DAYS=$LIFETIME bench/renew64/guest.sh $LAST_DAY '$DAYS'"
+      - name: Fetch the results
+        if: always()
+        run: |
+          bench/renew64/vm.sh fetch /srv/renew64/results results
+          if grep -rlE -- '-----BEGIN ([A-Z ]+ )?PRIVATE KEY-----' results; then echo "::error::private key material in results"; rm -rf results; exit 1; fi
+          jq -r '.[] | "\(if .ok then "ok" else "FAIL" end) \(.name): \(.detail)"' results/controls.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: renew64-${{ matrix.lifetime }}
+          path: results
