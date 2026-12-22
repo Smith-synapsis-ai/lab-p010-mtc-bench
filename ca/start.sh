@@ -69,7 +69,7 @@ echo "::endgroup::"
 if [ "$ca" = boulder ] && command -v ss >/dev/null; then
   for p in 80 443; do
     who="$(sudo ss -Hltnp "sport = :$p" || true)"
-    [ -z "$who" ] || echo "::warning title=MTC test CA::Port $p is in use, so your ACME client cannot listen there: $(tr -s ' ' <<<"$who" | head -n 1)"
+    [ -z "$who" ] || echo "::warning title=MTC test CA::Something already listens on port $p: $(tr -s ' ' <<<"$who" | head -n 1). If your ACME client cannot listen there, let it listen on 64.112.117.1:$p, the address that Boulder connects to."
   done
 fi
 

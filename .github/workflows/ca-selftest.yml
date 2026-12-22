@@ -59,8 +59,8 @@ jobs:
           SUFFIX: ${{ steps.mtc.outputs.domain-suffix }}
         run: |
           run_lego() { sudo ./lego run --server "$DIRECTORY_URL" --accept-tos --path "$PWD/lego-data" --key-type MLDSA44 --profile "$PROFILE" "$@"; }
-          sudo ss -tanp '( sport = :443 or sport = :80 )'
-          run_lego --tls --domains "alpn.$SUFFIX" || { sudo ss -tanp '( sport = :443 or sport = :80 )'; exit 1; }
+          # some ubuntu-24.04 runners have a listener on 127.0.0.2:443, so 0.0.0.0:443 is not always free
+          run_lego --tls --tls.address 64.112.117.1:443 --domains "alpn.$SUFFIX" || { sudo ss -tlnp; exit 1; }
           sudo cat "lego-data/certificates/alpn.$SUFFIX.crt" > alpn.crt && ca/check-mtc.sh alpn.crt
           mkdir webroot && chmod 755 webroot
           docker run -d --name web -p 80:80 -v "$PWD/webroot:/usr/share/nginx/html:ro" nginx:alpine

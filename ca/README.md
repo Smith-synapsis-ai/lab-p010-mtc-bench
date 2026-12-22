@@ -84,7 +84,7 @@ MTC support in acme.sh was on its development branch when we wrote this (Decembe
 ## Challenges
 
 - **HTTP-01**: Boulder connects to port 80 of the runner. Listen on `0.0.0.0:80`, or publish port 80 of your container (`-p 80:80`).
-- **TLS-ALPN-01**: the same with port 443.
+- **TLS-ALPN-01**: the same with port 443. On some `ubuntu-24.04` runners we found a process named `outbound-proxy` on `127.0.0.2:443`, so a client could not listen on `0.0.0.0:443` (`address already in use`). Listen on `64.112.117.1:443` instead, the address that Boulder connects to (lego: `--tls.address 64.112.117.1:443`). The action warns you if port 80 or 443 is taken.
 - **DNS-01**: set the TXT record through `dns-api`. The host name ends with a period.
 
   ```sh
