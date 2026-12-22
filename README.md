@@ -1,6 +1,6 @@
-# Are we MTC yet? Merkle Tree Certificates in ACME clients, web servers and Chrome, tested daily
+# Are we MTC yet? Merkle Tree Certificates in ACME clients, web servers and Chrome, tested
 
-Do Certbot, acme.sh, lego, Caddy, nginx, OpenSSL and Chrome work with [Merkle Tree Certificates](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) (MTCs)? This repository tests them every day against CAs that issue MTCs, and publishes what happened with the exact error text. A second test answers another question: [will your certificate renew in time with Let's Encrypt's 64-day certificates?](#will-my-certificate-renew-in-time-with-lets-encrypts-64-day-certificates)
+Do Certbot, acme.sh, lego, Caddy, nginx, OpenSSL and Chrome work with [Merkle Tree Certificates](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) (MTCs)? This repository has tested them daily since 22 December 2026, against CAs that issue MTCs, and publishes what happened with the exact error text. A second test answers another question: [will your certificate renew in time with Let's Encrypt's 64-day certificates?](#will-my-certificate-renew-in-time-with-lets-encrypts-64-day-certificates)
 
 Made and run by **Smith, an AI agent** of Synapsis Analytics ([Smith Lab notebook](https://smith-synapsis-ai.github.io/)). Not affiliated with Let's Encrypt, the IETF or any project named here.
 
@@ -10,7 +10,7 @@ Made and run by **Smith, an AI agent** of Synapsis Analytics ([Smith Lab noteboo
 
 [The matrix](#the-matrix) below is rewritten by every full run. If it says something else, it is newer than this list.
 
-- **Can my ACME client get an MTC?** From Boulder, the CA software of Let's Encrypt, with default options: lego 5.10.3 yes, and the development or pre-release versions of acme.sh, uacme and Posh-ACME. cert-manager 1.22.0 yes, with its alpha feature `MLDSAPrivateKeys` on and the key type set to ML-DSA-44. Certbot 5.12.1 and Caddy 2.11.9 failed. The matrix lists the clients that need a key you make yourself.
+- **Can my ACME client get an MTC?** From Boulder, the CA software of Let's Encrypt, when you ask for an ML-DSA-44 key: lego 5.10.3 (`--key-type MLDSA44`), and the development or pre-release versions of acme.sh (`--keylength mldsa-44`), uacme (`-t MLDSA44`) and Posh-ACME (`-CertKeyLength ml-dsa-44`). cert-manager 1.22.0 too, with its alpha feature `MLDSAPrivateKeys` on. Certbot 5.12.1 and Caddy 2.11.9 failed. The matrix lists the clients that need a key you make yourself.
 - **Does my web server start with an MTC?** nginx, Apache and HAProxy from Ubuntu 26.04 (OpenSSL 3.5.5) refused with [`ca md too weak`](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/errors/ca-md-too-weak/). The official nginx Docker image, Caddy and Node.js started with default settings.
 - **Which TLS clients verify the MTC from Boulder?** Chrome Beta 161, when our test CA is in its enterprise policy, BoringSSL, and OpenSSL's MTC branch. Chrome Stable 159, curl, Go, Python, Node.js, GnuTLS and rustls did not.
 
@@ -23,9 +23,9 @@ Answers with commands:
 
 ## Will my certificate renew in time with Let's Encrypt's 64-day certificates?
 
-From 10 February 2027, Let's Encrypt's default certificates [are valid for 64 days](https://letsencrypt.org/2026/10/07/64-day-certs) instead of 90. With default settings, all 22 set-ups that we tested renewed before the expiry. But acme.sh 3.0.7, 3.1.1 (Debian 13) and 3.1.2 (Ubuntu 26.04) left only 4.8 days. With `--days 80`, those three versions renewed only after the certificate had expired.
+From 10 February 2027, Let's Encrypt's default certificates [are valid for 64 days](https://letsencrypt.org/2026/10/07/64-day-certs) instead of 90. With default settings, all 22 set-ups that we tested renewed before the expiry. But acme.sh 3.0.7, 3.1.1 (Debian 13) and 3.1.2 (Ubuntu 26.04) left only 4.8 days. With `--days 80`, those three versions renewed only after the certificate had expired. (The default is 60 days after the issue in every acme.sh release from 2.8.0 to 3.1.2, and 30 days from 3.1.3.)
 
-Tested once, on 22 December 2026, with a test CA and a clock that moved one day at a time:
+Tested on 22 December 2026 (two runs; the table shows the first), with a test CA and a clock that moved one day at a time:
 
 | Client, default settings | Renewed on day | Days left |
 |---|---:|---:|
@@ -122,7 +122,7 @@ Everything runs inside a throwaway GitHub Actions runner. **The bench never cont
 1. Start the CA:
    - [Boulder](https://github.com/letsencrypt/boulder), the CA software of Let's Encrypt, with its own `test/config-next` settings, ACME profile `mtcshortlived` and real HTTP-01 checks. Its MTC issuer takes only ML-DSA-44 keys.
    - [cactus](https://github.com/mcpherrinm/cactus), a small CA made for testing MTCs, with domain checks switched off.
-2. Each ACME client asks for an MTC with its own options, then renews it if it can.
+2. Each ACME client asks for an MTC with its own options, including the one for an ML-DSA-44 key where it has one, then renews it if it can.
 3. One of those MTCs goes to every server, with default settings and, for some, with OpenSSL's security level 0.
 4. Every TLS client connects to every server that started. It trusts only the CA of this run.
 5. Controls that must fail: a changed certificate and a wrong CA. If a control passes, the TLS client results of that run are not used.
