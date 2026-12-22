@@ -164,6 +164,20 @@ class Build(unittest.TestCase):
         self.assertEqual((bp.meter_kind("guides/x/"), bp.meter_kind("guides/"), bp.meter_kind("renew-64-days/")), ("guide", "other", "renew64"))
         self.assertIn("one tiny stylesheet from jsDelivr", pages["about/index.html"].text)
 
+    def test_a_client_that_takes_only_a_csr(self):
+        """Boreal ACME makes no key for an MTC. The site must not say that its own options failed, nor count it as a client with a key option."""
+        own = [({"kind": "client", "id": "boreal", "step": "issue", "exit": 77}, "+ x\nIt always takes a CSR\n"), ({"kind": "client", "id": "boreal", "step": "issue-own-csr", "exit": 0}, "+ x\nok\n"),
+               ({"kind": "client", "id": "boreal", "step": "renew", "exit": 77}, "+ x\nIt needs a trust policy file\n"),
+               ({"kind": "meta", "of": "client", "id": "boreal", "meta": {"name": "Boreal", "homepage": "https://example.org/", "kind": "client"}}, None)]
+        self.collect(records() + own)
+        pages = self.build()
+        text = pages["clients/boreal/index.html"].text
+        self.assertIn("Boreal got an MTC in our set-up.", text)
+        self.assertIn("It got an MTC from Boulder and cactus with our own ML-DSA-44 key (CSR).", text)
+        self.assertIn("It needs a trust policy file", text)
+        self.assertNotIn("its own options it failed", text)
+        self.assertIn("1 of 3 ACME clients got an MTC from each CA with their own key option, without an alpha feature; Boreal got one from each CA with our own key (for an MTC it takes only a CSR)", pages["index.html"].text)
+
     def test_words_of_the_verdicts(self):
         self.collect(records())
         pages = self.build()

@@ -412,6 +412,40 @@
         }
       ],
       "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "boreal-acme",
+      "kind": "client",
+      "name": "Boreal ACME",
+      "repo": "https://github.com/BorealCryptosystems/boreal-acme",
+      "latest_release": {
+        "version": "v0.1.2",
+        "date": "2026-12-22"
+      },
+      "summary": "A new ACME client in Go by Boreal Cryptosystems (first release 22 December 2026, for Linux x86-64). Its author reports an MTC from Let's Encrypt staging, and publishes the evidence. Its README calls the MTC support experimental. For an MTC it takes a certificate request (CSR) that you made. Without a trust policy file it marks the MTC as \"unverified\" and cannot renew it.",
+      "mtc_status_summary": "A new ACME client in Go by Boreal Cryptosystems (first release 22 December 2026, for Linux x86-64). Its author reports an MTC from Let's Encrypt staging, and publishes the evidence. Its README calls the MTC support experimental. For an MTC it takes a certificate request (CSR) that you made. Without a trust policy file it marks the MTC as \"unverified\" and cannot renew it.",
+      "tracking": [
+        {
+          "url": "https://github.com/BorealCryptosystems/mtc-interoperability",
+          "title": "BorealCryptosystems/mtc-interoperability: test reports, certificates and commands",
+          "date": "2026-12-22",
+          "summary": "Boreal ACME got MTCs from Let's Encrypt staging and from DigiCert's MTC sandbox. The author's own verdict: five of six test scenarios passed, one is partial."
+        },
+        {
+          "url": "https://github.com/BorealCryptosystems/boreal-acme/blob/906030e99430fbe656b2afaffca539e5581ca34e/INSTALL.md#lets-encrypt-mtc-staging",
+          "title": "INSTALL.md: how to ask for an MTC, and what the issuance-only mode does not check",
+          "date": "2026-12-22"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/19",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 19",
+          "date": "2026-12-22",
+          "summary": "The author, Ben de Mulder, reports a standalone MTC for an ML-DSA-44 key from Let's Encrypt staging, with HTTP-01 and the profile `mtcshortlived`. He checked both cosignatures with Bouncy Castle 1.87, and served the certificate with Caddy 2.11.9."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T17:20:00Z"
     }
   ],
   "servers": [

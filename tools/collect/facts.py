@@ -54,6 +54,11 @@ def main_step(comp):
     return "issue" if comp["kind"] == "client" else "default"
 
 
+def csr_only(cells):
+    """A client that makes no key itself for an MTC: its `issue` step does not apply, and our own key (CSR) is its normal way."""
+    return bool(cells) and (cells.get("issue") or {}).get("outcome") == "n/a" and "issue-own-csr" in cells
+
+
 def status(comp, ca):
     """yes | other | no | n/a | None (not tested). `other`: not with the default options, but another tested way worked."""
     cells = (comp.get("cells") or {}).get(ca) or {}
@@ -67,7 +72,7 @@ def status(comp, ca):
     if comp["kind"] == "verifier":
         ok = sum(good(c) for c in real.values())
         return "yes" if ok == len(real) else "other" if ok else "no"
-    if good(real.get(main_step(comp))):
+    if good(real.get("issue-own-csr" if comp["kind"] == "client" and csr_only(cells) else main_step(comp))):
         return "yes"
     return "other" if any(good(c) for c in real.values()) else "no"
 

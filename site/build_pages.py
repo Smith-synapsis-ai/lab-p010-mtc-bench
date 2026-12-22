@@ -203,7 +203,7 @@ class Comp:
         return f"With {name}, {ok} of {some(len(real), 'check')} passed."
 
     def client_sentence(self, cells, name, st, why) -> str:
-        issue, renew = cells.get("issue") or {}, cells.get("renew")
+        issue, renew, own = cells.get("issue") or {}, cells.get("renew"), facts.csr_only(cells)
         odd = {"not-mtc": f"it got a certificate from {name}, but not an MTC", "no-cert": f"it ended without an error with {name}, but left no certificate"}.get(issue.get("got"))
         if st == "no":
             return f"{odd[0].upper()}{odd[1:]}." if odd else f"It failed to get an MTC from {name}{why}."
@@ -211,7 +211,7 @@ class Comp:
             ways = [facts.step_short(k) for k, c in cells.items() if k.startswith("issue") and k != "issue" and facts.good(c)]
             first = f"With its own options {odd}." if odd else f"With its own options it failed to get an MTC from {name}{why}."
             return f"{first} This passed: {listing(ways)}."
-        s = f"It got an MTC from {name}"
+        s = f"It got an MTC from {name}" + (" with our own ML-DSA-44 key (CSR)" if own else "")
         if facts.good(renew):
             return s + " and renewed it."
         if renew and renew["outcome"] != "n/a":
@@ -573,8 +573,10 @@ def counts(site) -> str:
     out = []
     for kind, noun, verb in (("client", "ACME client", "got an MTC from each CA with their own key option, without an alpha feature"), ("server", "server", "started with an MTC on default settings"), ("verifier", "TLS client", "verified it on every server")):
         comps = [c for c in site.of(kind) if c.overall != "n/a"]
+        by_csr = [c for c in comps if kind == "client" and any(facts.csr_only(x) for x in c.cells.values())]   # they make no key for an MTC
         if comps:
-            out.append(f"{sum(c.overall == 'yes' for c in comps)} of {some(len(comps), noun)} {verb}")
+            out.append(f"{sum(c.overall == 'yes' for c in comps if c not in by_csr)} of {some(len(comps), noun)} {verb}"
+                       + (f"; {listing(ways)} got one from each CA with our own key (for an MTC it takes only a CSR)" if (ways := [c.name for c in by_csr if c.overall == "yes"]) else ""))
     return "; ".join(out) + "." if out else ""
 
 

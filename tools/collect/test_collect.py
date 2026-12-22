@@ -353,6 +353,8 @@ class Facts(unittest.TestCase):
         self.assertEqual(s("client", issue="pass", renew="fail"), "yes")
         self.assertEqual(s("client", issue="fail", issue_own_csr="pass"), "other")
         self.assertEqual(s("client", issue="fail", renew="n/a"), "no")
+        self.assertEqual(s("client", issue="n/a", issue_own_csr="pass", renew="n/a"), "yes")       # it makes no key for an MTC: the CSR is its normal way
+        self.assertEqual(s("client", issue="n/a", issue_own_csr="fail"), "no")
         self.assertEqual(s("server", default="fail", seclevel0="pass"), "other")
         self.assertEqual(s("server", default="n/a"), "n/a")
         self.assertEqual(s("verifier", a="pass", b="fail"), "other")

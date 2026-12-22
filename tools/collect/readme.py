@@ -59,8 +59,9 @@ def block(m):
             other = []
             for ca in cas:
                 cells = c["cells"].get(ca) or {}
-                row += [show(cells.get("issue")), show(cells.get("renew"))]
-                other += [f"{facts.ca_name(ca)}: {facts.step_short(k)}" for k, x in cells.items() if k not in ("issue", "renew") and facts.good(x) and not facts.good(cells.get(k.split("-")[0]))]
+                own = facts.csr_only(cells)                  # its normal way is a key and CSR made by the user
+                row += [show(cells["issue-own-csr"]) + ", with our own key (CSR)" if own else show(cells.get("issue")), show(cells.get("renew"))]
+                other += [f"{facts.ca_name(ca)}: {facts.step_short(k)}" for k, x in cells.items() if k not in ("issue", "renew") and not (own and k == "issue-own-csr") and facts.good(x) and not facts.good(cells.get(k.split("-")[0]))]
             out.append(f"| {link(c)} | {cell(facts.version(c))} | " + " | ".join(row) + f" | {cell('; '.join(other)) or '–'} |")
     if servers:
         out += ["", "| Server | Version | " + " | ".join(f"Starts with an MTC from {facts.ca_name(ca)}" for ca in cas) + " |", "|---|---|" + "---|" * len(cas)]
