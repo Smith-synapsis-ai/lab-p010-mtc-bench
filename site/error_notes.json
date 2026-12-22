@@ -1,27 +1,65 @@
 {
  "ca-md-too-weak": {
-  "why": "Before OpenSSL uses a certificate, it asks how many security bits the certificate's signature gives and compares that with its security level. The signature of an MTC is a Merkle tree proof, a type that a normal OpenSSL release does not know. For a type it cannot rate, the code sets the strength to -1 bits, so the check fails and the reason it reports is `ca md too weak`. Nothing here is shown to be weak: OpenSSL cannot rate the signature.",
-  "fix": "In our set-up, nginx started when OpenSSL's security level was set to 0: `ssl_ciphers DEFAULT:@SECLEVEL=0;`. That also switches the check off for weak keys and old ciphers, so treat it as a test setting.",
-  "sources": [["OpenSSL 3.5.5, ssl/t1_lib.c, ssl_security_cert_sig()", "https://github.com/openssl/openssl/blob/openssl-3.5.5/ssl/t1_lib.c#L4365"]]
+  "why": "Before a server uses its own certificate, older OpenSSL releases ask how many security bits the certificate's signature gives, and compare that with the security level. An MTC is signed with a Merkle tree proof, a type these releases do not know. For a type it cannot rate, the code sets the strength to -1 bits, so the check fails with `ca md too weak`. That does not show that the certificate is weak: OpenSSL could not rate its signature. OpenSSL removed this check on a server's own certificate in 3.5.8, 3.6.4 and 4.0.2.",
+  "fix": "Update OpenSSL to 3.5.8, 3.6.4, 4.0.2 or later: the check is gone from the source of those releases (we read the source; we have not tested them here). If you cannot update, nginx started in our set-up with `ssl_ciphers DEFAULT:@SECLEVEL=0;`. That also switches the check off for weak keys and old ciphers, so treat it as a test setting.",
+  "sources": [
+   [
+    "OpenSSL 3.5.5, ssl/t1_lib.c, with the check",
+    "https://github.com/openssl/openssl/blob/openssl-3.5.5/ssl/t1_lib.c#L4365"
+   ],
+   [
+    "OpenSSL 3.5.8, ssl/t1_lib.c, without it",
+    "https://github.com/openssl/openssl/blob/openssl-3.5.8/ssl/t1_lib.c"
+   ],
+   [
+    "openssl/openssl#31195, the report",
+    "https://github.com/openssl/openssl/issues/31195"
+   ]
+  ]
  },
  "ecdsa-curve-p-384-not-allowed": {
   "why": "The key type is the problem. In Boulder's test configuration, the MTC issuer accepts only ML-DSA-44 keys. The client sent a request with an ECDSA key on the P-384 curve.",
   "fix": "The client has to make an ML-DSA-44 key, or accept a certificate request (CSR) that you made with one.",
-  "sources": [["Boulder v0.20261214.0, test/config-next/ra.json, goodkeys.MTCA", "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/test/config-next/ra.json#L46"], ["Boulder v0.20261214.0, goodkey/good_key.go", "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/goodkey/good_key.go"]]
+  "sources": [
+   [
+    "Boulder v0.20261214.0, test/config-next/ra.json, goodkeys.MTCA",
+    "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/test/config-next/ra.json#L46"
+   ],
+   [
+    "Boulder v0.20261214.0, goodkey/good_key.go",
+    "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/goodkey/good_key.go"
+   ]
+  ]
  },
  "less-than-2-certificates-in-chain": {
   "why": "The CA sent one PEM block: the certificate, with no intermediate certificate after it. Certbot splits the answer into a certificate and a chain, and stops when it finds fewer than two PEM blocks.",
-  "sources": [["Certbot 5.12.1, crypto_util.py, cert_and_chain_from_fullchain()", "https://github.com/certbot/certbot/blob/v5.12.1/certbot/src/certbot/crypto_util.py#L562"]]
+  "sources": [
+   [
+    "Certbot 5.12.1, crypto_util.py, cert_and_chain_from_fullchain()",
+    "https://github.com/certbot/certbot/blob/v5.12.1/certbot/src/certbot/crypto_util.py#L562"
+   ]
+  ]
  },
  "could-not-validate-ari-replaces-field": {
-  "why": "When a client renews, it can name the certificate that the new one replaces (ACME Renewal Information, ARI). The CA looked for that certificate by its serial number, did not find the MTC, and refused the order.",
-  "fix": "Renew without the `replaces` field. In our set-up that worked with lego's option `--ari-disable`. acme.sh tried again without the field by itself."
+  "why": "When a client renews, it can name the certificate that the new one replaces (ACME Renewal Information, ARI). The CA looked for that certificate by its serial number, did not find the MTC, and refused the order. Boulder, the CA software of Let's Encrypt, has an open issue to support ARI for MTCs.",
+  "fix": "Renew without the `replaces` field. In our set-up that worked with lego's option `--ari-disable`. acme.sh tried again without the field by itself.",
+  "sources": [
+   [
+    "letsencrypt/boulder#9226",
+    "https://github.com/letsencrypt/boulder/issues/9226"
+   ]
+  ]
  },
  "unable-to-get-local-issuer-certificate": {
   "why": "The certificate arrived, but the client could not link it to an issuer that it trusts. In our set-up it had the MTC CA as its trusted certificate, and that did not help. OpenSSL's MTC branch, which knows this kind of certificate, verified the same one."
  },
  "tls-handshake-failure": {
-  "why": "The server ended the handshake. Our Go test client printed the same error with certificate checks switched off, so the certificate check is not what failed. The Go project has a report about it.",
-  "sources": [["golang/go#84037", "https://github.com/golang/go/issues/84037"]]
+  "why": "The server ended the handshake. Our Go test client printed the same error with certificate checks switched off, so checking the certificate is not what failed. The Go project has an open report that fits: Go does not name ML-DSA in the part of its first message that lists certificate signatures (`signature_algorithms_cert`), and OpenSSL servers then refuse to use an ML-DSA certificate chain. We have not proved that this is the cause here.",
+  "sources": [
+   [
+    "golang/go#84037",
+    "https://github.com/golang/go/issues/84037"
+   ]
+  ]
  }
 }
