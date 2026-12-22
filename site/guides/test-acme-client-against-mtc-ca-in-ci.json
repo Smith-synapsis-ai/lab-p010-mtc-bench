@@ -3,8 +3,8 @@
  "order": 3,
  "title": "How to test an ACME client against a local MTC CA in CI",
  "published": "2026-12-22T11:48:00Z",
- "updated": "2026-12-22T11:48:00Z",
- "answer": "In GitHub Actions, add one step to your job: `uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1`. It starts Boulder, the open-source CA software of Let's Encrypt, inside your runner, and gives your client an ACME directory that issues Merkle Tree Certificates (MTCs). It never contacts Let's Encrypt. We made this action from the scripts of our daily tests.",
+ "updated": "2026-12-22T16:05:00Z",
+ "answer": "In GitHub Actions, add one step to your job: `uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1`. It starts Boulder, the open-source CA software of Let's Encrypt, inside your runner, and gives your client an ACME directory that issues Merkle Tree Certificates (MTCs). It never contacts Let's Encrypt. We made this action from the scripts of our own tests.",
  "run": {
   "url": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51048952980",
   "date": "2026-12-22",
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "p": "These are the results of the two example clients in our daily tests, which start Boulder with the same scripts:"
+   "p": "These are the results of the two example clients in our own tests, which start Boulder with the same scripts:"
   },
   {
    "checks": [

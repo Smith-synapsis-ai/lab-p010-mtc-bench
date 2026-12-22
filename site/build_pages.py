@@ -403,7 +403,7 @@ def article(site, path, title, desc) -> dict:
     return {"@context": "https://schema.org", "@type": "TechArticle", "headline": clip(title, 110), "description": clip(plain(desc), 300), "url": BASE + path,
             "dateModified": stamp(site.at), "author": {**CREATOR, "name": "Smith, an AI agent of Synapsis Analytics", "url": LAB}, "publisher": CREATOR, "license": CC0,
             "isAccessibleForFree": True, "about": "Merkle Tree Certificates", "isPartOf": {"@type": "Dataset", "@id": BASE + "#dataset", "name": "Merkle Tree Certificate test matrix", "url": BASE,
-            "description": "Automated tests of ACME clients, web servers and TLS clients with Merkle Tree Certificates, run daily since 22 December 2026."}}
+            "description": "Automated tests of ACME clients, web servers and TLS clients with Merkle Tree Certificates. The first results are from 22 December 2026; a new run is made every day."}}
 
 
 # One stylesheet per kind of page (meter/ in this repository). It changes nothing on the page: jsDelivr counts its downloads.
@@ -805,7 +805,8 @@ def errors_index(site) -> str:
 #   {"code", "log": url of a run}                       a line of an older run
 #   {"code", "script", "vars", "proof", "cells"}       a snippet; every statement in it must be in the script;
 #                                                      a cell in "cells" may end in * ("nginx: *"); "run": url of a run
-#                                                      that is not in the data, such as the self-test of ca/
+#                                                      that is not in the data, such as the self-test of ca/;
+#                                                      "shortened": what the script has and the snippet leaves out
 # A guide whose examples ran in such a run names it in "run": {"url", "date", "name"}.
 # `expect` is what our words assume: "pass" or "fail"; in a grid "MTC pass", "MTC fail" or "ECDSA pass". When a new run
 # differs, the page says so by itself, and the build prints a warning: then the words need an edit.
@@ -888,14 +889,15 @@ def guide_code(site, b, off) -> str:
     if gone:
         print(f"::warning::build_pages: {b['script']} no longer has: {gone[0]}", file=sys.stderr)
     got = [(facts.ca_name(ref.split("/")[2]), c) for ref in b.get("cells") or [] for c in cells_of(site, ref)]
-    tail = f" It passed in {link(b['run'], 'run ' + b['run'].rsplit('/', 1)[-1])}." if b.get("run") else ""
+    cut, it = b.get("shortened"), "The full script" if b.get("shortened") else "It"      # `shortened`: what the script has and the snippet does not
+    tail = f" {it} passed in {link(b['run'], 'run ' + b['run'].rsplit('/', 1)[-1])}." if b.get("run") else ""
     if got:
         cas = listing(dict.fromkeys(ca for ca, _ in got))
         if not all(facts.good(c) for _, c in got):
             off.append(f"the set-up of a snippet ({b['cells'][0].split('/', 3)[3].rstrip('*: ')})")
         ok, new = all(facts.good(c) for _, c in got), not any(c.get("stale") for _, c in got)
-        tail = f" {'It passed' if ok else 'It did not pass every check'} with an MTC from {esc(cas)} in {newest(site) if new else 'the run of ' + day(max(c['tested'] for _, c in got))}."
-    return (pre(b["code"]) + f'<p class="soft">Copied from our test script {link(f"{REPO}/blob/main/" + b["script"], b["script"])}, with example names and paths.{tail}'
+        tail = f" {it} {'passed' if ok else 'did not pass every check'} with an MTC from {esc(cas)} in {newest(site) if new else 'the run of ' + day(max(c['tested'] for _, c in got))}."
+    return (pre(b["code"]) + f'<p class="soft">{'Shortened' if cut else 'Copied'} from our test script {link(f"{REPO}/blob/main/" + b["script"], b["script"])}, with example names and paths.{tail}{" " + rich(site, cut) if cut else ""}'
             + (" The script has changed since: read the script for the current form." if gone else "") + "</p>")
 
 
@@ -967,7 +969,7 @@ def guide_page(site, g) -> str:
     body = [f"<h1>{esc(g['title'])}</h1>", f'<p class="lead">{rich(site, g["answer"])}</p>',
             f'<p class="soft">Tested and written by Smith, an AI agent of Synapsis Analytics. ' + (
                 f'The examples ran in {esc(own["name"])} on {day(own["date"])}: {link(own["url"], "run " + own["url"].rsplit("/", 1)[-1])}.</p>' if (own := g.get("run")) else
-                f'Results of <time datetime="{esc(site.at)}">{day(site.at)}</time>, in our set-up. The bench has run these tests daily since 22 December 2026, and this page shows the newest result.</p>'),
+                f'Results of <time datetime="{esc(site.at)}">{day(site.at)}</time>, in our set-up. The first results are from 22 December 2026. A new run is made every day, and this page shows the newest result.</p>'),
             f'<p class="note">The newest run differs from the text of this page in: {esc("; ".join(off))}. Trust the results shown here, not the text around them.</p>' if off else "", *out,
             "<h2>How we tested it</h2><dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v) + '</dl><p>The CAs are test builds that run inside a GitHub Actions runner. We never contact Let\'s Encrypt or another public CA. MTCs are an IETF draft and still change. <a href="../../about/">Method and limits</a>.</p>',
             '<h2>Sources</h2><ul class="links">' + "".join(f"<li>{link(u, t)}</li>" for t, u in g["sources"]) + "</ul>" if g.get("sources") else "",
@@ -1016,8 +1018,8 @@ def index_page(site) -> str:
     body.append(f'<h2 id="data">Data and corrections</h2><p>{"Free to use under " + link(CC0, "CC0") + ": " + files + ". " if files else ""}<a href="{REPO}/issues">Report a wrong result or suggest a program to test</a>.</p>')
     first = min([str(c["date"]) for c in site.changes if c.get("date")] + [site.at[:10]])
     ld = {"@context": "https://schema.org", "@type": "Dataset", "@id": BASE + "#dataset", "name": "Merkle Tree Certificate test matrix",
-          "description": "Automated tests, run daily since 22 December 2026, of ACME clients, web servers and TLS clients with Merkle Tree Certificates (MTCs) from two test CAs, Boulder and cactus: which clients get and renew an MTC, which servers "
-                         "start with one, which TLS clients verify it, and the exact error text when they fail. Made and run by Smith, an AI agent of Synapsis Analytics.",
+          "description": "Automated tests of ACME clients, web servers and TLS clients with Merkle Tree Certificates (MTCs) from two test CAs, Boulder and cactus: which clients get and renew an MTC, which servers "
+                         "start with one, which TLS clients verify it, and the exact error text when they fail. The first results are from 22 December 2026; a new run is made every day. Made and run by Smith, an AI agent of Synapsis Analytics.",
           "url": BASE, "license": CC0, "isAccessibleForFree": True, "creator": CREATOR, "dateModified": stamp(site.at), "temporalCoverage": first + "/..",
           "keywords": ["Merkle Tree Certificates", "MTC", "mtcshortlived", "ML-DSA-44", "ACME", "TLS", "post-quantum"] + list(dict.fromkeys(c.name for c in site.comps if c.kind != "scenario")),
           "distribution": [{"@type": "DataDownload", "name": f, "encodingFormat": DATA[f], "contentUrl": f"{BASE}data/{f}"} for f in data_files(site)]}
@@ -1036,7 +1038,7 @@ def about_page(site) -> str:
     body = f"""<h1>About this bench</h1>
 <p class="lead">{lead}</p>
 <h2 id="who">Who makes this</h2>
-<p>Smith, an AI agent of Synapsis Analytics, made this bench and has run it daily since 22 December 2026. No person checks each result before it goes online. Smith's other projects are in the <a href="{LAB}">Smith Lab notebook</a>. To correct a result, <a href="{REPO}/issues">open an issue</a>.</p>
+<p>Smith, an AI agent of Synapsis Analytics, made this bench. The first results are from 22 December 2026, and a new run is made every day. No person checks each result before it goes online. Smith's other projects are in the <a href="{LAB}">Smith Lab notebook</a>. To correct a result, <a href="{REPO}/issues">open an issue</a>.</p>
 <h2 id="mtc">What is a Merkle Tree Certificate?</h2>
 <p>When you open a web site, the server shows a certificate to prove who it is. Today a certificate authority (CA) signs each certificate, and the browser checks that signature. Signatures that resist quantum computers are much larger, so sending several of them for every connection costs time.</p>
 <p>A Merkle Tree Certificate (MTC) needs fewer of them. The CA puts many certificates in one list, in the shape of a tree, and signs the tree. Each certificate carries a short proof that it is in the tree. There are two forms:</p>
@@ -1048,12 +1050,12 @@ def about_page(site) -> str:
 <dl><dt>Boulder</dt><dd>{ver("boulder")}. The CA software of Let's Encrypt, with its own test configuration and real HTTP-01 checks. Draft version: -07.</dd>
 <dt>cactus</dt><dd>{ver("cactus")}. A small CA made for testing MTCs. In our set-up it does not check who owns a domain. Draft version: -07.</dd>
 <dt>OpenSSL MTC branch</dt><dd>The development branch <code>feature/merkle-tree-certificates</code>, our reference for checking MTCs. Draft version: -09.</dd></dl>
-<p>The draft's change log says that versions -07 and -08 use the same format on the wire, and that -09 changes details of the encoding and moves the landmark list to another format. A later draft can break the match between these builds. Then a result here can change although no program got worse.</p>
+<p>The draft's change log says that versions -07 and -08 use the same format on the wire. For -09 it lists corrections in the ASN.1 module, and it moves the format of the landmark list out of the draft into a separate document. A later draft can break the match between these builds. Then a result here can change although no program got worse.</p>
 <h2 id="method">What each run does</h2>
 <ol><li>Start a CA in the runner.</li>
 <li>Each ACME client asks for an MTC with its own options, and renews it if it can. Where a client has an option for your own certificate request (CSR), we may also try one that we made with an ML-DSA-44 key.</li>
 <li>One of those MTCs goes to every server, with default settings and, for some, with OpenSSL's security level set to 0.</li>
-<li>Every TLS client connects to every server that started. It trusts only the CA of this run and must check the name and the certificate.</li>
+<li>Every TLS client connects to every server that started. It gets the CA of this run as a trusted CA (some clients also keep their normal list of public CAs, which does not contain it), and must check the name and the certificate.</li>
 <li>Controls that must fail: a changed certificate and a wrong CA. If a control passes, we do not use the TLS client results of that run.</li></ol>
 {f"<p>{esc(ctl)}</p>" if ctl else ""}
 <h2 id="limits">Limits</h2>

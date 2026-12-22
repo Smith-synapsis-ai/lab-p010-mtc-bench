@@ -69,7 +69,8 @@
   ]
  },
  "unable-to-get-local-issuer-certificate": {
-  "why": "The certificate arrived, but the client could not link it to an issuer that it trusts. In our tests with one certificate, the client had the MTC CA as its trusted certificate, and that did not help. OpenSSL's MTC branch, which knows this kind of certificate, verified the same one."
+  "why": "The certificate arrived, but the client could not link it to an issuer that it trusts. In our tests with one certificate, the client had the MTC CA as its trusted certificate, and that did not help. OpenSSL's MTC branch, which knows this kind of certificate, verified the same one.",
+  "fix": "We have not found a setting that makes curl 8.18.0 or OpenSSL 3.5.5 accept the MTC. Both connected when the server sent them an ECDSA certificate instead: in our test with an ECDSA certificate next to the MTC, nginx, Apache and Caddy did that when ECDSA was set to be preferred, and HAProxy did it in both orders. The clients trusted the CA of the ECDSA certificate."
  },
  "tls-handshake-failure": {
   "why": "The server ended the handshake. Our Go test client printed the same error with certificate checks switched off, so checking the certificate is not what failed. It fails against every OpenSSL-based server we tried (also OpenSSL 3.5.10 and OpenSSL's MTC branch), but the handshake completes against Caddy, a Go server. Go lists in `signature_algorithms_cert` which signatures it accepts on certificates, and an OpenSSL server then drops a certificate whose CA signature it cannot match to that list (`check_cert_usable()` in ssl/t1_lib.c); an MTC's \"signature\" is a Merkle tree proof, so no certificate is left. We read this in the source; the open Go report below is about the same failure. Boulder's validator, also written in Go, reported this error in our set-up when port 80 redirected to an https site that served only an MTC, so the renewal failed.",
@@ -111,6 +112,7 @@
  },
  "error-curl-link-failed-with-3-and-returned": {
   "why": "This is not an MTC problem. getssl 2.53 finds the new order's address with `grep -i location` on the response headers (getssl line 1306; the account lookups at lines 4106 to 4114 use `grep -i \"^location\"`). cactus also sends a header that merely contains the word, `Access-Control-Expose-Headers: Link, Replay-Nonce, Location, Retry-After`, so getssl glues `Link,` in front of the real address and curl cannot use it. We read this in getssl's source and it matches the error text exactly; we have not patched getssl to confirm it.",
+  "fix": "We have not found a getssl setting that gets past this with cactus. With Boulder this error did not appear: there getssl 2.53 got an MTC when we gave it our own request (CSR) with an ML-DSA-44 key.",
   "sources": [
    [
     "getssl 2.53 source, line 1306",
@@ -120,6 +122,7 @@
  },
  "empty-subject-and-subjectaltname-is-not-critical": {
   "why": "This comes from the test CA cactus, not from the server or the client being tested. When a certificate's subject is empty, RFC 5280 requires its subjectAltName extension to be marked critical. lego 5.10.3 sends a request with an empty subject; cactus (commit e07fde7) copies the extension without marking it critical, and BoringSSL's libpki refuses the certificate before it looks at the MTC proof. Boulder marks the same extension critical, and libpki accepted the MTCs from Boulder in the same run. In our landmark-relative set-up, where our own request already marks the extension critical, libpki accepted the cactus certificate too. cactus means to force the flag; in its source the check for an empty subject (`len(csr.RawSubject) == 0`, ca/validator.go line 172) never matches, because an empty subject is two bytes long in DER.",
+  "fix": "Make the certificate request (CSR) yourself and mark the subjectAltName as critical, for example with OpenSSL: `-subj / -addext \"subjectAltName=critical,DNS:test.example.com\"`. In our landmark-relative set-up, libpki accepted a cactus certificate made from such a request.",
   "sources": [
    [
     "RFC 5280, section 4.2.1.6",
@@ -239,7 +242,7 @@
   ]
  },
  "invalid-peer-certificate-unsupportedsignaturealgorithmcontext": {
-  "why": "rustls does not know the signature type of an MTC. The list of numbers after `signature_algorithm_id` is `1.3.6.1.5.5.7.6.67`, the type \"MTC proof\"; `supported_algorithms` lists what this program can check, and the MTC type is not in it. The CA is not the problem: rustls compares signatures only after it has found a trusted CA with the issuer's name. When we connected the same program, xh 0.26.3, to a server whose CA it did not trust, it printed `UnknownIssuer` instead, and with a trusted ECDSA CA it connected.",
+  "why": "rustls does not know the signature type of an MTC. The list of numbers after `signature_algorithm_id` is `1.3.6.1.5.5.7.6.67`, the type \"MTC proof\"; `supported_algorithms` lists what this program can check, and the MTC type is not in it. The CA is not the problem: rustls compares signatures only after it has found a trusted CA with the issuer's name.",
   "fix": [
    "No fix is known as of 22 December 2026. The rustls maintainers want to support MTCs and wrote on 18 December that they had not started yet. An outside pull request for the library that checks certificates (webpki) was closed without a merge on 3 December.",
    "Until then, the server has to send rustls programs a normal certificate, for example an ECDSA one next to the MTC. We have not tested rustls against a server with both."

@@ -3,7 +3,7 @@
  "order": 4,
  "title": "How to test Merkle Tree Certificates in Chrome with your own CA",
  "published": "2026-12-22T12:36:00Z",
- "updated": "2026-12-22T12:36:00Z",
+ "updated": "2026-12-22T16:05:00Z",
  "answer": "Use Chrome 161 (Beta on 22 December 2026) and put the certificate of your MTC CA into Chrome's enterprise policy `CACertificates`. In our tests on Linux, Chrome Beta 161 then verified a Merkle Tree Certificate (MTC) from our own CA with its default settings. Chrome 160 did it only with `--enable-features=VerifyMTCs`. Chrome Stable 159 refused the same certificate, with and without that flag.",
  "run": {
   "url": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51058108068",
@@ -27,7 +27,7 @@
    "h": "Which Chrome versions verify an MTC from your own CA?"
   },
   {
-   "p": "These are results of our daily tests. The certificate comes from Boulder, the CA software of Let's Encrypt, and our nginx serves it. The CA is in the policy in all three set-ups. The bench installs the Chrome versions that Google offers that day, so this table changes when Chrome Stable moves on:"
+   "p": "These are results of the newest run of our tests. The certificate comes from Boulder, the CA software of Let's Encrypt, and our nginx serves it. The CA is in the policy in all three set-ups. The bench installs the Chrome versions that Google offers on the day of the run, so this table changes when Chrome Stable moves on:"
   },
   {
    "checks": [
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "p": "Chrome 160 is not in the daily tests. We tested its last Linux Beta package, 160.0.8195.19, once ([run 51057241802](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51057241802)):"
+   "p": "Chrome 160 is not in the regular tests. We tested its last Linux Beta package, 160.0.8195.19, once ([run 51057241802](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51057241802)):"
   },
   {
    "ul": [
@@ -107,7 +107,7 @@
    "p": "This policy counts for every user and every Google Chrome channel on the computer, and Chrome then trusts that CA for all websites. Use a test machine, or delete the file after the test."
   },
   {
-   "p": "To check it, open chrome://policy. `CACertificates` must be in the list, with the level Mandatory and the status OK. Our daily tests read that page too, before each answer."
+   "p": "To check it, open chrome://policy. `CACertificates` must be in the list, with the level Mandatory and the status OK. Our regular tests read that page too, before each answer."
   },
   {
    "h": "4. Open the page"
@@ -118,6 +118,7 @@
   {
    "code": "google-chrome-beta --headless=new --user-data-dir=\"$(mktemp -d)\" --host-resolver-rules=\"MAP $NAME 127.0.0.1, MAP * ~NOTFOUND\" --log-net-log=netlog.json --dump-dom \"https://$NAME:8443/\" >page.html\ngrep -oE 'VerifyMTC: [^\"\\\\]*|locally trusted anchor|No matching issuer found|Unconsumed critical extension|\"net_error\":-20[0-9]' netlog.json | sort -u",
    "script": "bench/verifiers/src/chrome-guide-example.sh",
+   "shortened": "There, the first command also has a time limit (`timeout 60`), sends Chrome's messages to a file, and goes on if a command fails.",
    "run": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51058108068"
   },
   {
@@ -147,7 +148,7 @@
    "h": "Test the test"
   },
   {
-   "p": "A Chrome that accepts everything would pass too, and a policy that did not load looks like missing MTC support. So the [script of our daily tests](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/blob/main/bench/verifiers/src/chrome.py) does these checks in the same browser, and does not count the answer if one of them goes wrong:"
+   "p": "A Chrome that accepts everything would pass too, and a policy that did not load looks like missing MTC support. So the [script of our regular tests](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/blob/main/bench/verifiers/src/chrome.py) does these checks in the same browser, and does not count the answer if one of them goes wrong:"
   },
   {
    "ul": [
@@ -164,7 +165,7 @@
   },
   {
    "ul": [
-    "MTCs from the test CA cactus, as it makes them by default: `net::ERR_CERT_INVALID`. This is a fault in the form of that certificate, not in its Merkle tree proof. Chrome Beta 161 accepted a cactus MTC with a critical subjectAltName. [More about this error](errors/net-err-cert-invalid/).",
+    "MTCs from the test CA cactus, made from lego's request (empty subject, subjectAltName not marked critical): `net::ERR_CERT_INVALID`. This is a fault in the form of that certificate, not in its Merkle tree proof. Chrome Beta 161 accepted a cactus MTC with a critical subjectAltName. [More about this error](errors/net-err-cert-invalid/).",
     "The small, landmark-relative form of an MTC: `net::ERR_CERT_AUTHORITY_INVALID`, with `Landmark not recognized` in the log. Chrome must know the landmarks of the CA beforehand, and the policy has no place for them.",
     "Chrome Stable 159, whatever the flag. For visitors with that version, [serve an ECDSA certificate too](guides/serve-mtc-and-ecdsa-together/)."
    ]
@@ -176,7 +177,7 @@
    "p": "The policy tests your certificate and your server. It does not show that Chrome will accept the same kind of certificate from a public CA. For that, Chrome uses its own list of MTC CAs, and a standalone MTC must also be signed by a mirror that Chrome knows."
   },
   {
-   "p": "For CAs that are in Chrome's test list, Google describes another way: Chrome 152 or later with the two flags `verify-mtcs` and `test-root-store`, and the component \"PKI Metadata Fastpush\" up to date in chrome://components. On 22 December 2026 the [public list](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) named two test CAs of Let's Encrypt, among others. We have not tested this way, and Google says that the test list is not for production use."
+   "p": "For CAs that are in Chrome's test list, Google describes another way: Chrome Canary, version 152 or later, with the two flags `verify-mtcs` and `test-root-store`, and the component \"PKI Metadata Fastpush\" up to date in chrome://components. Google supports the test list only in Canary. On 22 December 2026 the [public list](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) named two test CAs of Let's Encrypt, among others. We have not tested this way, and Google says that the test list is not for production use."
   },
   {
    "h": "Limits"
@@ -191,6 +192,10 @@
   }
  ],
  "sources": [
+  [
+   "Chrome Quantum-resistant Root Program: testing (the test list works only in Canary)",
+   "https://googlechrome.github.io/chromerootprogram/cqrp/testing/"
+  ],
   [
    "Chromium MTC group: Chrome MTC Testing and Validation Trust Store (29 May to 16 October 2026)",
    "https://groups.google.com/a/chromium.org/g/mtcs/c/vGcZyAM4ra8"

@@ -6,6 +6,7 @@ import contextlib
 import copy
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -312,15 +313,35 @@ class Build(unittest.TestCase):
     def test_sentences_that_a_fact_check_found_wrong_stay_out(self):
         """R0016: most clients that pass were given an ML-DSA-44 key option, the bench has no long daily history, and so on."""
         wrong = ["default options", "tested once, on", "tests them every day", "runs it every day", "runs these tests every day", "daily automated tests",
-                 "-in cert.pem", "if it is 3.0.7, 3.1.1", "there is nothing to change", "soon meets"]
+                 "-in cert.pem", "if it is 3.0.7, 3.1.1", "there is nothing to change", "soon meets",
+                 # R0017: Google supports its test list only in Canary, acme.sh has MTC support on its main branch, no Stable user on macOS gets
+                 # 160.0.8195.45, the bench started on 22 December 2026, some clients keep their list of public CAs, cactus copies the request
+                 "chrome 152 or later with the two flags", "added on the development branch", "was on its development branch", "stable on macos",
+                 "daily since 22 december 2026", "it trusts only the ca of this run", "as it makes them by default"]
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             bp.build(HERE.parent, self.tmp / "real")
         texts = {str(f.relative_to(self.tmp / "real")): f.read_text(encoding="utf-8") for f in (self.tmp / "real").rglob("*") if f.suffix in (".html", ".xml")}
         self.assertIn("renew-45-days/index.html", texts)
-        texts["README.md"] = (HERE.parent / "README.md").read_text(encoding="utf-8")
+        for name in ("README.md", "ca/README.md"):
+            texts[name] = (HERE.parent / name).read_text(encoding="utf-8")
         for name, text in texts.items():
+            low = " ".join(text.lower().split())
             for w in wrong:
-                self.assertNotIn(w, " ".join(text.lower().split()), f"{name}: {w}")
+                if (name, w) == ("ca/README.md", "-in cert.pem"):      # there it is the reader's own file, and that is right
+                    continue
+                self.assertNotIn(w, low, f"{name}: {w}")
+            for m in re.finditer(r"chrome 152 or later|152 and later|152 or later", low):
+                self.assertIn("canary", low[max(0, m.start() - 60):m.end() + 60], f"{name}: Chrome 152 without Canary")
+        page = texts["errors/empty-subject-and-subjectaltname-is-not-critical/index.html"]
+        self.assertNotIn("We have not found a setting that gets past this error", page)      # a critical subjectAltName gets past it
+        self.assertNotRegex(texts["errors/error-curl-link-failed-with-3-and-returned/index.html"].split("The exact text")[0], r"order/[0-9a-f]{16}")
+
+    def test_a_shortened_snippet_says_so(self):
+        self.collect(records())
+        self.guide(body=[{"code": "listen 443 ssl;", "script": "bench/s.sh", "vars": {"443": "$port"}, "shortened": "Our test also had `more`.", "run": "https://github.com/x/y/actions/runs/7"}])
+        text = self.build()["guides/a-question/index.html"].text
+        self.assertIn("Shortened from our test script bench/s.sh, with example names and paths. The full script passed in run 7. Our test also had more.", text)
+        self.assertNotIn("Copied from our test script", text)
 
     def test_no_data_yet(self):
         pages = self.build()
