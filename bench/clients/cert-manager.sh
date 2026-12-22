@@ -2,7 +2,9 @@
 # cert-manager on a one-node k3s cluster inside this runner; both pinned (release files checked by SHA-256).
 #   issue          a Certificate with cert-manager's default key (RSA 2048)
 #   issue-mldsa44  a Certificate with algorithm MLDSA (alpha feature gate; its docs say ACME is untested)
-#   issue-own-csr  a CertificateRequest carrying an ML-DSA-44 CSR made with OpenSSL
+#   renew          the same Certificate again, triggered the way "cmctl renew" does it (status condition Issuing=True)
+#   issue-own-csr  a CertificateRequest carrying an ML-DSA-44 CSR made with OpenSSL, for a second name
+#                  (Boulder's test config allows 2 certificates per registered domain)
 # The controller runs on the host network so that it reaches the bench CA on localhost, like every other client.
 # HTTP-01 uses cert-manager's own solver pod; socat passes port 80 to it, in place of an ingress controller.
 set -uo pipefail
@@ -78,9 +80,12 @@ Y
   k apply -f "$M/$1.yaml" || return 1
   wait_for ".metadata.annotations[\"cert-manager.io/certificate-name\"]==\"$1\"" || return 1
   k wait --for=condition=Ready "certificate/$1" --timeout=30s || { k get certificate "$1" -o json | jq -r '.status.conditions[]?.message'; return 1; }
+  save_secret "$1"
+}
+save_secret() {   # save_secret <name> [new]
   k get secret "$1" -o json | jq -r '.data["tls.crt"]' | base64 -d >"$M/$1.crt"
   (umask 077; k get secret "$1" -o json | jq -r '.data["tls.key"]' | base64 -d >"$M/$1.key")
-  keep_mtc "$M/$1.crt" "$M/$1.key" cert-manager
+  keep_mtc "$M/$1.crt" "$M/$1.key" cert-manager ${2:+"$2"}
 }
 
 case "${1:-}" in
@@ -88,7 +93,7 @@ case "${1:-}" in
   install)
     set -e; block_public_cas; mkdir -p "$M"; cd "$M"
     # cert-manager checks the challenge itself first: the name must resolve on this runner too
-    echo "127.0.0.1 cert-manager-$SUFFIX" | sudo tee -a /etc/hosts >/dev/null
+    echo "127.0.0.1 cert-manager-$SUFFIX cert-manager-own-$SUFFIX" | sudo tee -a /etc/hosts >/dev/null
     curl -sSfL -o k3s "https://github.com/k3s-io/k3s/releases/download/${K3S_VERSION/+/%2B}/k3s"
     curl -sSfLO "https://github.com/cert-manager/cert-manager/releases/download/v$CM_VERSION/cert-manager.yaml"
     echo "$K3S_SHA256  k3s" | sha256sum -c -; echo "$CM_SHA256  cert-manager.yaml" | sha256sum -c -
@@ -107,15 +112,26 @@ case "${1:-}" in
     "$M/k3s" --version | head -n 1
     echo "$CM_VERSION"
     ;;
-  steps) echo "issue issue-mldsa44 issue-own-csr" ;;
+  steps) echo "issue issue-own-csr issue-mldsa44 renew" ;;
   issue)
     issuer || exit 1
     certificate bench-default '{}' ;;
   issue-mldsa44)
     issuer || exit 1
     certificate bench-mldsa44 '{algorithm: MLDSA, size: 44}' ;;
+  renew)
+    need_cert cert-manager
+    k get certificate bench-mldsa44 >/dev/null || exit 77
+    k get certificate bench-mldsa44 -o json | jq '.status.conditions = [.status.conditions[] | select(.type != "Issuing")]
+      + [{type: "Issuing", status: "True", reason: "ManuallyTriggered", message: "Certificate re-issuance manually triggered", lastTransitionTime: (now | todate)}]' \
+      >"$M/renew.json"
+    k replace --subresource=status -f "$M/renew.json" || exit 1
+    wait_for '.metadata.name=="bench-mldsa44-2"' || exit 1
+    k wait --for=jsonpath='{.status.revision}'=2 certificate/bench-mldsa44 --timeout=30s || exit 1
+    save_secret bench-mldsa44 new ;;
   issue-own-csr)
     issuer || exit 1
+    DOMAIN="cert-manager-own-$SUFFIX"
     own_csr cert-manager || exit 1
     cat >"$M/own.yaml" <<Y
 apiVersion: cert-manager.io/v1

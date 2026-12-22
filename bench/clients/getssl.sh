@@ -8,6 +8,8 @@ GETSSL_TAG="${GETSSL_TAG:-v2.53}"
 GETSSL_COMMIT="${GETSSL_COMMIT:-7d7bc89ca6d8eb63f53b89a1a121785f40526ccc}"
 S="$WORK/getssl"
 
+# On cactus every step ends with: curl "Link,https://..." failed with 3. That is not about MTCs: getssl 2.53 takes any
+# response header containing "location", and cactus always sends "Access-Control-Expose-Headers: Link, ..., Location, ...".
 # getssl reads DOMAIN and CA from its environment as if they came from its own command line, so unset the bench's variables
 gs() { env -u DOMAIN -u CA -u PROFILE "$S/getssl" -U -w "$H" "$@" "$DOMAIN"; }
 prepare() {   # prepare <working dir>
