@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# getssl (bash), git checkout of the latest release pinned by commit. Key types: RSA and ECDSA only.
+# It has no "use my CSR" option as such, but it uses a <domain>.key and <domain>.csr already present in its domain folder.
+set -uo pipefail
+. "$(dirname "$0")/../lib.sh"
+. "$BENCH/client-helpers.sh"
+GETSSL_TAG="${GETSSL_TAG:-v2.53}"
+GETSSL_COMMIT="${GETSSL_COMMIT:-7d7bc89ca6d8eb63f53b89a1a121785f40526ccc}"
+S="$WORK/getssl"
+
+gs() { "$S/getssl" -U -w "$H" "$@" "$DOMAIN"; }
+prepare() {   # prepare <working dir>
+  H="$1"; mkdir -p "$H/$DOMAIN" "$CHALLENGES"; : >"$H/getssl.cfg"
+  {
+    echo "CA=\"$DIR_URL\""
+    echo "ACCOUNT_EMAIL=\"bench@$SUFFIX\""
+    echo "ACCOUNT_KEY=\"$H/account.key\""
+    echo "SANS=\"\""
+    echo "PROFILE=\"${PROFILE:-}\""
+    echo "ACL=('$CHALLENGES')"
+    echo "USE_SINGLE_ACL=\"true\""
+    echo "SKIP_HTTP_TOKEN_CHECK=\"true\""   # the name resolves only for the CA, not for the runner
+    echo "CHECK_REMOTE=\"false\""
+  } >"$H/$DOMAIN/getssl.cfg"
+}
+
+case "${1:-}" in
+  meta) echo '{"name":"getssl","homepage":"https://github.com/srvrco/getssl","kind":"client"}' ;;
+  install)
+    set -e; block_public_cas
+    git clone -q --depth 1 -b "$GETSSL_TAG" https://github.com/srvrco/getssl "$S"
+    test "$(git -C "$S" rev-parse HEAD)" = "$GETSSL_COMMIT"
+    echo "${GETSSL_TAG#v}"
+    ;;
+  steps) if [ "${CA:-}" = boulder ]; then echo "issue issue-own-csr"; else echo "issue renew issue-own-csr"; fi ;;
+  issue)
+    prepare "$WORK/getssl-home"
+    with_webroot gs || exit $?
+    keep_mtc "$H/$DOMAIN/$DOMAIN.crt" "$H/$DOMAIN/$DOMAIN.key" getssl ;;
+  renew)
+    prepare "$WORK/getssl-home"
+    with_webroot gs -f || exit $?
+    keep_mtc "$H/$DOMAIN/$DOMAIN.crt" "$H/$DOMAIN/$DOMAIN.key" getssl new ;;
+  issue-own-csr)
+    prepare "$WORK/getssl-own"
+    own_csr getssl || exit $?
+    cp "$WORK/getssl-own.key" "$H/$DOMAIN/$DOMAIN.key"; cp "$WORK/getssl-own.csr" "$H/$DOMAIN/$DOMAIN.csr"
+    with_webroot gs || exit $?
+    cmp -s "$WORK/getssl-own.key" "$H/$DOMAIN/$DOMAIN.key" || echo "bench: getssl replaced the ML-DSA-44 key it was given"
+    keep_mtc "$H/$DOMAIN/$DOMAIN.crt" "$H/$DOMAIN/$DOMAIN.key" getssl ;;
+  *) usage_error "${1:-}" ;;
+esac
