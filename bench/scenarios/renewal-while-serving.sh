@@ -2,6 +2,8 @@
 # Renewal on a live site: nginx serves the client's MTC from the client's own path, port 80 answers HTTP-01 from a
 # webroot, the client renews while nginx keeps running, nginx reloads. Is the new certificate served, and does it verify?
 # Each client uses its own registered domain (Boulder's test config allows 2 certificates per registered domain).
+# acmesh-redirect: the same with a site that redirects http to https, as most sites do. The CA's validator (Go) must then
+# connect to the site's own TLS server; first with only the MTC there, then with an ECDSA certificate beside it.
 # Last step, no client: what a reload does when a site at the default security level moves from ECDSA to an MTC.
 set -uo pipefail
 . "$(dirname "$0")/../lib.sh"
@@ -14,11 +16,23 @@ setup() {
   case "$id" in
     lego) port=9801; crt="$D/lego-home/certificates/$dom.crt"; key="$D/lego-home/certificates/$dom.key" ;;
     acmesh) port=9802; crt="$D/acmesh-live/fullchain.pem"; key="$D/acmesh-live/key.pem" ;;
+    acmesh-redirect) port=443; crt="$D/acmesh-redirect-live/fullchain.pem"; key="$D/acmesh-redirect-live/key.pem" ;;
   esac
 }
 
-conf() {   # conf http|https : port 80 for HTTP-01, plus the TLS site once there is a certificate
-  local tls=""
+# conf http|https|redirect|redirect-dual : port 80 for HTTP-01, plus the TLS site once there is a certificate.
+conf() {
+  local tls="" port80="location /.well-known/acme-challenge/ { root $www; }" ec=""
+  if [[ "$1" == redirect* ]]; then
+    port80='return 301 https://$host$request_uri;'
+    if [ "$1" = redirect-dual ]; then
+      openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout "$c.ec.key" -out "$c.ec.crt" -days 2 \
+        -subj "/CN=$dom" -addext "subjectAltName=DNS:$dom" 2>/dev/null
+      ec="ssl_certificate $c.ec.crt; ssl_certificate_key $c.ec.key;"
+    fi
+    tls="server { listen $port ssl; listen [::]:$port ssl; server_name $dom; ssl_ciphers DEFAULT:@SECLEVEL=0;
+    ssl_certificate $crt; ssl_certificate_key $key; $ec location /.well-known/acme-challenge/ { root $www; } }"
+  fi
   [ "$1" = https ] && tls="server { listen $port ssl; server_name $dom; ssl_ciphers DEFAULT:@SECLEVEL=0;
     ssl_certificate $crt; ssl_certificate_key $key; location / { return 200 \"ok\n\"; } }"
   cat >"$c.conf" <<C
@@ -26,7 +40,7 @@ pid $c.pid;
 error_log $c.err;
 events {}
 http { access_log off;
-  server { listen 80; listen [::]:80; server_name $dom; location /.well-known/acme-challenge/ { root $www; } }
+  server { listen 80; listen [::]:80; server_name $dom; $port80 }
   $tls
 }
 C
@@ -40,6 +54,14 @@ lego() {
 }
 acmesh() { sudo "$WORK/acme.sh/acme.sh" --home "$D/acmesh-home" --server "$DIR_URL" -d "$dom" "$@"; }
 
+# Drop the CA's still-valid authorization, so that the renewal has to pass HTTP-01 again, as it would days later.
+forget_authorization() {
+  # --deactivate reads the domain's settings from the RSA/ECDSA folder only; give it a copy of the ML-DSA one.
+  local h="$D/acmesh-home"
+  sudo mkdir -p "$h/$dom" && sudo cp "$h/${dom}_mldsa/$dom.conf" "$h/$dom/$dom.conf"
+  acmesh --deactivate
+}
+
 issue() {
   case "$id" in
     lego)
@@ -47,11 +69,11 @@ issue() {
         sudo "$WORK/bin/lego" accounts register --server "$DIR_URL" --accept-tos --email "bench@$SUFFIX" --path "$D/lego-home" --key-type EC384 || return $?
       fi
       lego ;;
-    acmesh)
+    acmesh*)
       local ap=(); [ -n "${PROFILE:-}" ] && ap=(--cert-profile "$PROFILE")
       acmesh --issue -w "$www" --keylength mldsa-44 "${ap[@]}" || return $?
       # The documented way to hand files to a web server: --install-cert with a reload command, repeated on every renewal.
-      mkdir -p "$D/acmesh-live"
+      mkdir -p "$(dirname "$crt")"
       acmesh --install-cert --mldsa --key-file "$key" --fullchain-file "$crt" \
         --reloadcmd "if [ -s $c.pid ]; then nginx -c $c.conf -s reload; fi" ;;
   esac
@@ -70,6 +92,24 @@ site_ok() {
 
 p() { local step="$1"; shift; probe "scenario--renewal-while-serving--$id--$(tr -c 'a-z0-9\n' '-' <<<"$step")" \
   kind=scenario id=renewal-while-serving client="$id" step="$id: $step" -- "$0" "$@"; }
+
+# Boulder only: cactus does not validate, so a redirect cannot make it fail.
+run_redirect() {
+  setup acmesh-redirect
+  if [ "$CA" != boulder ]; then
+    p "renew behind an http to https redirect" _not_applicable; return
+  fi
+  sudo mkdir -p "$www"; free_port80; conf http
+  sudo nginx -c "$c.conf" || { echo "nginx did not start on port 80"; return; }
+  if p "issue" _issue "$id"; then
+    sudo cat "$crt" >"$c.first.pem"; conf redirect; sudo nginx -c "$c.conf" -s reload; sleep 2
+    p "renew behind an http to https redirect with only the mtc" _renew "$id"
+    conf redirect-dual; sudo nginx -c "$c.conf" -s reload; sleep 2
+    p "renew behind an http to https redirect with mtc and ecdsa" _renew "$id"
+    p "new certificate served after reload" _renewed "$id"
+  fi
+  sudo nginx -c "$c.conf" -s stop
+}
 
 run_client() {
   setup "$1"
@@ -121,6 +161,7 @@ case "${1:-}" in
   run)
     mkdir -p "$D"
     for client in lego acmesh; do run_client "$client"; done
+    run_redirect
     id=nginx; p "switch from ecdsa to an mtc at the default security level" _switch
     free_port80
     ;;
@@ -130,12 +171,13 @@ case "${1:-}" in
     setup "$2"; shift 2
     case "$id" in
       lego) lego --renew-force --no-random-sleep "$@" && sudo nginx -c "$c.conf" -s reload ;;
-      acmesh) acmesh --renew --force --mldsa ;;
+      acmesh*) forget_authorization || exit $?; acmesh --renew --force --mldsa ;;
     esac ;;
   _renewed)
     setup "$2"; sleep 2
     [ "$(fp "$crt")" != "$(fp "$c.first.pem")" ] || { echo "the certificate on disk is still the first one: nothing was renewed"; exit 1; }
     echo "first:   $(fp "$c.first.pem")"; site_ok ;;
   _switch) switch ;;
+  _not_applicable) echo "cactus does not validate domains, so a redirect cannot make a renewal fail"; exit 77 ;;
   *) usage_error "${1:-}" ;;
 esac
