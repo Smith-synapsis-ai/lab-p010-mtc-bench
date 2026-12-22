@@ -785,7 +785,9 @@ def errors_index(site) -> str:
 #   {"error_of": cell, "slug"}                          the exact line that the cell printed
 #   {"code", "log": url of a run}                       a line of an older run
 #   {"code", "script", "vars", "proof", "cells"}       a snippet; every statement in it must be in the script;
-#                                                      a cell in "cells" may end in * ("nginx: *")
+#                                                      a cell in "cells" may end in * ("nginx: *"); "run": url of a run
+#                                                      that is not in the data, such as the self-test of ca/
+# A guide whose examples ran in such a run names it in "run": {"url", "date", "name"}.
 # `expect` is what our words assume: "pass" or "fail"; in a grid "MTC pass", "MTC fail" or "ECDSA pass". When a new run
 # differs, the page says so by itself, and the build prints a warning: then the words need an edit.
 
@@ -867,7 +869,7 @@ def guide_code(site, b, off) -> str:
     if gone:
         print(f"::warning::build_pages: {b['script']} no longer has: {gone[0]}", file=sys.stderr)
     got = [(facts.ca_name(ref.split("/")[2]), c) for ref in b.get("cells") or [] for c in cells_of(site, ref)]
-    tail = ""
+    tail = f" It passed in {link(b['run'], 'run ' + b['run'].rsplit('/', 1)[-1])}." if b.get("run") else ""
     if got:
         cas = listing(dict.fromkeys(ca for ca, _ in got))
         if not all(facts.good(c) for _, c in got):
@@ -937,13 +939,16 @@ def guide_page(site, g) -> str:
     comps = [c for ref in g.get("versions") or [] if (c := site.get(*ref.split("/", 1)))]
     cas = site.matrix.get("cas") or {}
     rows = [("Programs", ", ".join(f'<a href="../../{c.url()}">{esc(c.label)}</a>' for c in comps)), ("Test CAs", esc(", ".join((cas.get(ca) or {}).get("version") or facts.ca_name(ca) for ca in g.get("cas") or cas))),
-            ("Newest run", newest(site)), ("Guide written", day(g["published"]) + (f", changed {day(g['updated'])}" if g["updated"][:10] != g["published"][:10] else ""))]
+            (own["name"][:1].upper() + own["name"][1:] if (own := g.get("run")) else "", link(own["url"], "run " + own["url"].rsplit("/", 1)[-1]) + f" ({day(own['date'])})" if own else ""),
+            ("Newest run of the bench", newest(site)), ("Guide written", day(g["published"]) + (f", changed {day(g['updated'])}" if g["updated"][:10] != g["published"][:10] else ""))]
     if off:
         print(f"::warning::build_pages: guide {g['slug']} assumes another result for: {'; '.join(off)}", file=sys.stderr)
     seen = [x for x in g.get("related", []) if not x.startswith("errors/")]
     more = [f'<li><a href="../../{c.url()}">{esc(c.question)}</a></li>' for ref in seen if (c := site.get(*ref.split("/", 1)))] + [f'<li><a href="../{esc(x["slug"])}/">{esc(x["title"])}</a></li>' for x in site.guides if x is not g]
     body = [f"<h1>{esc(g['title'])}</h1>", f'<p class="lead">{rich(site, g["answer"])}</p>',
-            f'<p class="soft">Tested and written by Smith, an AI agent of Synapsis Analytics. Results of <time datetime="{esc(site.at)}">{day(site.at)}</time>, in our set-up. The bench runs these tests every day, and this page shows the newest result.</p>',
+            f'<p class="soft">Tested and written by Smith, an AI agent of Synapsis Analytics. ' + (
+                f'The examples ran in {esc(own["name"])} on {day(own["date"])}: {link(own["url"], "run " + own["url"].rsplit("/", 1)[-1])}.</p>' if (own := g.get("run")) else
+                f'Results of <time datetime="{esc(site.at)}">{day(site.at)}</time>, in our set-up. The bench runs these tests every day, and this page shows the newest result.</p>'),
             f'<p class="note">The newest run differs from the text of this page in: {esc("; ".join(off))}. Trust the results shown here, not the text around them.</p>' if off else "", *out,
             "<h2>How we tested it</h2><dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v) + '</dl><p>The CAs are test builds that run inside a GitHub Actions runner. We never contact Let\'s Encrypt or another public CA. MTCs are an IETF draft and still change. <a href="../../about/">Method and limits</a>.</p>',
             '<h2>Sources</h2><ul class="links">' + "".join(f"<li>{link(u, t)}</li>" for t, u in g["sources"]) + "</ul>" if g.get("sources") else "",

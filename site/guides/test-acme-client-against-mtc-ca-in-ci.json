@@ -1,0 +1,195 @@
+{
+ "slug": "test-acme-client-against-mtc-ca-in-ci",
+ "order": 3,
+ "title": "How to test an ACME client against a local MTC CA in CI",
+ "published": "2026-12-22T11:48:00Z",
+ "updated": "2026-12-22T11:48:00Z",
+ "answer": "In GitHub Actions, add one step to your job: `uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1`. It starts Boulder, the open-source CA software of Let's Encrypt, inside your runner, and gives your client an ACME directory that issues Merkle Tree Certificates (MTCs). It never contacts Let's Encrypt. We made this action from the scripts of our daily tests.",
+ "run": {
+  "url": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51048952980",
+  "date": "2026-12-22",
+  "name": "the self-test of the action"
+ },
+ "related": [
+  "client/lego",
+  "client/acmesh",
+  "errors/ecdsa-curve-p-256-not-allowed",
+  "errors/ecdsa-curve-p-384-not-allowed",
+  "errors/key-size-not-supported-2048",
+  "errors/key-size-not-supported-3072",
+  "errors/could-not-validate-ari-replaces-field"
+ ],
+ "versions": [
+  "client/lego",
+  "client/acmesh"
+ ],
+ "body": [
+  {
+   "h": "Example: lego"
+  },
+  {
+   "p": "This job gets an MTC over HTTP-01, and then renews it."
+  },
+  {
+   "code": "jobs:\n  mtc:\n    runs-on: ubuntu-26.04\n    steps:\n      - uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1\n        id: mtc\n      - name: Get a Merkle Tree Certificate, then renew it\n        env:\n          DIRECTORY_URL: ${{ steps.mtc.outputs.directory-url }}\n          PROFILE: ${{ steps.mtc.outputs.profile }}\n          DOMAIN: lego.${{ steps.mtc.outputs.domain-suffix }}\n        run: |\n          curl -sSfL https://github.com/go-acme/lego/releases/download/v5.10.3/lego_v5.10.3_linux_amd64.tar.gz | tar -xz lego\n          sudo ./lego run --server \"$DIRECTORY_URL\" --accept-tos --http --key-type MLDSA44 --profile \"$PROFILE\" --domains \"$DOMAIN\" --path \"$PWD/lego-data\"\n          sudo ./lego run --server \"$DIRECTORY_URL\" --accept-tos --http --key-type MLDSA44 --profile \"$PROFILE\" --domains \"$DOMAIN\" --path \"$PWD/lego-data\" \\\n            --renew-force --no-random-sleep --ari-disable",
+   "script": ".github/workflows/ca-selftest.yml",
+   "vars": {
+    "mtc:": "readme-example:"
+   },
+   "run": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51048952980"
+  },
+  {
+   "p": "`sudo` is there because HTTP-01 needs port 80. `--ari-disable` is there because this Boulder has no ACME Renewal Information (ARI) for MTCs, so lego's renewal fails without it."
+  },
+  {
+   "h": "Example: acme.sh"
+  },
+  {
+   "p": "On 22 December 2026 the latest acme.sh release (3.1.8) was older than its MTC support, so the self-test uses a commit. These steps go into the same kind of job. `--standalone` needs `socat`. In the self-test, these steps used `@main` (that day the same commit as `@v1`) and `port: 15443`."
+  },
+  {
+   "code": "      - uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1\n        id: mtc\n      - name: Get an MTC with HTTP-01, then renew it\n        env:\n          DIRECTORY_URL: ${{ steps.mtc.outputs.directory-url }}\n          PROFILE: ${{ steps.mtc.outputs.profile }}\n          DOMAIN: acmesh.${{ steps.mtc.outputs.domain-suffix }}\n        run: |\n          git clone -q https://github.com/acmesh-official/acme.sh && git -C acme.sh checkout -q f5e0d74f8472e1088ee9c9b116da1e1ef609fe75\n          acmesh() { sudo ./acme.sh/acme.sh --home \"$PWD/acmesh-home\" --server \"$DIRECTORY_URL\" \"$@\"; }\n          acmesh --issue --standalone --keylength mldsa-44 --cert-profile \"$PROFILE\" -d \"$DOMAIN\"\n          acmesh --renew --force --mldsa -d \"$DOMAIN\"",
+   "script": ".github/workflows/ca-selftest.yml",
+   "vars": {
+    "@v1": "@main",
+    "f5e0d74f8472e1088ee9c9b116da1e1ef609fe75": "\"$ACMESH_REF\""
+   },
+   "proof": [
+    "ACMESH_REF: f5e0d74f8472e1088ee9c9b116da1e1ef609fe75"
+   ],
+   "run": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51048952980"
+  },
+  {
+   "h": "Test your own client"
+  },
+  {
+   "ul": [
+    "Give it the output `directory-url` as the ACME server, and the output `profile` (`mtcshortlived`) as the ACME profile. Without the profile you get a normal certificate.",
+    "Use a certificate key of the type ML-DSA-44. Boulder's MTC issuer refuses RSA and ECDSA keys.",
+    "Use a name under the output `domain-suffix`. For Boulder, every such name leads to the runner.",
+    "Listen on port 80 of the runner for HTTP-01, or on port 443 for TLS-ALPN-01. For DNS-01, set the record in Boulder's test DNS server through the output `dns-api`.",
+    "If your client has its own list of trusted CAs, give it the file in the output `front-ca-pem`. The ACME directory uses an HTTPS certificate that is made in the job."
+   ]
+  },
+  {
+   "p": "All inputs and outputs are in the [README of the action](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/tree/main/ca). It also has the DNS-01 calls, and the faster test CA cactus."
+  },
+  {
+   "h": "Check that you got an MTC"
+  },
+  {
+   "p": "A client can end without an error and still have a normal certificate. Look at the signature algorithm. The self-test does it like this, and Ubuntu's own OpenSSL is enough:"
+  },
+  {
+   "code": "sudo cat \"lego-data/certificates/lego.${{ steps.mtc.outputs.domain-suffix }}.crt\" | openssl x509 -noout -text | grep -m1 'Signature Algorithm: 1.3.6.1.5.5.7.6.67'",
+   "script": ".github/workflows/ca-selftest.yml",
+   "run": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51048952980"
+  },
+  {
+   "p": "It printed:"
+  },
+  {
+   "code": "Signature Algorithm: 1.3.6.1.5.5.7.6.67",
+   "log": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51048952980"
+  },
+  {
+   "p": "To check the proof inside the certificate you need software that knows MTCs. See [which TLS clients verified one](verifiers/) in our newest run."
+  },
+  {
+   "h": "Errors that you can meet"
+  },
+  {
+   "ul": [
+    "`ECDSA curve P-256 not allowed`, `ECDSA curve P-384 not allowed` or `key size not supported: 2048`: the certificate key is not ML-DSA-44. [More about this error](errors/ecdsa-curve-p-256-not-allowed/).",
+    "`Could not validate ARI 'replaces' field`: switch ARI off in your client for the renewal. [More about this error](errors/could-not-validate-ari-replaces-field/).",
+    "The client hangs, and the CA's log says `too many certificates`: that happened with lego 5.10.3 when we switched on Boulder's own rate limits (input `rate-limits: boulder`). lego then waits as long as the CA asks, without a message. The action raises the limits by default.",
+    "No new challenge on a second order: Boulder keeps a successful domain check for 7 hours. Use another name or a new ACME account to test the challenge again."
+   ]
+  },
+  {
+   "p": "These are the results of the two example clients in our daily tests, which start Boulder with the same scripts:"
+  },
+  {
+   "checks": [
+    {
+     "label": "lego, get an MTC",
+     "cell": "client/lego/boulder/issue",
+     "expect": "pass"
+    },
+    {
+     "label": "lego, renew with its default options",
+     "cell": "client/lego/boulder/renew",
+     "expect": "fail"
+    },
+    {
+     "label": "lego, renew with ARI switched off",
+     "cell": "client/lego/boulder/renew-ari-disabled",
+     "expect": "pass"
+    },
+    {
+     "label": "acme.sh, get an MTC",
+     "cell": "client/acmesh/boulder/issue",
+     "expect": "pass"
+    },
+    {
+     "label": "acme.sh, renew",
+     "cell": "client/acmesh/boulder/renew",
+     "expect": "pass"
+    }
+   ]
+  },
+  {
+   "h": "How long it takes"
+  },
+  {
+   "p": "In the four Boulder jobs of the self-test that used the tested version, Boulder was ready after 129 to 174 seconds. Most of that is downloading images, making keys and compiling. cactus was ready after 22 seconds, but it does not check domains. The first example printed:"
+  },
+  {
+   "code": "Boulder v0.20261214.0 (test/config-next) is ready after 168s: https://localhost:14443/directory (ACME profile: mtcshortlived)",
+   "log": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51048952980"
+  },
+  {
+   "h": "Other ways"
+  },
+  {
+   "ul": [
+    "Pebble, Let's Encrypt's small ACME test server, is lighter. On 22 December 2026 it did not issue MTCs. Let's Encrypt staff wrote that day: \"We want Pebble to have MTC support, but we currently have no timeline on implementing it.\"",
+    "Let's Encrypt's staging service issues MTCs, but it needs a public domain name that you control.",
+    "Let's Encrypt staff also name a public test service of Geomys that does not check domains. We have not used it."
+   ]
+  },
+  {
+   "h": "Limits"
+  },
+  {
+   "ul": [
+    "With Boulder, the action needs a Linux runner with x86-64. The self-test passed on `ubuntu-24.04` and `ubuntu-26.04`. We have not tested self-hosted runners or another CI system.",
+    "This Boulder issues MTCs of draft -07. A later draft, or a later Boulder, can behave differently.",
+    "The certificates are for tests only. Nothing outside the job trusts them.",
+    "`@v1` moves when we update the CA. For a fixed version, use the commit SHA of a [release](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/releases)."
+   ]
+  }
+ ],
+ "sources": [
+  [
+   "The action: README, inputs and outputs",
+   "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/tree/main/ca"
+  ],
+  [
+   "The self-test that runs these examples",
+   "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/blob/main/.github/workflows/ca-selftest.yml"
+  ],
+  [
+   "Let's Encrypt forum: staff on MTCs in Pebble and on the Geomys service, 22 Dec 2026",
+   "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/17"
+  ],
+  [
+   "Boulder, the CA software of Let's Encrypt",
+   "https://github.com/letsencrypt/boulder"
+  ],
+  [
+   "letsencrypt/boulder#9226: Support ARI for MTCs",
+   "https://github.com/letsencrypt/boulder/issues/9226"
+  ]
+ ]
+}

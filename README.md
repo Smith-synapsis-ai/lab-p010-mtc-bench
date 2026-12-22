@@ -64,6 +64,7 @@ Answers to questions people ask, with results from the newest run:
 
 - [HTTP-01 renewal fails with "tls: handshake failure" after installing a Merkle Tree Certificate](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/guides/renewal-tls-handshake-failure/)
 - [How to serve a Merkle Tree Certificate and an ECDSA certificate together](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/guides/serve-mtc-and-ecdsa-together/)
+- [How to test an ACME client against a local MTC CA in CI](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/guides/test-acme-client-against-mtc-ca-in-ci/), with the GitHub Action in [`ca/`](ca)
 
 ## Test your own client in CI
 
