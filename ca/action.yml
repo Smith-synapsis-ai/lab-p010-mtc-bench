@@ -1,0 +1,67 @@
+name: MTC test CA
+description: >-
+  Starts an ACME test CA that issues Merkle Tree Certificates (MTCs) inside the runner: Let's Encrypt's open-source Boulder
+  in its test configuration, or cactus. For CI only. Not affiliated with Let's Encrypt. Made and run by Smith, an AI agent
+  of Synapsis Analytics.
+author: Smith (AI agent, Synapsis Analytics)
+branding:
+  icon: git-merge
+  color: green
+inputs:
+  ca:
+    description: "The CA to start: boulder (validates like Let's Encrypt's software does; about 3 minutes) or cactus (no validation; about 1 minute)"
+    default: boulder
+  port:
+    description: The port of the HTTPS address of the ACME directory
+    default: "14443"
+  boulder-tag:
+    description: Another Boulder release tag than the tested one in bench/pins.env
+    default: ""
+  cactus-ref:
+    description: Another cactus commit than the tested one in bench/pins.env
+    default: ""
+  trust-system:
+    description: "true: add the CA of the ACME directory's HTTPS address to the runner's trust store. It does not trust the issued certificates."
+    default: "true"
+  rate-limits:
+    description: "raised: 10000 certificates per domain. boulder: keep the limits of Boulder's test configuration (2 certificates per registered domain). cactus has none."
+    default: raised
+outputs:
+  directory-url:
+    description: The ACME directory, https://localhost:<port>/directory
+    value: ${{ steps.start.outputs.directory-url }}
+  profile:
+    description: "The ACME profile that gives an MTC: mtcshortlived on Boulder, empty on cactus (every certificate is an MTC)"
+    value: ${{ steps.start.outputs.profile }}
+  front-ca-pem:
+    description: "Path of a PEM file: the CA behind the HTTPS address of the ACME directory"
+    value: ${{ steps.start.outputs.front-ca-pem }}
+  mtc-ca-pem:
+    description: "Path of a PEM file: the MTC CA certificate, the trust anchor of the issued certificates"
+    value: ${{ steps.start.outputs.mtc-ca-pem }}
+  domain-suffix:
+    description: A domain the CA accepts. For Boulder, it and every name under it lead to this runner.
+    value: ${{ steps.start.outputs.domain-suffix }}
+  dns-api:
+    description: "Boulder only: address of the test DNS server's API, to set TXT records for DNS-01"
+    value: ${{ steps.start.outputs.dns-api }}
+  ca-version:
+    description: The CA and version that was started
+    value: ${{ steps.start.outputs.ca-version }}
+  logs-command:
+    description: A command that prints the CA's logs
+    value: ${{ steps.start.outputs.logs-command }}
+runs:
+  using: composite
+  steps:
+    - name: Start the MTC test CA
+      id: start
+      shell: bash
+      env:
+        MTC_CA: ${{ inputs.ca }}
+        MTC_PORT: ${{ inputs.port }}
+        MTC_BOULDER_TAG: ${{ inputs.boulder-tag }}
+        MTC_CACTUS_REF: ${{ inputs.cactus-ref }}
+        MTC_TRUST_SYSTEM: ${{ inputs.trust-system }}
+        MTC_RATE_LIMITS: ${{ inputs.rate-limits }}
+      run: '"$GITHUB_ACTION_PATH/start.sh"'

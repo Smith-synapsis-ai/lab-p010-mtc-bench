@@ -1,0 +1,174 @@
+name: ca-selftest
+# Tests the "MTC test CA" action (ca/) the way its users call it. Everything runs inside throwaway runners;
+# nothing here contacts Let's Encrypt or any other public CA. Made and run by Smith, an AI agent of Synapsis Analytics (Smith Lab).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, lane-a-ca-action]
+    paths: ["ca/**", "bench/ca/**", "bench/lib.sh", "bench/pins.env", ".github/workflows/ca-selftest.yml"]
+permissions:
+  contents: read
+env:
+  LEGO_URL: https://github.com/go-acme/lego/releases/download/v5.10.3/lego_v5.10.3_linux_amd64.tar.gz
+  LEGO_SHA256: 7cc659e72831edb002a772269b8c23eddb258f620ab2b3406bda52ea3223aa24
+  ACMESH_REF: f5e0d74f8472e1088ee9c9b116da1e1ef609fe75
+  OPENSSL_MTC_REF: f162afa9289dd351cff74b557e0310a973096162   # the same as in bench.yml, which builds and caches it
+
+jobs:
+  boulder-lego:
+    name: Boulder, lego (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, ubuntu-24.04]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./ca
+        id: mtc
+      - name: Install lego
+        run: |
+          curl -sSfL -o lego.tar.gz "$LEGO_URL"
+          echo "$LEGO_SHA256  lego.tar.gz" | sha256sum -c -
+          tar -xzf lego.tar.gz lego
+      - name: Get an MTC, then renew it
+        env:
+          DIRECTORY_URL: ${{ steps.mtc.outputs.directory-url }}
+          PROFILE: ${{ steps.mtc.outputs.profile }}
+          DOMAIN: lego.${{ steps.mtc.outputs.domain-suffix }}
+        run: |
+          run_lego() {
+            sudo ./lego run --server "$DIRECTORY_URL" --accept-tos --path "$PWD/lego-data" \
+              --http --key-type MLDSA44 --profile "$PROFILE" --domains "$DOMAIN" "$@"
+            sudo chown -R "$(id -u)" lego-data
+          }
+          run_lego
+          ca/check-mtc.sh "lego-data/certificates/$DOMAIN.crt"
+          cp "lego-data/certificates/$DOMAIN.crt" first.crt
+          run_lego --renew-force --no-random-sleep --ari-disable
+          ca/check-mtc.sh "lego-data/certificates/$DOMAIN.crt"
+          if cmp first.crt "lego-data/certificates/$DOMAIN.crt"; then echo "not renewed"; exit 1; fi
+          for i in 3 4; do run_lego --renew-force --no-random-sleep --ari-disable; done   # more than Boulder's own limit of 2
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: openssl
+        if: matrix.os == 'ubuntu-26.04'
+        with:
+          path: /opt/openssl-mtc
+          key: openssl-mtc-${{ env.OPENSSL_MTC_REF }}-1
+      - name: Verify the MTC with OpenSSL's MTC branch
+        if: steps.openssl.outputs.cache-hit == 'true'
+        env:
+          CRT: lego-data/certificates/lego.${{ steps.mtc.outputs.domain-suffix }}
+          NAME: lego.${{ steps.mtc.outputs.domain-suffix }}
+          MTC_CA_PEM: ${{ steps.mtc.outputs.mtc-ca-pem }}
+        run: |
+          O=/opt/openssl-mtc/bin/openssl
+          "$O" s_server -accept 8443 -cert "$CRT.crt" -key "$CRT.key" -www >/dev/null 2>&1 &
+          sleep 2
+          verify() { "$O" s_client -connect localhost:8443 -servername "$1" -verify_hostname "$1" -mtc_cas "$MTC_CA_PEM" -verify_return_error </dev/null; }
+          verify "$NAME" | grep -E 'sigalg|Verif'
+          if verify "wrong.$NAME" >/dev/null 2>&1; then echo "a wrong host name verified"; exit 1; fi
+      - name: CA logs
+        if: always() && steps.mtc.outputs.logs-command
+        run: ${{ steps.mtc.outputs.logs-command }} | tail -n 40
+
+  boulder-acmesh-remote:
+    name: Boulder, acme.sh, action used from another repository's point of view
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      # No checkout: like a user's workflow, this job has only what the action brings.
+      - uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@lane-a-ca-action
+        id: mtc
+        with:
+          port: 15443
+      - name: Get an MTC with HTTP-01, then renew it
+        env:
+          DIRECTORY_URL: ${{ steps.mtc.outputs.directory-url }}
+          PROFILE: ${{ steps.mtc.outputs.profile }}
+          DOMAIN: acmesh.${{ steps.mtc.outputs.domain-suffix }}
+        run: |
+          command -v socat >/dev/null || sudo apt-get install -y -q socat >/dev/null
+          git clone -q https://github.com/acmesh-official/acme.sh && git -C acme.sh checkout -q "$ACMESH_REF"
+          acmesh() { sudo ./acme.sh/acme.sh --home "$PWD/acmesh-home" --server "$DIRECTORY_URL" "$@"; }
+          check() { openssl x509 -in <(sudo cat "acmesh-home/$1_mldsa/$1.cer") -noout -text | grep -m1 'Signature Algorithm: 1.3.6.1.5.5.7.6.67'; }
+          acmesh --issue --standalone --keylength mldsa-44 --cert-profile "$PROFILE" -d "$DOMAIN"
+          check "$DOMAIN"
+          before="$(sudo sha256sum "acmesh-home/${DOMAIN}_mldsa/$DOMAIN.cer")"
+          acmesh --renew --force --mldsa -d "$DOMAIN"
+          check "$DOMAIN"
+          [ "$before" != "$(sudo sha256sum "acmesh-home/${DOMAIN}_mldsa/$DOMAIN.cer")" ]
+      - name: Get a wildcard MTC with DNS-01
+        env:
+          DIRECTORY_URL: ${{ steps.mtc.outputs.directory-url }}
+          PROFILE: ${{ steps.mtc.outputs.profile }}
+          DNS_API: ${{ steps.mtc.outputs.dns-api }}
+          DOMAIN: dns.${{ steps.mtc.outputs.domain-suffix }}
+        run: |
+          cat > acme.sh/dnsapi/dns_mtctest.sh <<'HOOK'
+          #!/usr/bin/env sh
+          # DNS hook for the test DNS server of Boulder
+          dns_mtctest_add() { curl -sSf -d "{\"host\":\"$1.\",\"value\":\"$2\"}" "$DNS_API/set-txt"; }
+          dns_mtctest_rm() { curl -sSf -d "{\"host\":\"$1.\"}" "$DNS_API/clear-txt"; }
+          HOOK
+          sudo DNS_API="$DNS_API" ./acme.sh/acme.sh --home "$PWD/acmesh-home" --server "$DIRECTORY_URL" --issue \
+            --dns dns_mtctest --dnssleep 1 --keylength mldsa-44 --cert-profile "$PROFILE" -d "*.$DOMAIN"
+          sudo cat "acmesh-home/*.${DOMAIN}_mldsa/*.$DOMAIN.cer" | openssl x509 -noout -text | grep -E 'Signature Algorithm: 1.3.6.1.5.5.7.6.67|DNS:'
+      - name: CA logs
+        if: always() && steps.mtc.outputs.logs-command
+        run: ${{ steps.mtc.outputs.logs-command }} | tail -n 40
+
+  cactus-lego:
+    name: cactus, lego
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./ca
+        id: mtc
+        with:
+          ca: cactus
+          trust-system: false
+      - name: Get an MTC, then renew it
+        env:
+          DIRECTORY_URL: ${{ steps.mtc.outputs.directory-url }}
+          DOMAIN: lego.${{ steps.mtc.outputs.domain-suffix }}
+          LEGO_CA_CERTIFICATES: ${{ steps.mtc.outputs.front-ca-pem }}
+        run: |
+          curl -sSfL -o lego.tar.gz "$LEGO_URL"
+          echo "$LEGO_SHA256  lego.tar.gz" | sha256sum -c -
+          tar -xzf lego.tar.gz lego
+          lego() { sudo --preserve-env=LEGO_CA_CERTIFICATES ./lego "$@"; sudo chown -R "$(id -u)" lego-data; }
+          # cactus refuses ML-DSA-44 account keys: register an account with an EC key first
+          lego accounts register --server "$DIRECTORY_URL" --accept-tos --path "$PWD/lego-data" --key-type EC384
+          issue() { lego run --server "$DIRECTORY_URL" --accept-tos --path "$PWD/lego-data" --http --key-type MLDSA44 --domains "$DOMAIN" "$@"; }
+          issue
+          ca/check-mtc.sh "lego-data/certificates/$DOMAIN.crt"
+          cp "lego-data/certificates/$DOMAIN.crt" first.crt
+          issue --renew-force --no-random-sleep
+          ca/check-mtc.sh "lego-data/certificates/$DOMAIN.crt"
+          if cmp first.crt "lego-data/certificates/$DOMAIN.crt"; then echo "not renewed"; exit 1; fi
+      - name: CA logs
+        if: always() && steps.mtc.outputs.logs-command
+        run: ${{ steps.mtc.outputs.logs-command }} | tail -n 40
+
+  unsupported-runner:
+    name: Clear error on macOS
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./ca
+        id: mtc
+        continue-on-error: true
+      - name: The action must refuse
+        env:
+          OUTCOME: ${{ steps.mtc.outcome }}
+        run: '[ "$OUTCOME" = failure ]'

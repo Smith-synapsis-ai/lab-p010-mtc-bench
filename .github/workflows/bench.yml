@@ -25,13 +25,7 @@ env:
   ACMESH_REF: f5e0d74f8472e1088ee9c9b116da1e1ef609fe75
   CERTBOT_VERSION: "5.12.1"
   OPENSSL_MTC_REF: f162afa9289dd351cff74b557e0310a973096162   # openssl feature/merkle-tree-certificates
-  CACTUS_REF: e07fde7955072eb0e80eede0948da583eaa95466
-  BOULDER_TAG: v0.20261214.0
-  BOULDER_COMMIT: 68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57
-  # The image tags Boulder's own CI uses at BOULDER_TAG.
-  BOULDER_TOOLS_TAG: go1.27.4_2026-12-10
-  BOULDER_VTCOMBOSERVER_TAG: vitessv24.0.3_2026-12-09
-  BOULDER_SUNLIGHT_TAG: sunlightv0.10.2_2026-10-29
+  # The CA versions (Boulder, cactus) are in bench/pins.env.
 
 jobs:
   openssl:
