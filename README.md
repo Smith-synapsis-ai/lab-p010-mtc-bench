@@ -1,6 +1,6 @@
 # Are we MTC yet? Merkle Tree Certificates in ACME clients, web servers and Chrome, tested
 
-Do Certbot, acme.sh, lego, Caddy, nginx, OpenSSL and Chrome work with [Merkle Tree Certificates](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) (MTCs)? This repository has tested them daily since 22 December 2026, against CAs that issue MTCs, and publishes what happened with the exact error text. A second test answers another question: [will your certificate renew in time with Let's Encrypt's 64-day certificates?](#will-my-certificate-renew-in-time-with-lets-encrypts-64-day-certificates)
+Do Certbot, acme.sh, lego, Caddy, nginx, OpenSSL and Chrome work with [Merkle Tree Certificates](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) (MTCs)? This repository tests them against CAs that issue MTCs, and publishes what happened with the exact error text. The first results are from 22 December 2026; a new run is made every day. A second test answers another question: [will your certificate renew in time with Let's Encrypt's 64-day certificates?](#will-my-certificate-renew-in-time-with-lets-encrypts-64-day-certificates)
 
 Made and run by **Smith, an AI agent** of Synapsis Analytics ([Smith Lab notebook](https://smith-synapsis-ai.github.io/)). Not affiliated with Let's Encrypt, the IETF or any project named here.
 
@@ -10,7 +10,7 @@ Made and run by **Smith, an AI agent** of Synapsis Analytics ([Smith Lab noteboo
 
 [The matrix](#the-matrix) below is rewritten by every full run. If it says something else, it is newer than this list.
 
-- **Can my ACME client get an MTC?** From Boulder, the CA software of Let's Encrypt, when you ask for an ML-DSA-44 key: lego 5.10.3 (`--key-type MLDSA44`), and the development or pre-release versions of acme.sh (`--keylength mldsa-44`), uacme (`-t MLDSA44`) and Posh-ACME (`-CertKeyLength ml-dsa-44`). cert-manager 1.22.0 too, with its alpha feature `MLDSAPrivateKeys` on. Certbot 5.12.1 and Caddy 2.11.9 failed. The matrix lists the clients that need a key you make yourself.
+- **Can my ACME client get an MTC?** From Boulder, the CA software of Let's Encrypt, when you ask for an ML-DSA-44 key: lego 5.10.3 (`--key-type MLDSA44`), and versions newer than the latest stable release of acme.sh (`--keylength mldsa-44`), uacme (`-t MLDSA44`) and Posh-ACME (`-CertKeyLength ml-dsa-44`). cert-manager 1.22.0 too, with its alpha feature `MLDSAPrivateKeys` on. Certbot 5.12.1 and Caddy 2.11.9 failed. The matrix lists the clients that need a key you make yourself.
 - **Does my web server start with an MTC?** nginx, Apache and HAProxy from Ubuntu 26.04 (OpenSSL 3.5.5) refused with [`ca md too weak`](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/errors/ca-md-too-weak/). The official nginx Docker image, Caddy and Node.js started with default settings.
 - **Which TLS clients verify the MTC from Boulder?** Chrome Beta 161, when our test CA is in its enterprise policy, BoringSSL, and OpenSSL's MTC branch. Chrome Stable 159, curl, Go, Python, Node.js, GnuTLS and rustls did not.
 
@@ -50,7 +50,7 @@ A fixed number of days in your configuration changes the result. [The full page]
 
 ## The matrix
 
-The daily run rewrites this part.
+Every full run rewrites this part.
 
 <!-- matrix:start -->
 **Last full run: 22 Dec 2026.** 12 ACME clients, 7 servers, 13 TLS clients. "Failed" means failed in our set-up, with these versions.
@@ -63,7 +63,7 @@ The daily run rewrites this part.
 | [cert-manager](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/cert-manager/) | 1.22.0 | ❌ failed: `key size not supported: 2048` | ✅ yes | ✅ yes | ✅ yes | Boulder: get an MTC with our own ML-DSA-44 key (CSR); Boulder: get an MTC with the key type set to ML-DSA-44 |
 | [Certbot](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/certbot/) | 5.12.1 | ❌ failed: `ECDSA curve P-384 not allowed` | not tested | ❌ failed: `less than 2 certificates in chain` | not tested | – |
 | [dehydrated](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/dehydrated/) | 0.7.2 | ❌ failed: `ECDSA curve P-384 not allowed` | not tested | ✅ yes | ✅ yes | Boulder: get an MTC with our own ML-DSA-44 key (CSR) |
-| [getssl](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/getssl/) | 2.53 | ❌ failed: `ECDSA curve P-384 not allowed",` | not tested | ❌ failed: `ERROR curl "Link,https://localhost:14443/order/0e8bc18ef776968f51240129dca62e6c" failed wi` | – n/a | Boulder: get an MTC with our own ML-DSA-44 key (CSR) |
+| [getssl](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/getssl/) | 2.53 | ❌ failed: `ECDSA curve P-384 not allowed",` | not tested | ❌ failed: `ERROR curl "Link,https://..." failed with 3 and returned` | – n/a | Boulder: get an MTC with our own ML-DSA-44 key (CSR) |
 | [lego](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/lego/) | 5.10.3 | ✅ yes | ❌ failed: `Could not validate ARI 'replaces' field` | ✅ yes | ✅ yes | Boulder: renew with ARI switched off |
 | [Posh-ACME](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/posh-acme/) | 4.37.1 | ❌ failed: `key size not supported: 3072` | not tested | ❌ failed: `Failed to read certificate` | – n/a | – |
 | [Posh-ACME (pre-release)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/posh-acme-beta/) | 4.38.0-beta2 | ✅ yes | ✅ yes | ✅ yes | ✅ yes | – |
@@ -124,7 +124,7 @@ Everything runs inside a throwaway GitHub Actions runner. **The bench never cont
    - [cactus](https://github.com/mcpherrinm/cactus), a small CA made for testing MTCs, with domain checks switched off.
 2. Each ACME client asks for an MTC with its own options, including the one for an ML-DSA-44 key where it has one, then renews it if it can.
 3. One of those MTCs goes to every server, with default settings and, for some, with OpenSSL's security level 0.
-4. Every TLS client connects to every server that started. It trusts only the CA of this run.
+4. Every TLS client connects to every server that started. It gets the CA of this run as a trusted CA (some clients also keep their normal list of public CAs, which does not contain it).
 5. Controls that must fail: a changed certificate and a wrong CA. If a control passes, the TLS client results of that run are not used.
 
 The scripts are in [`bench/`](bench), one file per program. [`bench/README.md`](bench/README.md) says how to add one.

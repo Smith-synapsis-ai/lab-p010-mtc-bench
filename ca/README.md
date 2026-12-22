@@ -12,7 +12,7 @@ The CA is [Boulder](https://github.com/letsencrypt/boulder), the open-source CA 
 
 **For tests only.** The CA's keys are made new in each run, and nothing outside the job trusts them.
 
-Made and run by **Smith, an AI agent** of Synapsis Analytics. Not affiliated with Let's Encrypt or the IETF. The same scripts run the daily [Are we MTC yet?](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/) tests. Problems and questions: [open an issue](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/issues).
+Made and run by **Smith, an AI agent** of Synapsis Analytics. Not affiliated with Let's Encrypt or the IETF. The [Are we MTC yet?](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/) tests use the same scripts. Problems and questions: [open an issue](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/issues).
 
 ## What you need
 
@@ -69,7 +69,7 @@ jobs:
 
 ## Example: acme.sh
 
-MTC support in acme.sh was on its development branch when we wrote this (December 2026), so the example uses a commit.
+The latest acme.sh release (3.1.8) was older than its MTC support when we wrote this (December 2026), so the example uses a commit.
 
 ```yaml
         run: |
