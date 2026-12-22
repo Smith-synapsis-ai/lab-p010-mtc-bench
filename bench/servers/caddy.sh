@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Caddy, official release binary checked against its checksums file, serving a certificate file (`tls <crt> <key>`).
 # Caddy uses Go's crypto/tls, not OpenSSL: there is no security-level setting.
+# fallback_sni: Caddy ends the handshake when a client asks for a name it has no certificate for. The Chrome verifiers
+# check that Chrome refuses this certificate under a wrong name, so the server must send it then too, as the others do.
 set -uo pipefail
 . "$(dirname "$0")/../lib.sh"
 CADDY_SERVER_VERSION="${CADDY_SERVER_VERSION:-2.11.9}"
@@ -25,6 +27,7 @@ case "${1:-}" in
 {
   admin off
   auto_https off
+  fallback_sni $name
 }
 https://$name:$port {
   tls $crt $key
