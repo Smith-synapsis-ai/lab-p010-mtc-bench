@@ -20,14 +20,15 @@ make_ecdsa() {
     -addext "basicConstraints=critical,CA:FALSE" -addext "keyUsage=critical,digitalSignature" 2>/dev/null
 }
 
-# start <set-up> <port>: both certificates in one server. All OpenSSL servers need security level 0 to load the MTC here.
+# start <set-up> <port>: both certificates in one server. All servers on the distro OpenSSL need security level 0 to load
+# the MTC. The -ecdsa-first set-ups make the server prefer its own order, with ECDSA before ML-DSA.
+SIGALGS="ECDSA+SHA256:mldsa44:RSA-PSS+SHA256"
 start() {
   local setup="$1" port="$2" c="$D/$1" M=/usr/lib/apache2/modules extra=""
   case "$setup" in
     nginx|nginx-ecdsa-first)
-      # The server's own signature-algorithm order decides only when it is told to prefer its own order.
       [ "$setup" = nginx-ecdsa-first ] &&
-        extra="ssl_prefer_server_ciphers on; ssl_conf_command SignatureAlgorithms ECDSA+SHA256:mldsa44:RSA-PSS+SHA256;"
+        extra="ssl_prefer_server_ciphers on; ssl_conf_command SignatureAlgorithms $SIGALGS;"
       cat >"$c.conf" <<C
 pid $c.pid;
 error_log $c.err;
@@ -39,7 +40,9 @@ http { access_log off; server { listen $port ssl; server_name $REF_NAME; ssl_cip
 C
       cat "$c.conf"
       sudo nginx -c "$c.conf" || { sudo cat "$c.err"; return 1; } ;;
-    apache)
+    apache|apache-ecdsa-first)
+      [ "$setup" = apache-ecdsa-first ] && extra="SSLHonorCipherOrder on
+  SSLOpenSSLConfCmd SignatureAlgorithms $SIGALGS"
       mkdir -p "$c/htdocs"; echo ok >"$c/htdocs/index.html"
       cat >"$c.conf" <<C
 ServerRoot $c
@@ -58,6 +61,7 @@ Listen $port https
   ServerName $REF_NAME
   SSLEngine on
   SSLCipherSuite $SECLEVEL0
+  $extra
   SSLCertificateFile $REF_CRT
   SSLCertificateKeyFile $REF_KEY
   SSLCertificateFile $D/ec.crt
@@ -84,15 +88,22 @@ frontend dual
 C
       cat "$c.cfg"
       haproxy -D -p "$c.pid" -f "$c.cfg" || return 1 ;;
-    caddy)
+    openssl-mtcbranch)
+      # s_server of the OpenSSL MTC branch: the only server here that knows what an MTC is.
+      setsid -f "$O" s_server -accept "$port" -cert "$REF_CRT" -key "$REF_KEY" -dcert "$D/ec.crt" -dkey "$D/ec.key" -www \
+        >"$c.err" 2>&1 </dev/null
+      sleep 1 ;;
+    caddy|caddy-ecdsa-listed-first)
+      local first="tls $REF_CRT $REF_KEY" second="tls $D/ec.crt $D/ec.key"
+      [ "$setup" = caddy-ecdsa-listed-first ] && { extra="$first"; first="$second"; second="$extra"; }
       cat >"$c.caddyfile" <<C
 {
   admin off
   auto_https off
 }
 https://$REF_NAME:$port {
-  tls $REF_CRT $REF_KEY
-  tls $D/ec.crt $D/ec.key
+  $first
+  $second
   respond "ok"
 }
 C
@@ -137,6 +148,9 @@ served_in() {
     [ "$got" = "$(fp "$REF_CRT")" ] && { echo MTC; return; }
     [ "$got" = "$(fp "$D/ec.crt")" ] && { echo ECDSA; return; }
   fi
+  # s_client prints no PEM when it stops at the verification error, but it does print the chain with the issuer.
+  grep -qE '^ +i:.*(1\.3\.6\.1\.5\.5\.7\.25\.3|trustAnchorID)' <<<"$1" && { echo MTC; return; }
+  grep -q '^ *i:CN=bench ECDSA CA' <<<"$1" && { echo ECDSA; return; }
   # goclient prints no PEM. A verified connection can only be the ECDSA one (its pool holds only that CA).
   grep -q '^verified: yes' <<<"$1" && { echo ECDSA; return; }
   grep -q 'issuer=.*bench ECDSA CA' <<<"$1" && { echo ECDSA; return; }
@@ -156,7 +170,8 @@ case "${1:-}" in
   run)
     make_ecdsa || { echo "could not make the ECDSA certificate"; exit 1; }
     port=9700
-    for setup in nginx nginx-ecdsa-first apache haproxy haproxy-ecdsa-listed-first caddy; do
+    for setup in nginx nginx-ecdsa-first apache apache-ecdsa-first haproxy haproxy-ecdsa-listed-first \
+        caddy caddy-ecdsa-listed-first openssl-mtcbranch; do
       port=$((port + 1))
       probe "scenario--dual-cert--$setup--start" kind=scenario id=dual-cert step="$setup: start" server="$setup" \
         -- "$0" _start "$setup" "$port" || continue
