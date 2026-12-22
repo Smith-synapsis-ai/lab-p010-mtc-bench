@@ -160,5 +160,205 @@
     "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51043454608"
    ]
   ]
+ },
+ "algorithm-identifier-in-public-key-not-recognised-2-16-840-1-101": {
+  "why": "The number `2.16.840.1.101.3.4.3.17` is the identifier of ML-DSA-44, a post-quantum key type. We gave Posh-ACME 4.37.1 our own certificate request (CSR) with an ML-DSA-44 key. Posh-ACME reads a CSR with the library BouncyCastle, and version 4.37.1 ships BouncyCastle 1.8.8, which does not know this key type. Posh-ACME stopped while it read the CSR, before it asked the CA for anything. So the CSR is not broken, and the CA did not refuse it.",
+  "fix": [
+   "Use the pre-release Posh-ACME 4.38.0-beta2, which brings BouncyCastle 2.7.0. It read an ML-DSA-44 CSR in our test on 22 December 2026, where 4.37.1 failed on the same file. An ECDSA CSR worked in both versions. We have not ordered a certificate with our own CSR in the pre-release.",
+   "You may not need your own CSR: with `-CertKeyLength ml-dsa-44` the pre-release makes the key itself. That way it got an MTC and renewed it in our set-up."
+  ],
+  "sources": [
+   [
+    "BouncyCastle 1.8.8, PublicKeyFactory.cs, where the message comes from",
+    "https://github.com/bcgit/bc-csharp/blob/release-1.8.8/crypto/src/security/PublicKeyFactory.cs#L281"
+   ],
+   [
+    "Posh-ACME 4.37.1, Get-CsrDetails.ps1",
+    "https://github.com/rmbolger/Posh-ACME/blob/v4.37.1/Posh-ACME/Private/Get-CsrDetails.ps1#L60"
+   ],
+   [
+    "Posh-ACME 4.38.0-beta2, with its release notes",
+    "https://www.powershellgallery.com/packages/Posh-ACME/4.38.0-beta2"
+   ],
+   [
+    "our test run with both versions",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51050075769"
+   ]
+  ]
+ },
+ "certificate-signed-by-unknown-authority": {
+  "why": "Read the text in brackets after the message. If it says `algorithm unimplemented`, the CA is not missing: Go found the MTC CA in the list of trusted CAs, but cannot check this kind of signature. An MTC is signed with a Merkle tree proof, a type that Go 1.27.5 does not know. We repeated the check with Go 1.27.5 on the same certificates: with the right CA in the list, Go still refused the MTC, and it accepted an ordinary ECDSA certificate from a CA in the list. Without the text in brackets, no trusted CA has the issuer's name. That is the case in our test with two certificates on one name: there we trusted only the CA of the ECDSA certificate, and Caddy sent the MTC. In our tests Go got this far only when the server was Caddy, which is a Go program; with servers that use OpenSSL, the handshake failed earlier with `tls: handshake failure`.",
+  "fix": [
+   "Adding the MTC CA to `RootCAs` or to the system's trusted certificates does not help. We know of no Go version or setting that verifies an MTC as of 22 December 2026.",
+   "Serve an ECDSA certificate next to the MTC. In Caddy, put the `tls` line of the ECDSA certificate before the one of the MTC: in our set-up Go then got the ECDSA certificate and accepted it. In that order, OpenSSL's MTC branch got the ECDSA certificate too. nginx and Apache sent Go the ECDSA certificate in either order.",
+   "If your certificate is a normal one, the message means what it says: add the CA that signed it, or make the server send its intermediate certificate."
+  ],
+  "sources": [
+   [
+    "Go 1.27.5, crypto/x509/x509.go, checkSignature()",
+    "https://github.com/golang/go/blob/go1.27.5/src/crypto/x509/x509.go#L1069"
+   ],
+   [
+    "Go 1.27.5, crypto/x509/verify.go, the text in brackets",
+    "https://github.com/golang/go/blob/go1.27.5/src/crypto/x509/verify.go#L170"
+   ],
+   [
+    "our test run: Go with Caddy, with one and with two certificates",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51050075769"
+   ]
+  ]
+ },
+ "failed-to-read-certificate": {
+  "why": "The CA issued the certificate, but Posh-ACME 4.37.1 could not read it. The next line of the error gives the reason: `unknown tag 13 encountered`. An MTC names its issuer with a number (a trust anchor ID) stored as a type called RELATIVE-OID, which has tag 13. Posh-ACME 4.37.1 uses the library BouncyCastle 1.8.8, which does not know that type. This is not a fault of the test CA cactus: 4.37.1 also failed on an MTC from Boulder when we gave it the file, and it read an ordinary ECDSA certificate. With Boulder, the order stops earlier, because Boulder refuses the RSA key that this version makes by default.",
+  "fix": [
+   "Use the pre-release Posh-ACME 4.38.0-beta2 with `-CertKeyLength ml-dsa-44`. In our set-up it got an MTC from both test CAs and renewed it.",
+   "If you stay on 4.37.1, do not repeat the order: each try can use up another certificate of your CA's limit, and the reading step fails again. Version 4.37.1 reads the certificate before it writes the files, so you will not find it in the order's folder."
+  ],
+  "sources": [
+   [
+    "BouncyCastle 1.8.8, Asn1InputStream.cs, where the inner message comes from",
+    "https://github.com/bcgit/bc-csharp/blob/release-1.8.8/crypto/src/asn1/Asn1InputStream.cs#L428"
+   ],
+   [
+    "Posh-ACME 4.37.1, Export-PACertFiles.ps1",
+    "https://github.com/rmbolger/Posh-ACME/blob/v4.37.1/Posh-ACME/Private/Export-PACertFiles.ps1#L51"
+   ],
+   [
+    "Posh-ACME 4.38.0-beta2, with its release notes",
+    "https://www.powershellgallery.com/packages/Posh-ACME/4.38.0-beta2"
+   ],
+   [
+    "our test run with both versions",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51050075769"
+   ]
+  ]
+ },
+ "invalid-peer-certificate-unsupportedsignaturealgorithmcontext": {
+  "why": "rustls does not know the signature type of an MTC. The list of numbers after `signature_algorithm_id` is `1.3.6.1.5.5.7.6.67`, the type \"MTC proof\"; `supported_algorithms` lists what this program can check, and the MTC type is not in it. The CA is not the problem: rustls compares signatures only after it has found a trusted CA with the issuer's name. When we connected the same program, xh 0.26.3, to a server whose CA it did not trust, it printed `UnknownIssuer` instead, and with a trusted ECDSA CA it connected.",
+  "fix": [
+   "No fix is known as of 22 December 2026. The rustls maintainers want to support MTCs and wrote on 18 December that they had not started yet. An outside pull request for the library that checks certificates (webpki) was closed without a merge on 3 December.",
+   "Until then, the server has to send rustls programs a normal certificate, for example an ECDSA one next to the MTC. We have not tested rustls against a server with both."
+  ],
+  "sources": [
+   [
+    "rustls/rustls#3079, the request for MTC support",
+    "https://github.com/rustls/rustls/issues/3079"
+   ],
+   [
+    "rustls/webpki#547, the closed pull request",
+    "https://github.com/rustls/webpki/pull/547"
+   ],
+   [
+    "rustls-webpki 0.103.16, signed_data.rs",
+    "https://github.com/rustls/webpki/blob/v/0.103.16/src/signed_data.rs#L209"
+   ],
+   [
+    "our test run",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51050075769"
+   ]
+  ]
+ },
+ "key-size-not-supported-3072": {
+  "why": "The key type is the problem, not its size. In Boulder's test configuration, the MTC issuer accepts only ML-DSA-44 keys. Posh-ACME 4.37.1 sent a request with a 3072-bit RSA key, which is what it makes when you do not choose a key. Boulder's default rules for other certificates do allow RSA 3072.",
+  "fix": [
+   "Use the pre-release Posh-ACME 4.38.0-beta2 with `-CertKeyLength ml-dsa-44`. In our set-up it got an MTC from Boulder and renewed it. Version 4.37.1 has no ML-DSA keys, and another RSA size or an ECDSA key is refused as well.",
+   "If you did not want an MTC, order without the MTC profile (`mtcshortlived` in our tests)."
+  ],
+  "sources": [
+   [
+    "Boulder v0.20261214.0, test/config-next/ra.json, goodkeys.MTCA",
+    "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/test/config-next/ra.json#L46"
+   ],
+   [
+    "Boulder v0.20261214.0, goodkey/good_key.go",
+    "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/goodkey/good_key.go#L427"
+   ],
+   [
+    "Posh-ACME 4.37.1, New-PACertificate.ps1, the default key",
+    "https://github.com/rmbolger/Posh-ACME/blob/v4.37.1/Posh-ACME/Public/New-PACertificate.ps1#L16"
+   ],
+   [
+    "Posh-ACME 4.38.0-beta2, with its release notes",
+    "https://www.powershellgallery.com/packages/Posh-ACME/4.38.0-beta2"
+   ],
+   [
+    "our test run with both versions",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51050075769"
+   ]
+  ]
+ },
+ "public-key-signature-verification-has-failed": {
+  "why": "This is not about the MTC's Merkle tree proof. GnuTLS stops before it looks at who issued the certificate. In TLS 1.3 the server signs the handshake with its own key, here an ML-DSA-44 key. GnuTLS 3.8.12 in Ubuntu 26.04 tells the server that it accepts such signatures, but it was built without the library that checks them (leancrypto), so the check always fails. The same happened with a self-signed ML-DSA-44 certificate that is not an MTC, and also with `--insecure`. An ECDSA certificate worked in the same set-up.",
+  "fix": [
+   "If the server also has an ECDSA certificate, switch ML-DSA off in the client: `gnutls-cli --priority \"NORMAL:-SIGN-ML-DSA-44:-SIGN-ML-DSA-65:-SIGN-ML-DSA-87\"`. On Ubuntu 26.04 this made the connection work with a server that had both kinds of certificate; without it, the server sent the ML-DSA one and the connection failed. We tested this with self-signed certificates, not with an MTC.",
+   "If the server has only an MTC, no fix is known as of 22 December 2026. We found no MTC support in GnuTLS, so a GnuTLS that can check ML-DSA would still not be able to verify an MTC.",
+   "GnuTLS 3.8.9 in Debian 13 does not offer ML-DSA. With a server that had both, it got the ECDSA certificate without any setting."
+  ],
+  "sources": [
+   [
+    "GnuTLS 3.8.12, lib/nettle/pk.c, the ML-DSA check when leancrypto is missing",
+    "https://gitlab.com/gnutls/gnutls/-/blob/3.8.12/lib/nettle/pk.c#L1844"
+   ],
+   [
+    "GnuTLS 3.8.12, lib/pubkey.c, where that becomes this message",
+    "https://gitlab.com/gnutls/gnutls/-/blob/3.8.12/lib/pubkey.c#L2664"
+   ],
+   [
+    "our earlier test with a self-signed ML-DSA-44 certificate",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51026708273"
+   ],
+   [
+    "our test run",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51050075769"
+   ]
+  ]
+ },
+ "unable-to-verify-the-first-certificate": {
+  "why": "Node.js could not link the MTC to an issuer that it trusts, although the MTC CA was in its `ca` option. The OpenSSL 3.5.10 inside Node.js 26.15.1 finds a CA with the right name, but then compares the certificate's signature type with the CA's key. It does not know the type of an MTC (a Merkle tree proof), so it does not accept that CA as the issuer. It is the same failure that other OpenSSL programs report as `unable to get local issuer certificate`: Node.js lets the check go on after the first error and shows the last one.",
+  "fix": [
+   "The hint in the message, `--use-system-ca`, does not help with an MTC: the problem is the signature type, not where the CA certificate is stored. We read this in the source; our test gave Node.js the CA directly, and that failed.",
+   "No Node.js version that verifies an MTC is known as of 22 December 2026. Let the server send a normal certificate: with an ECDSA certificate next to the MTC and set to be preferred, nginx, Apache and Caddy sent the ECDSA one to curl and to OpenSSL 3.5.5 in our tests. We have not tested Node.js as the client there.",
+   "If your certificate is a normal one, the usual causes are a CA that Node.js does not trust, or a server that does not send its intermediate certificate."
+  ],
+  "sources": [
+   [
+    "OpenSSL in Node.js 26.15.1, v3_purp.c, check_sig_alg_match()",
+    "https://github.com/nodejs/node/blob/v26.15.1/deps/openssl/openssl/crypto/x509/v3_purp.c#L392"
+   ],
+   [
+    "Node.js 26.15.1, crypto_tls.cc, VerifyCallback()",
+    "https://github.com/nodejs/node/blob/v26.15.1/src/crypto/crypto_tls.cc#L97"
+   ],
+   [
+    "our test run",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51050075769"
+   ]
+  ]
+ },
+ "unrecognized-key-type-mldsa44": {
+  "why": "Caddy 2.11.9 cannot make ML-DSA keys. For `key_type` it knows five values: `rsa2048`, `rsa4096`, `p256`, `p384` and `ed25519`. It checks the value when it loads the configuration, so it stopped before it contacted the CA. The library that makes Caddy's keys, CertMagic, added `mldsa44` on 11 December 2026, after its newest release (0.25.6), and Caddy's own list did not have it yet on 22 December.",
+  "fix": [
+   "Get the MTC with another ACME client, for example lego 5.10.3, and give Caddy the files: `tls <cert_file> <key_file>`. In our set-up Caddy 2.11.9 served the MTC that lego had got, and OpenSSL's MTC branch verified it. Caddy does not renew certificates that you load from files, so the other client has to renew them, and Caddy has to load the new files.",
+   "Removing `key_type` helps only if the CA accepts other keys. With Boulder, Caddy's default key was then refused (`ECDSA curve P-256 not allowed`); the test CA cactus accepted it, and Caddy got an MTC and renewed it.",
+   "To do it in Caddy alone, wait for a Caddy release that lists `mldsa44` under `key_type`."
+  ],
+  "sources": [
+   [
+    "Caddy 2.11.9, modules/caddytls/values.go, the list of key types",
+    "https://github.com/caddyserver/caddy/blob/v2.11.9/modules/caddytls/values.go#L97"
+   ],
+   [
+    "caddyserver/certmagic#423, ML-DSA keys",
+    "https://github.com/caddyserver/certmagic/pull/423"
+   ],
+   [
+    "Caddy documentation, automatic HTTPS (off for certificates that you load yourself)",
+    "https://caddyserver.com/docs/automatic-https#activation"
+   ],
+   [
+    "our test run",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51050075769"
+   ]
+  ]
  }
 }
