@@ -61,7 +61,7 @@
   ]},
   {"p": "On 22 December 2026 a member of Let's Encrypt's staff wrote in the forum, about servers that cannot hold two certificates: \"This is a problem under active research.\""},
   {"h": "What we did not test"},
-  {"ul": ["Browsers. They can offer other signature types than the clients in the table.", "An RSA certificate beside the MTC.", "Old programs. \"OpenSSL without ML-DSA\" is Ubuntu's OpenSSL, told not to offer ML-DSA.", "Servers that cannot hold two certificates for one name, such as IIS."]},
+  {"ul": ["A browser with this server set-up. Browsers can offer other signature types than the clients in the table.", "An RSA certificate beside the MTC.", "Old programs. \"OpenSSL without ML-DSA\" is Ubuntu's OpenSSL, told not to offer ML-DSA.", "Servers that cannot hold two certificates for one name, such as IIS."]},
   {"p": "To renew over HTTP-01 while you serve an MTC, an ECDSA certificate beside it also helps: [why a renewal can fail with a handshake failure](guides/renewal-tls-handshake-failure/)."}
  ],
  "sources": [

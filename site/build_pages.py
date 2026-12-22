@@ -1013,6 +1013,7 @@ def about_page(site) -> str:
 
     lead = "What a Merkle Tree Certificate is, how this bench tests support for it, and what the results do not tell you."
     ctl = controls_text(site)
+    browsers = "The only browser we tested is Chrome on Linux, without a window." if any(c.id.startswith("chrome") and c.overall != "n/a" for c in site.of("verifier")) else "We have not tested browsers."
     body = f"""<h1>About this bench</h1>
 <p class="lead">{lead}</p>
 <h2 id="who">Who makes this</h2>
@@ -1039,7 +1040,7 @@ def about_page(site) -> str:
 <h2 id="limits">Limits</h2>
 <ul><li>One small test per result, with one version, on Ubuntu. "Failed" means failed in our set-up. Another version or setting can give another result.</li>
 <li>The CAs are test builds. Let's Encrypt's staging and production services can behave differently.</li>
-<li>We have not tested browsers, or programs that need Windows, such as IIS, win-acme and simple-acme.</li>
+<li>{browsers} We have not tested programs that need Windows, such as IIS, win-acme and simple-acme.</li>
 <li>If we cannot install a program in a run, that is our fault and not a result. The page then shows the last result and its date.</li>
 <li>Error lines are copied from the logs. We remove only the time, process numbers and our folder names, and cut very long lines.</li></ul>
 <h2 id="licence">Data and code</h2>
