@@ -146,6 +146,22 @@ class Build(unittest.TestCase):
             self.assertIn(bp.LAB, p.links, name)
             self.assertIn(bp.CC0, p.links, name)
 
+    def test_every_page_loads_one_meter_file(self):
+        self.collect(records())
+        want = {"index.html": "home", "404.html": "other", "about/index.html": "other", "clients/index.html": "other", "errors/index.html": "other", "clients/certbot/index.html": "component",
+                "servers/nginx/index.html": "component", "verifiers/curl/index.html": "component", "scenarios/dual-cert/index.html": "component", "errors/ca-md-too-weak/index.html": "error"}
+        pages = self.build()
+        for name, p in pages.items():
+            sheets = [a["href"] for t, a in p.tags if t == "link" and a.get("rel") == "stylesheet"]
+            self.assertEqual(len(sheets), 1, name)
+            self.assertTrue(sheets[0].startswith(bp.METER) and (HERE.parent / "meter" / sheets[0][len(bp.METER):]).is_file(), sheets[0])
+            if name in want:
+                self.assertEqual(sheets[0], f"{bp.METER}{want[name]}.css", name)
+            csp = next(a["content"] for t, a in p.tags if t == "meta" and a.get("http-equiv") == "Content-Security-Policy")
+            self.assertEqual([d.strip().split()[0] for d in csp.split(";") if "jsdelivr" in d], ["style-src"], name)
+        self.assertEqual((bp.meter_kind("guides/x/"), bp.meter_kind("guides/"), bp.meter_kind("renew-64-days/")), ("guide", "other", "renew64"))
+        self.assertIn("one tiny stylesheet from jsDelivr", pages["about/index.html"].text)
+
     def test_words_of_the_verdicts(self):
         self.collect(records())
         pages = self.build()

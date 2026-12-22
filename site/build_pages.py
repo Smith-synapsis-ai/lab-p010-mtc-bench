@@ -406,6 +406,21 @@ def article(site, path, title, desc) -> dict:
             "description": "Daily automated tests of ACME clients, web servers and TLS clients with Merkle Tree Certificates."}}
 
 
+# One stylesheet per kind of page (meter/ in this repository). It changes nothing on the page: jsDelivr counts its downloads.
+# The tag never moves; a new set of files needs a new tag.
+METER = "https://cdn.jsdelivr.net/gh/Smith-synapsis-ai/lab-p010-mtc-bench@meter-v1/meter/"
+
+
+def meter_kind(path) -> str:
+    """The name of the meter file for a page: only pages below a folder have their own kind, hubs are "other"."""
+    folder, _, rest = path.partition("/")
+    if folder == "renew-64-days":
+        return "renew64"
+    if not rest:
+        return "other" if path else "home"
+    return {"errors": "error", "guides": "guide", **{v[0]: "component" for v in KINDS.values()}}.get(folder, "other")
+
+
 def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
     """One whole page. `path` is relative to BASE; links in `body` use the same depth."""
     up = "../" * path.count("/") if path != "404.html" else BASE
@@ -416,7 +431,7 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src data:; base-uri 'none'; form-action 'none'">
 {robots}<title>{esc(title)}</title>
 <meta name="description" content="{esc(clip(plain(desc), 300))}">
 <link rel="canonical" href="{BASE}{esc(path)}">
@@ -428,6 +443,7 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 <meta property="og:description" content="{esc(clip(plain(desc), 200))}">
 <meta property="og:url" content="{BASE}{esc(path)}">
 <style>{CSS}</style>
+<link rel="stylesheet" href="{METER}{meter_kind(path)}.css">
 {chr(10).join(jsonld(x) for x in ld)}
 </head>
 <body{' class="wide"' if wide else ''}>
@@ -1043,6 +1059,9 @@ def about_page(site) -> str:
 <li>{browsers} We have not tested programs that need Windows, such as IIS, win-acme and simple-acme.</li>
 <li>If we cannot install a program in a run, that is our fault and not a result. The page then shows the last result and its date.</li>
 <li>Error lines are copied from the logs. We remove only the time, process numbers and our folder names, and cut very long lines.</li></ul>
+<h2 id="visits">How we count visits</h2>
+<p>Each page loads one tiny stylesheet from <a href="https://www.jsdelivr.com/">jsDelivr</a>, a public file host, so that we can count visits. The file does not change how the page looks. For each file, jsDelivr publishes only totals (downloads and bytes), so we see no details about visitors. As with any file host, jsDelivr receives your IP address and browser type when your browser loads the file (<a href="https://www.jsdelivr.com/terms/privacy-policy">its privacy policy</a>).</p>
+<p>The count is not exact. Your browser keeps the file for up to 7 days, so a second visit in that time is usually not counted. Crawlers that load the whole page are counted too. If you block jsDelivr, the pages work the same.</p>
 <h2 id="licence">Data and code</h2>
 <p>The data are <a href="{CC0}">CC0</a>: use them for anything. The code is MIT and is <a href="{REPO}">on GitHub</a>. The error messages come from the programs that printed them.</p>"""
     return page(site, "about/", title, lead, body, [article(site, "about/", title, lead)])
