@@ -20,7 +20,7 @@ prepare() {   # prepare <working dir>
     echo "PROFILE=\"${PROFILE:-}\""
     echo "ACL=('$CHALLENGES')"
     echo "USE_SINGLE_ACL=\"true\""
-    echo "SKIP_HTTP_TOKEN_CHECK=\"true\""   # the name resolves only for the CA, not for the runner
+    echo "SKIP_HTTP_TOKEN_CHECK=\"true\""
     echo "CHECK_REMOTE=\"false\""
   } >"$H/$DOMAIN/getssl.cfg"
 }
@@ -31,6 +31,8 @@ case "${1:-}" in
     set -e; block_public_cas
     git clone -q --depth 1 -b "$GETSSL_TAG" https://github.com/srvrco/getssl "$S"
     test "$(git -C "$S" rev-parse HEAD)" = "$GETSSL_COMMIT"
+    # getssl looks the name up itself first (dig/host/nslookup); the runner's resolver answers from /etc/hosts
+    echo "127.0.0.1 getssl-$SUFFIX" | sudo tee -a /etc/hosts >/dev/null
     echo "${GETSSL_TAG#v}"
     ;;
   steps) if [ "${CA:-}" = boulder ]; then echo "issue issue-own-csr"; else echo "issue renew issue-own-csr"; fi ;;
