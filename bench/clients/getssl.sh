@@ -8,7 +8,8 @@ GETSSL_TAG="${GETSSL_TAG:-v2.53}"
 GETSSL_COMMIT="${GETSSL_COMMIT:-7d7bc89ca6d8eb63f53b89a1a121785f40526ccc}"
 S="$WORK/getssl"
 
-gs() { "$S/getssl" -U -w "$H" "$@" "$DOMAIN"; }
+# getssl reads DOMAIN and CA from its environment as if they came from its own command line, so unset the bench's variables
+gs() { env -u DOMAIN -u CA -u PROFILE "$S/getssl" -U -w "$H" "$@" "$DOMAIN"; }
 prepare() {   # prepare <working dir>
   H="$1"; mkdir -p "$H/$DOMAIN" "$CHALLENGES"; : >"$H/getssl.cfg"
   {
@@ -38,6 +39,7 @@ case "${1:-}" in
     with_webroot gs || exit $?
     keep_mtc "$H/$DOMAIN/$DOMAIN.crt" "$H/$DOMAIN/$DOMAIN.key" getssl ;;
   renew)
+    need_cert getssl
     prepare "$WORK/getssl-home"
     with_webroot gs -f || exit $?
     keep_mtc "$H/$DOMAIN/$DOMAIN.crt" "$H/$DOMAIN/$DOMAIN.key" getssl new ;;

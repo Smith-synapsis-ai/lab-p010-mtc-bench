@@ -38,5 +38,8 @@ keep_mtc() {
   save_cert "$1" "$2" "$3"
 }
 
+# need_cert <id>: a renewal needs an earlier success; without one the step is "not applicable".
+need_cert() { [ -s "$CERTS/$1.crt" ] || { echo "bench: not applicable, the first issue gave no certificate to renew"; exit 77; }; }
+
 # own_csr <id>: an ML-DSA-44 key and a CSR for $DOMAIN made with OpenSSL, for the clients' "use my CSR" options.
 own_csr() { make_mldsa_key "$WORK/$1-own.key" && make_csr "$DOMAIN" "$WORK/$1-own.key" "$WORK/$1-own.csr"; }

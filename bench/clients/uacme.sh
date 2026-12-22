@@ -7,7 +7,7 @@ set -uo pipefail
 ID="${UACME_ID:-uacme}"
 UACME_COMMIT="${UACME_COMMIT:-b024743546c3f85d51228e6447095c83fa2800dc}"   # v1.8.1
 UACME_LABEL="${UACME_LABEL:-1.8.1}"
-KT="${UACME_KEYTYPE:-}"   # empty = uacme's default certificate key (RSA)
+KT="${UACME_KEYTYPE:-}"   # empty = uacme's default certificate key (RSA 2048 in 1.8.1)
 S="$WORK/$ID-src"; H="$WORK/$ID-home"
 
 ua() {
@@ -46,6 +46,7 @@ case "${1:-}" in
     with_webroot ua ${KT:+-t "$KT"} issue "$DOMAIN" || exit $?
     keep_mtc "$H/$DOMAIN/cert.pem" "$H/private/$DOMAIN/key.pem" "$ID" ;;
   renew)
+    need_cert "$ID"
     with_webroot ua -f issue "$DOMAIN" || exit $?
     keep_mtc "$H/$DOMAIN/cert.pem" "$H/private/$DOMAIN/key.pem" "$ID" new ;;
   issue-own-csr)

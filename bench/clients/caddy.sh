@@ -39,7 +39,7 @@ run_caddy() {
   local crt old="" rc=1
   mkdir -p "$D"
   caddyfile "$1" "$2" >"$D/Caddyfile"; cat "$D/Caddyfile"
-  if ! sudo "$bin" validate --config "$D/Caddyfile" >"$D/validate.log" 2>&1; then grep -v '"level":"info"' "$D/validate.log"; return 1; fi
+  if ! sudo "$bin" validate --config "$D/Caddyfile" >"$D/validate.log" 2>&1; then grep '"level":"error"\|^Error' "$D/validate.log"; return 1; fi
   crt="$(stored_crt)"; [ -n "$crt" ] && old="$(sudo sha256sum "$crt")"
   sudo setsid -f "$bin" run --config "$D/Caddyfile" >"$D/run.log" 2>&1 </dev/null
   for _ in $(seq 1 60); do
@@ -48,8 +48,8 @@ run_caddy() {
     if [ -n "$crt" ] && [ "$(sudo sha256sum "$crt")" != "$old" ]; then rc=0; break; fi
     if grep -qE '"level":"error"|^Error' "$D/run.log"; then sleep 1; break; fi
   done
-  sudo pkill -f '[c]addy-client run'; sleep 1
   cat "$D/run.log"
+  sudo pkill -f '[c]addy-client run'; sleep 1
   [ "$rc" -eq 0 ] || return 1
   keep_mtc "$crt" "${crt%.crt}.key" caddy ${3:+"$3"}
 }
@@ -67,6 +67,6 @@ case "${1:-}" in
   steps) if [ "${CA:-}" = boulder ]; then echo "issue issue-mldsa44"; else echo "issue renew issue-mldsa44"; fi ;;
   issue) run_caddy "" "" ;;
   issue-mldsa44) run_caddy mldsa44 "" ;;
-  renew) run_caddy "" 0.999999 new ;;
+  renew) need_cert caddy; run_caddy "" 0.999999 new ;;
   *) usage_error "${1:-}" ;;
 esac

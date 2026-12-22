@@ -35,6 +35,7 @@ case "${1:-}" in
     with_webroot dh --cron --domain "$DOMAIN" || exit $?
     keep_mtc "$B/certs/$DOMAIN/fullchain.pem" "$B/certs/$DOMAIN/privkey.pem" dehydrated ;;
   renew)
+    need_cert dehydrated
     prepare || exit $?
     with_webroot dh --cron --force --domain "$DOMAIN" || exit $?
     keep_mtc "$B/certs/$DOMAIN/fullchain.pem" "$B/certs/$DOMAIN/privkey.pem" dehydrated new ;;

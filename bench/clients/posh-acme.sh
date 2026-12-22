@@ -10,6 +10,7 @@ SHA="${POSH_SHA512:-90NT+oTF4RwO7vFmCWZ7AcJGIZyWbyyjYfN91wtrOnk6DzIHvgwL5Ijf0LXK
 KEYLEN="${POSH_KEYLENGTH:-}"   # empty = the module's default certificate key (RSA 3072)
 M="$WORK/$ID"
 
+# WSHDelayAfterStart: without it the CA can connect before the module's background web server listens.
 # posh <PowerShell code>: run it with the module loaded and the bench CA selected; errors are printed as text.
 posh() {
   cat >"$M/step.ps1" <<P
@@ -28,7 +29,7 @@ P
   sudo POSHACME_HOME="$M/home" POWERSHELL_TELEMETRY_OPTOUT=1 pwsh -NoLogo -NoProfile -NonInteractive -File "$M/step.ps1"
 }
 paths() { crt="$(sed -n 1p "$M/paths")"; key="$(sed -n 2p "$M/paths")"; }
-common="-AcceptTOS -Contact 'bench@${SUFFIX:-}' -Plugin WebSelfHost -PluginArgs @{} -Force"
+common="-AcceptTOS -Contact 'bench@${SUFFIX:-}' -Plugin WebSelfHost -PluginArgs @{WSHDelayAfterStart=5} -Force"
 [ -n "${PROFILE:-}" ] && common+=" -Profile '$PROFILE'"
 
 case "${1:-}" in
@@ -50,6 +51,7 @@ case "${1:-}" in
     posh "New-PACertificate '$DOMAIN' $common ${KEYLEN:+-CertKeyLength $KEYLEN} | Out-Null" || exit $?
     paths; keep_mtc "$crt" "$key" "$ID" ;;
   renew)
+    need_cert "$ID"
     posh "Submit-Renewal '$DOMAIN' -Force | Out-Null" || exit $?
     paths; keep_mtc "$crt" "$key" "$ID" new ;;
   issue-own-csr)
