@@ -58,7 +58,7 @@
   "why": "The certificate arrived, but the client could not link it to an issuer that it trusts. In our tests with one certificate, the client had the MTC CA as its trusted certificate, and that did not help. OpenSSL's MTC branch, which knows this kind of certificate, verified the same one."
  },
  "tls-handshake-failure": {
-  "why": "The server ended the handshake. Our Go test client printed the same error with certificate checks switched off, so checking the certificate is not what failed. The Go project has an open report that fits: Go does not name ML-DSA in the part of its first message that lists certificate signatures (`signature_algorithms_cert`), and OpenSSL servers then refuse to use an ML-DSA certificate chain. We have not proved that this is the cause here.",
+  "why": "The server ended the handshake. Our Go test client printed the same error with certificate checks switched off, so checking the certificate is not what failed. It fails against every OpenSSL-based server we tried (also OpenSSL 3.5.10 and OpenSSL's MTC branch), but the handshake completes against Caddy, a Go server. Go lists in `signature_algorithms_cert` which signatures it accepts on certificates, and an OpenSSL server then drops a certificate whose CA signature it cannot match to that list (`check_cert_usable()` in ssl/t1_lib.c); an MTC's \"signature\" is a Merkle tree proof, so no certificate is left. We read this in the source; the open Go report below is about the same failure. Boulder's validator, also written in Go, reported this error in our set-up when port 80 redirected to an https site that served only an MTC, so the renewal failed.",
   "sources": [
    [
     "golang/go#84037",
@@ -91,6 +91,15 @@
    [
     "Boulder v0.20261214.0, goodkey/good_key.go",
     "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/goodkey/good_key.go"
+   ]
+  ]
+ },
+ "error-curl-link-failed-with-3-and-returned": {
+  "why": "This is not an MTC problem. getssl 2.53 finds the new order's address with `grep -i location` on the response headers (getssl line 1306; the account lookups at lines 4106 to 4114 use `grep -i \"^location\"`). cactus also sends a header that merely contains the word, `Access-Control-Expose-Headers: Link, Replay-Nonce, Location, Retry-After`, so getssl glues `Link,` in front of the real address and curl cannot use it. We read this in getssl's source and it matches the error text exactly; we have not patched getssl to confirm it.",
+  "sources": [
+   [
+    "getssl 2.53 source, line 1306",
+    "https://github.com/srvrco/getssl/blob/v2.53/getssl#L1306"
    ]
   ]
  }

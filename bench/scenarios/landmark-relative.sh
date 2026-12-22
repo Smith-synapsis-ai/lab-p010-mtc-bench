@@ -152,26 +152,26 @@ PY
     id="$(cat "$L/ca-id")"
     lm=(-mtc_cas "$CA_PEM" -mtc_landmarks "$id:$LOG_NUMBER:$L/landmarks")
 
-    p serve "$self" _serve 9701 "$L/lr.pem" || exit 0
-    p openssl-mtcbranch "$self" _openssl 9701 "${lm[@]}" -mtc_subtrees "$L/subtrees"
-    p openssl-mtcbranch-without-landmarks "$self" _openssl 9701 -mtc_cas "$CA_PEM"
-    p openssl-mtcbranch-wrong-hash "$self" _openssl 9701 "${lm[@]}" -mtc_subtrees "$L/subtrees-wrong"
-    p openssl-stock "$BENCH/verifiers/openssl-distro.sh" verify 9701 "$NAME" "$CA_PEM"
-    p curl-stock "$BENCH/verifiers/curl.sh" verify 9701 "$NAME" "$CA_PEM"
+    p serve "$self" _serve 9751 "$L/lr.pem" || exit 0
+    p openssl-mtcbranch "$self" _openssl 9751 "${lm[@]}" -mtc_subtrees "$L/subtrees"
+    p openssl-mtcbranch-without-landmarks "$self" _openssl 9751 -mtc_cas "$CA_PEM"
+    p openssl-mtcbranch-wrong-hash "$self" _openssl 9751 "${lm[@]}" -mtc_subtrees "$L/subtrees-wrong"
+    p openssl-stock "$BENCH/verifiers/openssl-distro.sh" verify 9751 "$NAME" "$CA_PEM"
+    p curl-stock "$BENCH/verifiers/curl.sh" verify 9751 "$NAME" "$CA_PEM"
     if [ -x "$WORK/bin/mtcclient" ]; then
-      p boringssl-libpki "$WORK/bin/mtcclient" --subtrees "$L/subtrees" localhost 9701 "$NAME" "$CA_PEM"
-      p boringssl-libpki-without-landmarks "$WORK/bin/mtcclient" --pki localhost 9701 "$NAME" "$CA_PEM"
-      p boringssl-libpki-wrong-hash "$WORK/bin/mtcclient" --subtrees "$L/subtrees-wrong" localhost 9701 "$NAME" "$CA_PEM"
-      p boringssl-libssl-without-landmarks "$WORK/bin/mtcclient" localhost 9701 "$NAME" "$CA_PEM"
+      p boringssl-libpki "$WORK/bin/mtcclient" --subtrees "$L/subtrees" localhost 9751 "$NAME" "$CA_PEM"
+      p boringssl-libpki-without-landmarks "$WORK/bin/mtcclient" --pki localhost 9751 "$NAME" "$CA_PEM"
+      p boringssl-libpki-wrong-hash "$WORK/bin/mtcclient" --subtrees "$L/subtrees-wrong" localhost 9751 "$NAME" "$CA_PEM"
+      p boringssl-libssl-without-landmarks "$WORK/bin/mtcclient" localhost 9751 "$NAME" "$CA_PEM"
     fi
 
     # One server, both forms: clients that ask for the landmark group (trust_anchors extension) get the small one.
     num="$(sed -n 's/^landmark-relative: landmark \([0-9]*\),.*/\1/p' "$L/lr.err")"
     p decorate "$O" generate_tai_chain -chain "$L/lr.pem" -oid "$id.1.$LOG_NUMBER.$num" \
       -group "$id.2.$LOG_NUMBER.{$num-}" -out "$L/lr-tai.pem"
-    if p serve-both "$self" _serve 9702 "$CRT" -tai_chains "$L/lr-tai.pem" -tai_keys "$KEY"; then
-      p both-client-with-landmarks "$self" _negotiated 9702 landmark-relative "${lm[@]}" -mtc_subtrees "$L/subtrees"
-      p both-client-no-landmarks-gets-standalone "$self" _negotiated 9702 standalone -mtc_cas "$CA_PEM"
+    if p serve-both "$self" _serve 9752 "$CRT" -tai_chains "$L/lr-tai.pem" -tai_keys "$KEY"; then
+      p both-client-with-landmarks "$self" _negotiated 9752 landmark-relative "${lm[@]}" -mtc_subtrees "$L/subtrees"
+      p both-client-no-landmarks-gets-standalone "$self" _negotiated 9752 standalone -mtc_cas "$CA_PEM"
     fi
     pkill -f "s_server -accept 970[12] " 2>/dev/null || true
     ;;
