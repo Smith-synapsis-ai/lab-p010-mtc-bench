@@ -636,6 +636,8 @@ def upstream_section(c: Comp) -> str:
                 label = next((str(x[k]) for k in ("title", "label", "what", "name", "tag", "version") if x.get(k)), url[8:])
                 says = next((x[k] for k in ("says", "summary", "fact", "note", "text", "our_words") if isinstance(x.get(k), str)), "")
                 when = next((day(x[k]) for k in ("date", "updated_at", "published_at") if x.get(k)), "")
+                if when and re.search(r"github\.com/[^/]+/[^/]+/(issues|pull)/|/-/merge_requests/", url):
+                    when = f"opened {when}"  # refresh.py stores the day the issue or pull request was opened, not merged or closed
                 meta = ", ".join(str(m) for m in (x.get("state"), when) if m and m != "date unknown")
                 links.append(f"<li>{link(url, label)}" + (f" ({esc(meta)})" if meta else "") + (f": {prose(says)}" if says and says != label else "") + "</li>")
     if links:
