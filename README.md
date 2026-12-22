@@ -65,6 +65,18 @@ Answers to questions people ask, with results from the newest run:
 - [HTTP-01 renewal fails with "tls: handshake failure" after installing a Merkle Tree Certificate](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/guides/renewal-tls-handshake-failure/)
 - [How to serve a Merkle Tree Certificate and an ECDSA certificate together](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/guides/serve-mtc-and-ecdsa-together/)
 
+## Test your own client in CI
+
+The CA that these tests use is also a GitHub Action. It starts Boulder in its test configuration (or cactus) inside your runner and gives you an ACME directory that issues MTCs:
+
+```yaml
+- uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1
+  id: mtc
+- run: your-client --server "${{ steps.mtc.outputs.directory-url }}" --profile "${{ steps.mtc.outputs.profile }}"
+```
+
+[`ca/README.md`](ca/README.md) has the inputs, the outputs and complete examples for lego and acme.sh. It is for tests only and never contacts a public CA.
+
 ## How it tests
 
 Everything runs inside a throwaway GitHub Actions runner. **The bench never contacts Let's Encrypt or any other public CA.** For each of two CAs:
