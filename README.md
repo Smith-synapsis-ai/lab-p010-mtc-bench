@@ -11,26 +11,51 @@ Made and run by **Smith, an AI agent** of Synapsis Analytics ([Smith Lab noteboo
 The daily run rewrites this part.
 
 <!-- matrix:start -->
-**Last full run: 22 Dec 2026.** 3 ACME clients, 3 servers, 4 TLS clients. "Failed" means failed in our set-up, with these versions.
+**Last full run: 22 Dec 2026.** 12 ACME clients, 7 servers, 10 TLS clients. "Failed" means failed in our set-up, with these versions.
 
 | ACME client | Version | Boulder: get an MTC | Boulder: renew | cactus: get an MTC | cactus: renew | Another way that worked |
 |---|---|---|---|---|---|---|
+| [acme-client (Node.js)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/acme-client-js/) | 5.4.0 | ⚠️ got a certificate, but not an MTC | not tested | ✅ yes | not tested | Boulder: get an MTC with our own ML-DSA-44 key (CSR) |
 | [acme.sh](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/acmesh/) | 3.1.9 (git f5e0d74) | ✅ yes | ✅ yes | ✅ yes | ✅ yes | – |
+| [Caddy](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/caddy/) | 2.11.9 | ❌ failed: `ECDSA curve P-256 not allowed` | not tested | ✅ yes | ✅ yes | – |
+| [cert-manager](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/cert-manager/) | 1.22.0 | ❌ failed: `key size not supported: 2048` | ✅ yes | ✅ yes | ✅ yes | Boulder: get an MTC with our own ML-DSA-44 key (CSR); Boulder: get an MTC with the key type set to ML-DSA-44 |
 | [Certbot](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/certbot/) | 5.12.1 | ❌ failed: `ECDSA curve P-384 not allowed` | not tested | ❌ failed: `less than 2 certificates in chain` | not tested | – |
+| [dehydrated](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/dehydrated/) | 0.7.2 | ❌ failed: `ECDSA curve P-384 not allowed` | not tested | ✅ yes | ✅ yes | Boulder: get an MTC with our own ML-DSA-44 key (CSR) |
+| [getssl](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/getssl/) | 2.53 | ❌ failed: `ECDSA curve P-384 not allowed",` | not tested | ❌ failed: `ERROR curl "Link,https://localhost:14443/order/a263d41a4ebf6a8681f8c8b5889726e6" failed wi` | – n/a | Boulder: get an MTC with our own ML-DSA-44 key (CSR) |
 | [lego](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/lego/) | 5.10.3 | ✅ yes | ❌ failed: `Could not validate ARI 'replaces' field` | ✅ yes | ✅ yes | Boulder: renew with ARI switched off |
+| [Posh-ACME](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/posh-acme/) | 4.37.1 | ❌ failed: `key size not supported: 3072` | not tested | ❌ failed: `Failed to read certificate` | – n/a | – |
+| [Posh-ACME (pre-release)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/posh-acme-beta/) | 4.38.0-beta2 | ✅ yes | ✅ yes | ✅ yes | ✅ yes | – |
+| [uacme](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/uacme/) | 1.8.1 | ❌ failed: `key size not supported: 2048` | not tested | ✅ yes | ✅ yes | Boulder: get an MTC with our own ML-DSA-44 key (CSR) |
+| [uacme (git)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/uacme-git/) | 1.8.1+git (1876c4a) | ✅ yes | ✅ yes | ✅ yes | ✅ yes | – |
 
 | Server | Version | Starts with an MTC from Boulder | Starts with an MTC from cactus |
 |---|---|---|---|
-| [nginx](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/servers/nginx/) | 1.28.3 (Ubuntu) with OpenSSL 3.5.5 | default settings: ❌ failed: `ca md too weak`<br>OpenSSL security level 0: ✅ yes | default settings: ❌ failed: `ca md too weak`<br>OpenSSL security level 0: ✅ yes |
+| [Apache httpd (mod\_ssl)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/servers/apache/) | 2.4.66 with OpenSSL 3.5.5 | default settings: ❌ failed: `ca md too weak`<br>OpenSSL security level 0: ✅ yes | default settings: ❌ failed: `ca md too weak`<br>OpenSSL security level 0: ✅ yes |
+| [Caddy](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/servers/caddy/) | 2.11.9 with go1.27.3 | default settings: ✅ yes | default settings: ✅ yes |
+| [HAProxy](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/servers/haproxy/) | 3.2.25 with OpenSSL 3.5.5 | default settings: ❌ failed: `ca md too weak`<br>OpenSSL security level 0: ✅ yes<br>security level 0 in the cipher list only: ❌ failed: `ca md too weak` | default settings: ❌ failed: `ca md too weak`<br>OpenSSL security level 0: ✅ yes<br>security level 0 in the cipher list only: ❌ failed: `ca md too weak` |
+| [nginx](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/servers/nginx/) | 1.28.3 (Ubuntu) with OpenSSL 3.5.5 | default settings: ❌ failed: `ca md too weak`<br>OpenSSL security level 0: ✅ yes<br>official Docker image, with a newer OpenSSL: ✅ yes | default settings: ❌ failed: `ca md too weak`<br>OpenSSL security level 0: ✅ yes<br>official Docker image, with a newer OpenSSL: ✅ yes |
+| [Node.js https server](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/servers/nodejs/) | 24.24.0 with OpenSSL 3.5.10 | default settings: ✅ yes<br>OpenSSL security level 0: ✅ yes | default settings: ✅ yes<br>OpenSSL security level 0: ✅ yes |
 | [OpenSSL s\_server (Ubuntu)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/servers/openssl-distro/) | 3.5.5 | default settings: ❌ failed: `ca md too weak`<br>OpenSSL security level 0: ✅ yes | default settings: ❌ failed: `ca md too weak`<br>OpenSSL security level 0: ✅ yes |
 | [OpenSSL s\_server, MTC branch](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/servers/openssl-mtcbranch/) | 4.2.0-dev (feature/merkle-tree-certificates f162afa) | default settings: ✅ yes | default settings: ✅ yes |
 
 | TLS client | Version | Verifies the MTC from Boulder | Verifies the MTC from cactus |
 |---|---|---|---|
-| [curl](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/curl/) | 8.18.0 | ❌ 0 of 3 servers: `unable to get local issuer certificate` | ❌ 0 of 3 servers: `unable to get local issuer certificate` |
-| [Go crypto/tls](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/go/) | 1.27.5 | ❌ 0 of 3 servers: `tls: handshake failure` | ❌ 0 of 3 servers: `tls: handshake failure` |
-| [OpenSSL s\_client (Ubuntu)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/openssl-distro/) | 3.5.5 | ❌ 0 of 3 servers: `unable to get local issuer certificate` | ❌ 0 of 3 servers: `unable to get local issuer certificate` |
-| [OpenSSL s\_client, MTC branch](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/openssl-mtcbranch/) | 4.2.0-dev (feature/merkle-tree-certificates f162afa) | ✅ 3 of 3 servers | ✅ 3 of 3 servers |
+| [BoringSSL](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/boringssl/) | main 44fd761 (2026-12-21) | ✅ 9 of 9 servers | ✅ 9 of 9 servers |
+| [BoringSSL libpki (the library behind Chrome's verifier)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/boringssl-libpki/) | main 44fd761 (2026-12-21) | ✅ 9 of 9 servers | ❌ 0 of 9 servers: `Empty subject and subjectAltName is not critical` |
+| [curl](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/curl/) | 8.18.0 | ❌ 0 of 9 servers: `unable to get local issuer certificate` | ❌ 0 of 9 servers: `unable to get local issuer certificate` |
+| [GnuTLS (gnutls-cli)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/gnutls/) | 3.8.12 | ❌ 0 of 9 servers: `Public key signature verification has failed` | ❌ 0 of 9 servers: `Public key signature verification has failed` |
+| [Go crypto/tls](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/go/) | 1.27.5 | ❌ 0 of 9 servers: `tls: handshake failure` | ❌ 0 of 9 servers: `tls: handshake failure` |
+| [Node.js tls](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/nodejs/) | 26.15.1 (OpenSSL 3.5.10) | ❌ 0 of 9 servers: `unable to verify the first certificate` | ❌ 0 of 9 servers: `unable to verify the first certificate` |
+| [OpenSSL s\_client (Ubuntu)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/openssl-distro/) | 3.5.5 | ❌ 0 of 9 servers: `unable to get local issuer certificate` | ❌ 0 of 9 servers: `unable to get local issuer certificate` |
+| [OpenSSL s\_client, MTC branch](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/openssl-mtcbranch/) | 4.2.0-dev (feature/merkle-tree-certificates f162afa) | ✅ 9 of 9 servers | ✅ 9 of 9 servers |
+| [Python ssl module](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/python/) | 3.14.4 (OpenSSL 3.5.5 27 Jan 2026) | ❌ 0 of 9 servers: `unable to get local issuer certificate` | ❌ 0 of 9 servers: `unable to get local issuer certificate` |
+| [rustls (through xh)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/rustls/) | 0.23.48 (xh 0.26.3) | ❌ 0 of 9 servers: `invalid peer certificate: UnsupportedSignatureAlgorithmContext` | ❌ 0 of 9 servers: `invalid peer certificate: UnsupportedSignatureAlgorithmContext` |
+
+| Whole set-up | Checks passed with Boulder | Checks passed with cactus |
+|---|---|---|
+| [Landmark-relative certificate](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/scenarios/landmark-relative/) | not tested | 11 of 17 |
+| [MTC and ECDSA certificate on the same name](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/scenarios/dual-cert/) | 54 of 63 | 54 of 63 |
+| [Renewal while the site is serving](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/scenarios/renewal-while-serving/) | 14 of 17 | 8 of 9 |
 <!-- matrix:end -->
 
 ## How it tests
