@@ -58,7 +58,7 @@ def advice(bp, s):
     new = next((r for r in s["default"] if r["id"] == "acmesh-latest" and r["verdict"] == "in time"), None)
     if late and s["repair"]:
         first = s["repair"][0]
-        out.append(f"<li><b>acme.sh</b>: run <code>acme.sh --version</code>. If it is {esc(' or '.join(sorted({r['version'] for r in late})))}, the default is too late for a 45-day certificate. "
+        out.append(f"<li><b>acme.sh</b>: run <code>acme.sh --version</code>. If it is {esc(r64.listing(sorted({r['version'] for r in late})).replace(' and ', ' or '))}, the default is too late for a 45-day certificate. "
                    + (f"Version {esc(new['version'])} renewed in time without any setting (day {new['renew_day']}). " if new else "")
                    + f"If you cannot upgrade, issue the certificate once more with a smaller number of days: add <code>{esc(first['setting'])} --force</code> to your <code>acme.sh --issue</code> command. "
                      f"acme.sh stores the number, and its normal cron job uses it. We did exactly this on a certificate that had the default, and it then renewed on day {first['renew_day']}, with {first['days_left']:.0f} days left.</li>")
