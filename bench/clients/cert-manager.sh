@@ -60,7 +60,7 @@ wait_for() {
     sleep 1
   done
   kill "$bg" 2>/dev/null
-  k get certificaterequest,order,challenge -o json | jq -r '.items[] | "\(.kind) \(.metadata.name): \(.status.state // "")\(.status.reason // "") \([.status.conditions[]? | "\(.type)=\(.status) \(.message)"] | join("; "))"'
+  [ "$rc" -eq 0 ] || k get certificaterequest,order,challenge -o json | jq -r '.items[] | "\(.kind) \(.metadata.name): \(.status.state // "")\(.status.reason // "") \([.status.conditions[]? | "\(.type)=\(.status) \(.message)"] | join("; "))"'
   return "$rc"
 }
 
