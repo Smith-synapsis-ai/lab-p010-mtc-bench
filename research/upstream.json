@@ -909,22 +909,38 @@
       "sources_checked_at": "2026-12-22T09:37:06Z"
     },
     {
-      "id": "chrome",
+      "id": "chrome-beta",
       "kind": "verifier",
-      "name": "Google Chrome",
+      "name": "Google Chrome Beta",
       "repo": "https://chromium.googlesource.com/chromium/src",
       "latest_release": {
-        "version": "160.0.8195.45 (stable, macOS)",
-        "date": "2026-12-16"
+        "version": "161.0.8219.4 (beta, Linux)"
       },
-      "summary": "Only Chrome Canary (152 and later) can test MTCs, with the flags verify-mtcs and test-root-store. It trusts Google's list of test issuers; the page describes no way to add your own. Let's Encrypt's staging issuers were added in December 2026, for testing only.",
-      "mtc_status_summary": "Only Chrome Canary (152 and later) can test MTCs, with the flags verify-mtcs and test-root-store. It trusts Google's list of test issuers; the page describes no way to add your own. Let's Encrypt's staging issuers were added in December 2026, for testing only.",
+      "summary": "Chrome's page for its quantum-resistant root programme says that only Canary (152 and later) can test MTCs, with the flags verify-mtcs and test-root-store and Google's own list of test issuers. A company can add its own CA with the enterprise policy CACertificates; Chromium's source skips the cosigner policy for such a locally trusted CA. In Chrome 161.0.8219.4 (Beta) the switch VerifyMTCs is on by default.",
+      "mtc_status_summary": "Chrome's page for its quantum-resistant root programme says that only Canary (152 and later) can test MTCs, with the flags verify-mtcs and test-root-store and Google's own list of test issuers. A company can add its own CA with the enterprise policy CACertificates; Chromium's source skips the cosigner policy for such a locally trusted CA. In Chrome 161.0.8219.4 (Beta) the switch VerifyMTCs is on by default.",
+      "our_tests": "Runs 51039776358 (Boulder), 51041772974 (Boulder, cactus), 51043454608 (cactus), 22 Dec 2026: with default settings and our CA in CACertificates, Chrome Beta 161.0.8219.4 accepted Boulder's MTC behind every server that started, and refused it with another MTC CA in the policy. It refused cactus's MTC with net::ERR_CERT_INVALID (NetLog: 'Empty subject and subjectAltName is not critical'); it accepted a cactus MTC whose subjectAltName is critical, and refused the landmark-relative form ('Landmark not recognized'), because the policy carries no landmark data. In each check Chrome accepted an ECDSA certificate from a throwaway CA in the same policy, and refused one from a CA outside it.",
       "tracking": [
         {
           "url": "https://googlechrome.github.io/chromerootprogram/cqrp/testing/",
           "title": "Chrome Quantum-resistant Root Program: testing",
           "state": "read",
           "date": "2026-12-22"
+        },
+        {
+          "url": "https://chromeenterprise.google/policies/#CACertificates",
+          "title": "Chrome enterprise policy CACertificates (Chrome 132 and later)",
+          "state": "documentation"
+        },
+        {
+          "url": "https://github.com/chromium/chromium/blob/161.0.8219.4/net/base/features.cc",
+          "title": "Chromium 161.0.8219.4, net/base/features.cc: VerifyMTCs",
+          "state": "on by default"
+        },
+        {
+          "url": "https://github.com/google/boringssl/commit/2e33b24c",
+          "title": "pki: Treat MTC CA certificates as ordinary trust anchors",
+          "state": "commit",
+          "date": "2026-11-24"
         }
       ],
       "le_thread_reports": [
@@ -935,7 +951,97 @@
           "summary": "The staging issuers are now in Chrome's testing store, for Canary only; they will never be trusted in mainline Chrome."
         }
       ],
-      "sources_checked_at": "2026-12-22T09:37:06Z"
+      "sources_checked_at": "2026-12-22T11:25:00Z"
+    },
+    {
+      "id": "chrome-stable",
+      "kind": "verifier",
+      "name": "Google Chrome Stable",
+      "repo": "https://chromium.googlesource.com/chromium/src",
+      "latest_release": {
+        "version": "159.0.8154.112 (stable, Linux)"
+      },
+      "summary": "Chrome's page for its quantum-resistant root programme says that only Canary (152 and later) can test MTCs, with the flags verify-mtcs and test-root-store and Google's own list of test issuers. A company can add its own CA with the enterprise policy CACertificates; Chromium's source skips the cosigner policy for such a locally trusted CA. In Chrome 159.0.8154.112 the switch VerifyMTCs is off by default. Its BoringSSL is from 9 November 2026, before the commit of 24 November that lets an ordinary CA certificate verify MTCs. Chrome 160.0.8195.45 (Stable on macOS, 16 December) has that commit, with VerifyMTCs still off by default.",
+      "mtc_status_summary": "Chrome's page for its quantum-resistant root programme says that only Canary (152 and later) can test MTCs, with the flags verify-mtcs and test-root-store and Google's own list of test issuers. A company can add its own CA with the enterprise policy CACertificates; Chromium's source skips the cosigner policy for such a locally trusted CA. In Chrome 159.0.8154.112 the switch VerifyMTCs is off by default. Its BoringSSL is from 9 November 2026, before the commit of 24 November that lets an ordinary CA certificate verify MTCs. Chrome 160.0.8195.45 (Stable on macOS, 16 December) has that commit, with VerifyMTCs still off by default.",
+      "our_tests": "Runs 51039776358 (Boulder), 51041772974 (Boulder, cactus), 51043454608 (cactus), 22 Dec 2026: with default settings and our CA in CACertificates, Chrome Stable 159.0.8154.112 refused Boulder's MTC with net::ERR_CERT_AUTHORITY_INVALID (NetLog: 'VerifySignedData failed', 'Unconsumed critical extension' 1.3.6.1.5.5.7.1.38) and cactus's with net::ERR_CERT_INVALID. In each check Chrome accepted an ECDSA certificate from a throwaway CA in the same policy, and refused one from a CA outside it.",
+      "tracking": [
+        {
+          "url": "https://googlechrome.github.io/chromerootprogram/cqrp/testing/",
+          "title": "Chrome Quantum-resistant Root Program: testing",
+          "state": "read",
+          "date": "2026-12-22"
+        },
+        {
+          "url": "https://chromeenterprise.google/policies/#CACertificates",
+          "title": "Chrome enterprise policy CACertificates (Chrome 132 and later)",
+          "state": "documentation"
+        },
+        {
+          "url": "https://github.com/chromium/chromium/blob/159.0.8154.112/net/base/features.cc",
+          "title": "Chromium 159.0.8154.112, net/base/features.cc: VerifyMTCs",
+          "state": "off by default"
+        },
+        {
+          "url": "https://github.com/google/boringssl/commit/2e33b24c",
+          "title": "pki: Treat MTC CA certificates as ordinary trust anchors",
+          "state": "commit",
+          "date": "2026-11-24"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759/2",
+          "title": "Let's Encrypt forum, MTC staging announcement, post 2",
+          "date": "2026-12-18",
+          "summary": "The staging issuers are now in Chrome's testing store, for Canary only; they will never be trusted in mainline Chrome."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T11:25:00Z"
+    },
+    {
+      "id": "chrome-stable-flag",
+      "kind": "verifier",
+      "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+      "repo": "https://chromium.googlesource.com/chromium/src",
+      "latest_release": {
+        "version": "159.0.8154.112 (stable, Linux)"
+      },
+      "summary": "Chrome's page for its quantum-resistant root programme says that only Canary (152 and later) can test MTCs, with the flags verify-mtcs and test-root-store and Google's own list of test issuers. A company can add its own CA with the enterprise policy CACertificates; Chromium's source skips the cosigner policy for such a locally trusted CA. In Chrome 159.0.8154.112 the switch VerifyMTCs is off by default. Its BoringSSL is from 9 November 2026, before the commit of 24 November that lets an ordinary CA certificate verify MTCs. Chrome 160.0.8195.45 (Stable on macOS, 16 December) has that commit, with VerifyMTCs still off by default.",
+      "mtc_status_summary": "Chrome's page for its quantum-resistant root programme says that only Canary (152 and later) can test MTCs, with the flags verify-mtcs and test-root-store and Google's own list of test issuers. A company can add its own CA with the enterprise policy CACertificates; Chromium's source skips the cosigner policy for such a locally trusted CA. In Chrome 159.0.8154.112 the switch VerifyMTCs is off by default. Its BoringSSL is from 9 November 2026, before the commit of 24 November that lets an ordinary CA certificate verify MTCs. Chrome 160.0.8195.45 (Stable on macOS, 16 December) has that commit, with VerifyMTCs still off by default.",
+      "our_tests": "Runs 51039776358 and 51041772974, 22 Dec 2026: the switch changed nothing in Chrome Stable 159.0.8154.112. Same errors as without it. In each check Chrome accepted an ECDSA certificate from a throwaway CA in the same policy, and refused one from a CA outside it.",
+      "tracking": [
+        {
+          "url": "https://googlechrome.github.io/chromerootprogram/cqrp/testing/",
+          "title": "Chrome Quantum-resistant Root Program: testing",
+          "state": "read",
+          "date": "2026-12-22"
+        },
+        {
+          "url": "https://chromeenterprise.google/policies/#CACertificates",
+          "title": "Chrome enterprise policy CACertificates (Chrome 132 and later)",
+          "state": "documentation"
+        },
+        {
+          "url": "https://github.com/chromium/chromium/blob/159.0.8154.112/net/base/features.cc",
+          "title": "Chromium 159.0.8154.112, net/base/features.cc: VerifyMTCs",
+          "state": "off by default"
+        },
+        {
+          "url": "https://github.com/google/boringssl/commit/2e33b24c",
+          "title": "pki: Treat MTC CA certificates as ordinary trust anchors",
+          "state": "commit",
+          "date": "2026-11-24"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759/2",
+          "title": "Let's Encrypt forum, MTC staging announcement, post 2",
+          "date": "2026-12-18",
+          "summary": "The staging issuers are now in Chrome's testing store, for Canary only; they will never be trusted in mainline Chrome."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T11:25:00Z"
     }
   ],
   "cas": [
