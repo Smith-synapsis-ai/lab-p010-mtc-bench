@@ -7,7 +7,7 @@ dir="$1"; suffix="$2"; profile="$3"
 W="${WORK:?}"; mkdir -p "$W"
 
 # The bench only ever talks to a CA inside this runner.
-case "$dir" in http://localhost:*) ;; *) echo "refusing non-local CA: $dir"; exit 2;; esac
+case "$dir" in https://localhost:*) ;; *) echo "refusing non-local CA: $dir"; exit 2;; esac
 
 # --- lego (release binary) ---
 lp=(); [ -n "$profile" ] && lp=(--profile "$profile")
@@ -17,9 +17,7 @@ lego_cmd=(sudo "$W/bin/lego" run --server "$dir" --accept-tos --email "bench@$su
 probe lego-issue "${lego_cmd[@]}"
 probe lego-renew "${lego_cmd[@]}" --renew-force --no-random-sleep
 sudo chown -R "$(id -u)" "$W/lego" 2>/dev/null
-for f in "$W/lego/certificates/$d.crt" "$W/lego/certificates/$d.key"; do
-  [ -f "$f" ] && cp "$f" "$RESULTS/"
-done
+[ -f "$W/lego/certificates/$d.crt" ] && cp "$W/lego/certificates/$d.crt" "$RESULTS/"
 
 # --- acme.sh (git checkout, not installed) ---
 ap=(); [ -n "$profile" ] && ap=(--cert-profile "$profile")
@@ -33,7 +31,7 @@ sudo chown -R "$(id -u)" "$W/acmesh-home" 2>/dev/null
 # --- certbot (runner's Python, latest release) ---
 if [ -x "$W/certbot/bin/certbot" ]; then
   cp_=(); [ -n "$profile" ] && cp_=(--preferred-profile "$profile")
-  probe certbot-issue sudo "$W/certbot/bin/certbot" certonly --standalone -n --agree-tos \
+  probe certbot-issue sudo REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt "$W/certbot/bin/certbot" certonly --standalone -n --agree-tos \
     -m "bench@$suffix" --server "$dir" -d "certbot.$suffix" "${cp_[@]}" \
     --config-dir "$W/cb" --work-dir "$W/cb" --logs-dir "$W/cb"
 fi
