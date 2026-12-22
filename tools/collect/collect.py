@@ -110,7 +110,7 @@ def load(root):
                         r["got"], r["error"], r["error_core"], r["error_slug"] = "not-mtc", None, None, None
                 served = [x[7:].strip() for x in lines if x.startswith("served: ")]  # which certificate a two-certificate server sent
                 served = str(r.get("served") or (served[-1] if served else ""))
-                r["served"] = errorline.tidy(served) if r["kind"] == "scenario" and served != "unknown" else ""
+                r["served"] = errorline.tidy(served) if r["kind"] == "scenario" and served in ("MTC", "ECDSA") else ""      # other set-ups put a fingerprint here
                 if r["kind"] == "scenario" and r.get("expect") == "fail" and r["outcome"] in ("pass", "fail"):
                     # a check inside a set-up that must fail: a refusal is the good result, and no error page is made of it
                     r["note"] = "This check must fail" + (", and it did" if r["outcome"] == "fail" else ", but it did not")
@@ -179,10 +179,12 @@ def diff(old, new, today):
     base = {"date": today, "kind": new["kind"], "id": new["id"]}
     fresh = [(ca, k, c) for ca, cells in new["cells"].items() for k, c in cells.items() if c["tested"] == today and not c.get("stale")]
     if not old:
-        parts = {}
+        parts, count = {}, {}
         for ca, k, c in fresh:
             if c["outcome"] != "n/a":
                 parts.setdefault(ca, []).append(f"{cell_text(new['kind'], k)}: {say(c)}")
+                count.setdefault(ca, []).append(facts.good(c))
+        parts = {ca: p if len(p) <= 4 else [f"{sum(count[ca])} of {len(p)} checks passed"] for ca, p in parts.items()}
         text = ". ".join(f"{facts.ca_name(ca)}: " + "; ".join(p) for ca, p in parts.items())
         return [{**base, "type": "first", "version": newest_version(new), "text": f"{label(new)}: first tested. {text}".strip() + ("." if text else "")}]
     out = []

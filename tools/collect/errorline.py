@@ -82,7 +82,7 @@ RULES = [
     (re.compile(r"^Error finalizing order\b|^failed to parse fullchain"), -1),        # Certbot
     (re.compile(r"\b(?:ca md too weak|ee key too small|unknown certificate type|no suitable signature algorithm)\b"), 0),
     (re.compile(r"^\[(?:emerg|alert|crit)\]|^\[ALERT\]", re.I), 0),                   # nginx, HAProxy
-    (re.compile(r"\berror:[0-9A-F]{8}:(?!SSL routines:tls_post_process_server_certificate)"), 0),   # OpenSSL's error queue
+    (re.compile(r"\berror:[0-9A-Fa-f]{8}:(?!SSL routines:tls_post_process_server_certificate)"), 0),   # OpenSSL's error queue
     (re.compile(r"^\*\*\* (?:Fatal error|Verification failed|PKI verification)|The certificate is NOT trusted"), 0),   # gnutls-cli
     (re.compile(r"^(?:[\w.]+\.)?[A-Z]\w*(?:Error|Exception)\b[^:]*:\s*\S"), -1),      # Python, Node.js, PowerShell
     (re.compile(r"^\d+: (?:invalid|received|unexpected|.*(?:error|fail|alert|unsupported))", re.I), -1),   # Rust: "Caused by:" list, the last one is the root
@@ -120,7 +120,7 @@ def core(line):
     s = unwrap((line or "").strip())
     if not s:
         return ""
-    m = re.search(r"\berror:[0-9A-F]{8}:[^:]*:[^:]*:([^:()]+)", s)
+    m = re.search(r"\berror:[0-9A-Fa-f]{8}:[^:]*:[^:]*:([^:()]+)", s)
     if m:                                             # error:0A00018E:SSL routines::ca md too weak
         return m[1].strip(" .\"'")
     m = re.match(r"^verify error:num=\d+:(.+)$", s) or re.match(r"^Verification error: (.+)$", s) or re.match(r"^curl: \(\d+\) (.+)$", s)

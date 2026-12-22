@@ -81,6 +81,9 @@ class ErrorLine(unittest.TestCase):
                          "unable to get local issuer certificate")
         self.assertEqual(el.pick("Error: self-signed certificate\n    at TLSSocket.x (node:_tls_wrap:1)\n"), "Error: self-signed certificate")
 
+    def test_boringssl_prints_small_letters_in_the_code(self):
+        self.assertEqual(el.core(el.pick("94039852176080:error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED:/x/ssl/handshake.cc:319:\n")), "CERTIFICATE_VERIFY_FAILED")
+
     def test_problem_document_over_several_lines(self):
         log = '+ x\n  + ERROR: An error occurred while sending post-request to https://localhost:14443/acme/finalize/6/7 (Status 400)\n{\n  "type": "urn:ietf:params:acme:error:badCSR",\n  "detail": "Error finalizing order :: invalid public key in CSR: ECDSA curve P-384 not allowed",\n  "status": 400\n}\n'
         self.assertEqual(el.core(el.pick(log)), "ECDSA curve P-384 not allowed")
@@ -290,6 +293,13 @@ class Collect(unittest.TestCase):
         m = self.run_once({"boulder": [self.client("../../x<script>", 1, "+ x\nError: <script>alert(1)</script> | [a](b)\n"), ({"kind": "client", "id": "ok", "step": "issue", "exit": 0, }, None)]})
         self.assertEqual({c["id"] for c in m["components"]}, {"x-script", "ok"})
         self.assertNotIn("<script>", readme.block(m).replace("`", "").replace("<script>alert(1)</script>", ""))
+
+    def test_only_mtc_or_ecdsa_counts_as_the_certificate_sent(self):
+        s = lambda step, **k: ({"kind": "scenario", "id": "x", "step": step, "exit": 0, **k}, "+ x\nok\n")
+        m = self.run_once({"boulder": [s("a", served="MTC"), s("b", served="66:0C:60"), s("c", served="unknown"), s("d"), s("e")]})
+        cells = m["components"][0]["cells"]["boulder"]
+        self.assertEqual([k for k in cells if "served" in cells[k]], ["a"])
+        self.assertIn("5 of 5 checks passed", self.data("changes.json")[0]["text"])
 
     def test_words_of_our_own_script_are_not_an_error_line(self):
         m = self.run_once({"boulder": [self.client("a", 1, "+ x\nRESP 200\nbench: the client got a certificate, but not a Merkle Tree Certificate (signature algorithm: sha256WithRSAEncryption)\n")]})
