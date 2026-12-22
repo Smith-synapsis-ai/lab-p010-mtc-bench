@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22T09:40:33Z",
- "run_url": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51023820735",
+ "generated_at": "2026-12-22T09:50:54Z",
+ "run_url": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51025803744",
  "cas": {
   "boulder": {
    "version": "Boulder v0.20261214.0 (68d322b), config-next",
@@ -54,6 +54,7 @@
       "tested": "2026-12-22",
       "secs": 9,
       "command": "bench/clients/acmesh.sh issue",
+      "sig_alg": "1.3.6.1.5.5.7.6.67",
       "since": "2026-12-22"
      },
      "renew": {
@@ -62,6 +63,7 @@
       "tested": "2026-12-22",
       "secs": 4,
       "command": "bench/clients/acmesh.sh renew",
+      "sig_alg": "1.3.6.1.5.5.7.6.67",
       "since": "2026-12-22"
      }
     },
@@ -72,6 +74,7 @@
       "tested": "2026-12-22",
       "secs": 3,
       "command": "bench/clients/acmesh.sh issue",
+      "sig_alg": "1.3.6.1.5.5.7.6.67",
       "since": "2026-12-22"
      },
      "renew": {
@@ -80,6 +83,7 @@
       "tested": "2026-12-22",
       "secs": 2,
       "command": "bench/clients/acmesh.sh renew",
+      "sig_alg": "1.3.6.1.5.5.7.6.67",
       "since": "2026-12-22"
      }
     }
@@ -100,7 +104,7 @@
       "outcome": "fail",
       "exit": 1,
       "tested": "2026-12-22",
-      "secs": 2,
+      "secs": 1,
       "error": "Error finalizing order :: invalid public key in CSR: ECDSA curve P-384 not allowed",
       "error_core": "ECDSA curve P-384 not allowed",
       "error_slug": "ecdsa-curve-p-384-not-allowed",
@@ -114,7 +118,7 @@
       "outcome": "fail",
       "exit": 1,
       "tested": "2026-12-22",
-      "secs": 1,
+      "secs": 2,
       "error": "failed to parse fullchain into cert and chain: less than 2 certificates in chain",
       "error_core": "less than 2 certificates in chain",
       "error_slug": "less-than-2-certificates-in-chain",
@@ -140,9 +144,8 @@
       "outcome": "pass",
       "exit": 0,
       "tested": "2026-12-22",
-      "secs": 8,
+      "secs": 9,
       "command": "bench/clients/lego.sh issue",
-      "mtc": "yes",
       "sig_alg": "1.3.6.1.5.5.7.6.67",
       "since": "2026-12-22"
      },
@@ -155,7 +158,7 @@
       "error_core": "Could not validate ARI 'replaces' field",
       "error_slug": "could-not-validate-ari-replaces-field",
       "command": "bench/clients/lego.sh renew",
-      "log_tail": "2026-12-22T09:39:34.339672020Z INFO  Renewing certificate cert-name=lego-boulder-bench.com\n2026-12-22T09:39:34.355109095Z WARN  Calling renewal info endpoint cert-name=lego-boulder-bench.com error=\"acme: error: 404 :: GET :: https://localhost:14443/acme/renewal-info/gt8TBAE.AwAAAAAAAQ :: urn:lego:params:acme:error:unmarshal :: \\nunexpected end of JSON input\"\n2026-12-22T09:39:34.355156348Z INFO  Trying renewal. cert-name=lego-boulder-bench.com time-remaining=6d15h1m24s644ms845636ns\n2026-12-22T09:39:34.355202204Z INFO  Obtaining bundled SAN certificate. domains=lego-boulder-bench.com\n2026-12-22T09:39:34.361673030Z ERROR Error error=\"renew certificate: could not obtain the certificate for \\\"lego-boulder-bench.com\\\": acme: error: 404 :: POST :: https://localhost:14443/acme/new-order :: urn:ietf:params:acme:error:malformed :: Could not validate ARI 'replaces' field :: request included `replaces` field, but no current certificate with serial \\\"000000000000000000000003000000000001\\",
+      "log_tail": "2026-12-22T09:49:55.611077313Z INFO  Renewing certificate cert-name=lego-boulder-bench.com\n2026-12-22T09:49:55.631444448Z WARN  Calling renewal info endpoint cert-name=lego-boulder-bench.com error=\"acme: error: 404 :: GET :: https://localhost:14443/acme/renewal-info/gt8TBAE.AwAAAAAAAQ :: urn:lego:params:acme:error:unmarshal :: \\nunexpected end of JSON input\"\n2026-12-22T09:49:55.631509107Z INFO  Trying renewal. cert-name=lego-boulder-bench.com time-remaining=6d15h1m24s368ms493312ns\n2026-12-22T09:49:55.631573372Z INFO  Obtaining bundled SAN certificate. domains=lego-boulder-bench.com\n2026-12-22T09:49:55.639573015Z ERROR Error error=\"renew certificate: could not obtain the certificate for \\\"lego-boulder-bench.com\\\": acme: error: 404 :: POST :: https://localhost:14443/acme/new-order :: urn:ietf:params:acme:error:malformed :: Could not validate ARI 'replaces' field :: request included `replaces` field, but no current certificate with serial \\\"000000000000000000000003000000000001\\",
       "since": "2026-12-22"
      },
      "renew-ari-disabled": {
@@ -164,7 +167,6 @@
       "tested": "2026-12-22",
       "secs": 3,
       "command": "bench/clients/lego.sh renew-ari-disabled",
-      "mtc": "yes",
       "sig_alg": "1.3.6.1.5.5.7.6.67",
       "since": "2026-12-22"
      }
@@ -174,9 +176,8 @@
       "outcome": "pass",
       "exit": 0,
       "tested": "2026-12-22",
-      "secs": 0,
+      "secs": 1,
       "command": "bench/clients/lego.sh issue",
-      "mtc": "yes",
       "sig_alg": "1.3.6.1.5.5.7.6.67",
       "since": "2026-12-22"
      },
@@ -186,7 +187,6 @@
       "tested": "2026-12-22",
       "secs": 1,
       "command": "bench/clients/lego.sh renew",
-      "mtc": "yes",
       "sig_alg": "1.3.6.1.5.5.7.6.67",
       "since": "2026-12-22"
      },
@@ -196,7 +196,6 @@
       "tested": "2026-12-22",
       "secs": 1,
       "command": "bench/clients/lego.sh renew-ari-disabled",
-      "mtc": "yes",
       "sig_alg": "1.3.6.1.5.5.7.6.67",
       "since": "2026-12-22"
      }
@@ -223,7 +222,7 @@
       "error_core": "ca md too weak",
       "error_slug": "ca-md-too-weak",
       "command": "bench/servers/nginx.sh start default 9441 work/certs/lego.crt work/certs/lego.key lego-boulder-bench.com",
-      "log_tail": "# variant default: distro defaults\n2026/12/22 09:39:57 [emerg] 23137#23137: SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)",
+      "log_tail": "# variant default: distro defaults\n2026/12/22 09:50:19 [emerg] 23753#23753: SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)",
       "since": "2026-12-22"
      },
      "seclevel0": {
@@ -240,12 +239,12 @@
       "outcome": "fail",
       "exit": 1,
       "tested": "2026-12-22",
-      "secs": 1,
+      "secs": 0,
       "error": "[emerg] SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)",
       "error_core": "ca md too weak",
       "error_slug": "ca-md-too-weak",
       "command": "bench/servers/nginx.sh start default 9441 work/certs/lego.crt work/certs/lego.key lego-cactus-bench.com",
-      "log_tail": "# variant default: distro defaults\n2026/12/22 09:37:01 [emerg] 9501#9501: SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)",
+      "log_tail": "# variant default: distro defaults\n2026/12/22 09:47:32 [emerg] 9554#9554: SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)",
       "since": "2026-12-22"
      },
      "seclevel0": {
@@ -279,7 +278,7 @@
       "error_core": "ca md too weak",
       "error_slug": "ca-md-too-weak",
       "command": "bench/servers/openssl-distro.sh start default 9443 work/certs/lego.crt work/certs/lego.key lego-boulder-bench.com",
-      "log_tail": "Using default temp DH parameters\nerror setting certificate\n40F70535677F0000:error:0A00018E:SSL routines:SSL_CTX_use_certificate:ca md too weak:../ssl/ssl_rsa.c:252:",
+      "log_tail": "Using default temp DH parameters\nerror setting certificate\n4047AA946A7F0000:error:0A00018E:SSL routines:SSL_CTX_use_certificate:ca md too weak:../ssl/ssl_rsa.c:252:",
       "since": "2026-12-22"
      },
      "seclevel0": {
@@ -301,7 +300,7 @@
       "error_core": "ca md too weak",
       "error_slug": "ca-md-too-weak",
       "command": "bench/servers/openssl-distro.sh start default 9443 work/certs/lego.crt work/certs/lego.key lego-cactus-bench.com",
-      "log_tail": "Using default temp DH parameters\nerror setting certificate\n40A763DF647F0000:error:0A00018E:SSL routines:SSL_CTX_use_certificate:ca md too weak:../ssl/ssl_rsa.c:252:",
+      "log_tail": "Using default temp DH parameters\nerror setting certificate\n4067E63BC67F0000:error:0A00018E:SSL routines:SSL_CTX_use_certificate:ca md too weak:../ssl/ssl_rsa.c:252:",
       "since": "2026-12-22"
      },
      "seclevel0": {
@@ -367,7 +366,7 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/curl.sh verify 9442 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [25 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server accepted http/1.1\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:41:05 2026 GMT\n*   expire date: Dec 29 00:41:04 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
+      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [25 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server accepted http/1.1\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:51:26 2026 GMT\n*   expire date: Dec 29 00:51:25 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
       "since": "2026-12-22"
      },
      "openssl-distro/seclevel0": {
@@ -379,7 +378,7 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/curl.sh verify 9444 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:41:05 2026 GMT\n*   expire date: Dec 29 00:41:04 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
+      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:51:26 2026 GMT\n*   expire date: Dec 29 00:51:25 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
       "since": "2026-12-22"
      },
      "openssl-mtcbranch/default": {
@@ -391,7 +390,7 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/curl.sh verify 9445 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:41:05 2026 GMT\n*   expire date: Dec 29 00:41:04 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
+      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:51:26 2026 GMT\n*   expire date: Dec 29 00:51:25 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
       "since": "2026-12-22"
      }
     },
@@ -405,7 +404,7 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/curl.sh verify 9442 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [25 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server accepted http/1.1\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:36:50 2026 GMT\n*   expire date: Dec 29 09:36:50 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
+      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [25 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server accepted http/1.1\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:47:20 2026 GMT\n*   expire date: Dec 29 09:47:20 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
       "since": "2026-12-22"
      },
      "openssl-distro/seclevel0": {
@@ -417,7 +416,7 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/curl.sh verify 9444 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:36:50 2026 GMT\n*   expire date: Dec 29 09:36:50 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
+      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:47:20 2026 GMT\n*   expire date: Dec 29 09:47:20 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
       "since": "2026-12-22"
      },
      "openssl-mtcbranch/default": {
@@ -429,7 +428,7 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/curl.sh verify 9445 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:36:50 2026 GMT\n*   expire date: Dec 29 09:36:50 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
+      "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:47:20 2026 GMT\n*   expire date: Dec 29 09:47:20 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.",
       "since": "2026-12-22"
      }
     }
@@ -543,19 +542,19 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/openssl-distro.sh verify 9442 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-      "log_tail": "Connecting to 127.0.0.1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40070862EB7F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:41:05 2026 GMT; NotAfter: Dec 29 00:41:04 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7793 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
+      "log_tail": "Connecting to 127.0.0.1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40A70EABD97F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:51:26 2026 GMT; NotAfter: Dec 29 00:51:25 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7793 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
       "since": "2026-12-22"
      },
      "openssl-distro/seclevel0": {
       "outcome": "fail",
       "exit": 1,
       "tested": "2026-12-22",
-      "secs": 0,
+      "secs": 1,
       "error": "verify error:num=20:unable to get local issuer certificate",
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/openssl-distro.sh verify 9444 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-      "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40A7C261A97F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:41:05 2026 GMT; NotAfter: Dec 29 00:41:04 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
+      "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40776FB0597F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:51:26 2026 GMT; NotAfter: Dec 29 00:51:25 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
       "since": "2026-12-22"
      },
      "openssl-mtcbranch/default": {
@@ -567,7 +566,7 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/openssl-distro.sh verify 9445 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-      "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40276CA4177F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:41:05 2026 GMT; NotAfter: Dec 29 00:41:04 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
+      "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n4057EF8E0C7F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:51:26 2026 GMT; NotAfter: Dec 29 00:51:25 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
       "since": "2026-12-22"
      }
     },
@@ -581,7 +580,7 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/openssl-distro.sh verify 9442 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-      "log_tail": "Connecting to 127.0.0.1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n408767AEFC7E0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:36:50 2026 GMT; NotAfter: Dec 29 09:36:50 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5217 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
+      "log_tail": "Connecting to 127.0.0.1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n407712E6F77F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:47:20 2026 GMT; NotAfter: Dec 29 09:47:20 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5217 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
       "since": "2026-12-22"
      },
      "openssl-distro/seclevel0": {
@@ -593,7 +592,7 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/openssl-distro.sh verify 9444 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-      "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40874BCCD07F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:36:50 2026 GMT; NotAfter: Dec 29 09:36:50 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5213 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
+      "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40474594BA7F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:47:20 2026 GMT; NotAfter: Dec 29 09:47:20 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5213 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
       "since": "2026-12-22"
      },
      "openssl-mtcbranch/default": {
@@ -605,7 +604,7 @@
       "error_core": "unable to get local issuer certificate",
       "error_slug": "unable-to-get-local-issuer-certificate",
       "command": "bench/verifiers/openssl-distro.sh verify 9445 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-      "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40C73087677F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:36:50 2026 GMT; NotAfter: Dec 29 09:36:50 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5213 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
+      "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40E7C854197F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:47:20 2026 GMT; NotAfter: Dec 29 09:47:20 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5213 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---",
       "since": "2026-12-22"
      }
     }

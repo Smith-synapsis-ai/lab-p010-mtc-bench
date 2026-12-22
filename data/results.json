@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22T09:40:33Z",
- "run_url": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51023820735",
+ "generated_at": "2026-12-22T09:50:54Z",
+ "run_url": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51025803744",
  "records": [
   {
    "ca": "boulder",
@@ -9,10 +9,10 @@
    "step": "start",
    "cell": "start",
    "exit": 0,
-   "secs": 129,
+   "secs": 171,
    "outcome": "pass",
    "command": "bench/ca/boulder.sh start",
-   "log_tail": "    \"caaIdentities\": [\n      \"happy-hacker-ca.invalid\"\n    ],\n    \"profiles\": {\n      \"legacy\": \"The normal profile you know and love\",\n      \"modern\": \"Profile 2: Electric Boogaloo\",\n      \"mtcshortlived\": \"Like shortlived, but MTC\",\n      \"shortlived\": \"Like modern, but smaller\"\n    },\n    \"termsOfService\": \"https://boulder.service.consul:4431/terms/v7\",\n    \"website\": \"https://github.com/letsencrypt/boulder\"\n  },\n  \"newAccount\": \"http://localhost:4001/acme/new-acct\",\n  \"newNonce\": \"http://localhost:4001/acme/new-nonce\",\n  \"newOrder\": \"http://localhost:4001/acme/new-order\",\n  \"renewalInfo\": \"http://localhost:4001/acme/renewal-info\",\n  \"revokeCert\": \"http://localhost:4001/acme/revoke-cert\"\n}rehash: warning: skipping ca-certificates.crt, it does not contain exactly one certificate or CRL\n{\n  \"1s6qpO5b3M0\": \"https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417\",\n  \"keyChange\": \"https://localhost:14443/acme/key-change\",\n  \"meta\": {\n    \"caaIdentities\": [\n      \"happy-hacker-ca.invalid\"\n    ],\n    \"profiles\": {\n      \"legacy\": \"The normal profile you know and love\",\n      \"modern\": \"Profile 2: Electric Boogaloo\",\n      \"mtcshortlived\": \"Like shortlived, but MTC\",\n      \"shortlived\": \"Like modern, but smaller\"\n    },\n    \"termsOfService\": \"https://boulder.service.consul:4431/terms/v7\",\n    \"website\": \"https://github.com/letsencrypt/boulder\"\n  },\n  \"newAccount\": \"https://localhost:14443/acme/new-acct\",\n  \"newNonce\": \"https://localhost:14443/acme/new-nonce\",\n  \"newOrder\": \"https://localhost:14443/acme/new-order\",\n  \"renewalInfo\": \"https://localhost:14443/acme/renewal-info\",\n  \"revokeCert\": \"https://localhost:14443/acme/revoke-cert\"\n}Boulder v0.20261214.0 (68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57), config-next"
+   "log_tail": "      \"happy-hacker-ca.invalid\"\n    ],\n    \"profiles\": {\n      \"legacy\": \"The normal profile you know and love\",\n      \"modern\": \"Profile 2: Electric Boogaloo\",\n      \"mtcshortlived\": \"Like shortlived, but MTC\",\n      \"shortlived\": \"Like modern, but smaller\"\n    },\n    \"termsOfService\": \"https://boulder.service.consul:4431/terms/v7\",\n    \"website\": \"https://github.com/letsencrypt/boulder\"\n  },\n  \"newAccount\": \"http://localhost:4001/acme/new-acct\",\n  \"newNonce\": \"http://localhost:4001/acme/new-nonce\",\n  \"newOrder\": \"http://localhost:4001/acme/new-order\",\n  \"r2BAFhgKSX4\": \"https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417\",\n  \"renewalInfo\": \"http://localhost:4001/acme/renewal-info\",\n  \"revokeCert\": \"http://localhost:4001/acme/revoke-cert\"\n}rehash: warning: skipping ca-certificates.crt, it does not contain exactly one certificate or CRL\n{\n  \"gikEpmxL1aA\": \"https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417\",\n  \"keyChange\": \"https://localhost:14443/acme/key-change\",\n  \"meta\": {\n    \"caaIdentities\": [\n      \"happy-hacker-ca.invalid\"\n    ],\n    \"profiles\": {\n      \"legacy\": \"The normal profile you know and love\",\n      \"modern\": \"Profile 2: Electric Boogaloo\",\n      \"mtcshortlived\": \"Like shortlived, but MTC\",\n      \"shortlived\": \"Like modern, but smaller\"\n    },\n    \"termsOfService\": \"https://boulder.service.consul:4431/terms/v7\",\n    \"website\": \"https://github.com/letsencrypt/boulder\"\n  },\n  \"newAccount\": \"https://localhost:14443/acme/new-acct\",\n  \"newNonce\": \"https://localhost:14443/acme/new-nonce\",\n  \"newOrder\": \"https://localhost:14443/acme/new-order\",\n  \"renewalInfo\": \"https://localhost:14443/acme/renewal-info\",\n  \"revokeCert\": \"https://localhost:14443/acme/revoke-cert\"\n}Boulder v0.20261214.0 (68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57), config-next"
   },
   {
    "ca": "boulder",
@@ -242,7 +242,7 @@
    "id": "go",
    "cell": "run",
    "exit": 0,
-   "secs": 11,
+   "secs": 15,
    "outcome": "pass",
    "command": "bench/verifiers/go.sh install",
    "log_tail": "1.27.5"
@@ -321,12 +321,21 @@
    "step": "issue",
    "cell": "issue",
    "exit": 0,
-   "secs": 8,
+   "secs": 9,
    "outcome": "pass",
    "command": "bench/clients/lego.sh issue",
-   "log_tail": "2026-12-22T09:39:25.743731781Z INFO  Private key saved. filepath=work/lego/accounts/localhost_14443/bench@boulder-bench.com/bench@boulder-bench.com.key\n2026-12-22T09:39:25.754739965Z INFO  Registering the account. email=bench@boulder-bench.com\n2026-12-22T09:39:25.793678156Z WARN  !!!! HEADS UP !!!!\n\nYour account credentials have been saved in your\nconfiguration directory at \"work/lego/accounts\".\n\nYou should make a secure backup of this folder now. This\nconfiguration directory will also contain private keys\ngenerated by lego and certificates obtained from the ACME\nserver. Making regular backups of this folder is ideal.\n\n2026-12-22T09:39:25.793741904Z INFO  Obtaining bundled SAN certificate. domains=lego-boulder-bench.com\n2026-12-22T09:39:25.867742437Z INFO  Use solver. domain=lego-boulder-bench.com type=http-01\n2026-12-22T09:39:25.867775595Z INFO  http01: Trying to solve HTTP-01. domain=lego-boulder-bench.com\n2026-12-22T09:39:30.073137828Z INFO  The server validated our request. domain=lego-boulder-bench.com\n2026-12-22T09:39:30.073231898Z INFO  Validations succeeded; requesting certificates. domains=lego-boulder-bench.com\n2026-12-22T09:39:30.225836520Z INFO  Waiting for certificates. timeout=30s interval=500ms domains=lego-boulder-bench.com\n2026-12-22T09:39:33.254031904Z INFO  Server responded with a certificate. domains=lego-boulder-bench.com\n2026-12-22T09:39:33.254202358Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.crt\n2026-12-22T09:39:33.254259030Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.issuer.crt\n2026-12-22T09:39:33.254274241Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.key\n2026-12-22T09:39:33.254385808Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.json",
+   "log_tail": "2026-12-22T09:49:45.375123574Z INFO  Private key saved. filepath=work/lego/accounts/localhost_14443/bench@boulder-bench.com/bench@boulder-bench.com.key\n2026-12-22T09:49:45.391285039Z INFO  Registering the account. email=bench@boulder-bench.com\n2026-12-22T09:49:45.471188722Z WARN  !!!! HEADS UP !!!!\n\nYour account credentials have been saved in your\nconfiguration directory at \"work/lego/accounts\".\n\nYou should make a secure backup of this folder now. This\nconfiguration directory will also contain private keys\ngenerated by lego and certificates obtained from the ACME\nserver. Making regular backups of this folder is ideal.\n\n2026-12-22T09:49:45.471355239Z INFO  Obtaining bundled SAN certificate. domains=lego-boulder-bench.com\n2026-12-22T09:49:45.555373049Z INFO  Use solver. domain=lego-boulder-bench.com type=http-01\n2026-12-22T09:49:45.555408325Z INFO  http01: Trying to solve HTTP-01. domain=lego-boulder-bench.com\n2026-12-22T09:49:51.313263866Z INFO  The server validated our request. domain=lego-boulder-bench.com\n2026-12-22T09:49:51.313375045Z INFO  Validations succeeded; requesting certificates. domains=lego-boulder-bench.com\n2026-12-22T09:49:51.426408724Z INFO  Waiting for certificates. timeout=30s interval=500ms domains=lego-boulder-bench.com\n2026-12-22T09:49:54.466350414Z INFO  Server responded with a certificate. domains=lego-boulder-bench.com\n2026-12-22T09:49:54.466517403Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.crt\n2026-12-22T09:49:54.466594050Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.issuer.crt\n2026-12-22T09:49:54.466618025Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.key\n2026-12-22T09:49:54.466720227Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.json",
+   "sig_alg": "1.3.6.1.5.5.7.6.67"
+  },
+  {
+   "ca": "boulder",
+   "kind": "cert",
+   "id": "lego",
+   "step": "issue",
+   "sha256": "d0ba4a84c9feb43cca0263a211c50a33e29f2f98f724d4e0cc74318597a5e5c6",
    "sig_alg": "1.3.6.1.5.5.7.6.67",
-   "mtc": "yes"
+   "new": "yes",
+   "pem_blocks": "1"
   },
   {
    "ca": "boulder",
@@ -341,7 +350,7 @@
    "error_core": "Could not validate ARI 'replaces' field",
    "error_slug": "could-not-validate-ari-replaces-field",
    "command": "bench/clients/lego.sh renew",
-   "log_tail": "2026-12-22T09:39:34.339672020Z INFO  Renewing certificate cert-name=lego-boulder-bench.com\n2026-12-22T09:39:34.355109095Z WARN  Calling renewal info endpoint cert-name=lego-boulder-bench.com error=\"acme: error: 404 :: GET :: https://localhost:14443/acme/renewal-info/gt8TBAE.AwAAAAAAAQ :: urn:lego:params:acme:error:unmarshal :: \\nunexpected end of JSON input\"\n2026-12-22T09:39:34.355156348Z INFO  Trying renewal. cert-name=lego-boulder-bench.com time-remaining=6d15h1m24s644ms845636ns\n2026-12-22T09:39:34.355202204Z INFO  Obtaining bundled SAN certificate. domains=lego-boulder-bench.com\n2026-12-22T09:39:34.361673030Z ERROR Error error=\"renew certificate: could not obtain the certificate for \\\"lego-boulder-bench.com\\\": acme: error: 404 :: POST :: https://localhost:14443/acme/new-order :: urn:ietf:params:acme:error:malformed :: Could not validate ARI 'replaces' field :: request included `replaces` field, but no current certificate with serial \\\"000000000000000000000003000000000001\\"
+   "log_tail": "2026-12-22T09:49:55.611077313Z INFO  Renewing certificate cert-name=lego-boulder-bench.com\n2026-12-22T09:49:55.631444448Z WARN  Calling renewal info endpoint cert-name=lego-boulder-bench.com error=\"acme: error: 404 :: GET :: https://localhost:14443/acme/renewal-info/gt8TBAE.AwAAAAAAAQ :: urn:lego:params:acme:error:unmarshal :: \\nunexpected end of JSON input\"\n2026-12-22T09:49:55.631509107Z INFO  Trying renewal. cert-name=lego-boulder-bench.com time-remaining=6d15h1m24s368ms493312ns\n2026-12-22T09:49:55.631573372Z INFO  Obtaining bundled SAN certificate. domains=lego-boulder-bench.com\n2026-12-22T09:49:55.639573015Z ERROR Error error=\"renew certificate: could not obtain the certificate for \\\"lego-boulder-bench.com\\\": acme: error: 404 :: POST :: https://localhost:14443/acme/new-order :: urn:ietf:params:acme:error:malformed :: Could not validate ARI 'replaces' field :: request included `replaces` field, but no current certificate with serial \\\"000000000000000000000003000000000001\\"
   },
   {
    "ca": "boulder",
@@ -353,9 +362,18 @@
    "secs": 3,
    "outcome": "pass",
    "command": "bench/clients/lego.sh renew-ari-disabled",
-   "log_tail": "2026-12-22T09:39:35.434988725Z INFO  Renewing certificate cert-name=lego-boulder-bench.com\n2026-12-22T09:39:35.435119250Z INFO  Trying renewal. cert-name=lego-boulder-bench.com time-remaining=6d15h1m23s564ms883303ns\n2026-12-22T09:39:35.447222587Z INFO  Obtaining bundled SAN certificate. domains=lego-boulder-bench.com\n2026-12-22T09:39:35.518953731Z INFO  Authorization is already valid; skipping the challenge. domain=lego-boulder-bench.com\n2026-12-22T09:39:35.518979455Z INFO  Validations succeeded; requesting certificates. domains=lego-boulder-bench.com\n2026-12-22T09:39:35.624984746Z INFO  Waiting for certificates. timeout=30s interval=500ms domains=lego-boulder-bench.com\n2026-12-22T09:39:38.641208223Z INFO  Server responded with a certificate. domains=lego-boulder-bench.com\n2026-12-22T09:39:38.641305395Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.crt\n2026-12-22T09:39:38.641432950Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.issuer.crt\n2026-12-22T09:39:38.641473646Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.key\n2026-12-22T09:39:38.641530345Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.json",
+   "log_tail": "2026-12-22T09:49:56.735287682Z INFO  Renewing certificate cert-name=lego-boulder-bench.com\n2026-12-22T09:49:56.735450046Z INFO  Trying renewal. cert-name=lego-boulder-bench.com time-remaining=6d15h1m23s264ms552561ns\n2026-12-22T09:49:56.749993154Z INFO  Obtaining bundled SAN certificate. domains=lego-boulder-bench.com\n2026-12-22T09:49:56.827111095Z INFO  Authorization is already valid; skipping the challenge. domain=lego-boulder-bench.com\n2026-12-22T09:49:56.827145648Z INFO  Validations succeeded; requesting certificates. domains=lego-boulder-bench.com\n2026-12-22T09:49:56.922629750Z INFO  Waiting for certificates. timeout=30s interval=500ms domains=lego-boulder-bench.com\n2026-12-22T09:49:59.945410309Z INFO  Server responded with a certificate. domains=lego-boulder-bench.com\n2026-12-22T09:49:59.945503338Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.crt\n2026-12-22T09:49:59.945634919Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.issuer.crt\n2026-12-22T09:49:59.945656504Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.key\n2026-12-22T09:49:59.945714372Z INFO  Writing file. filepath=work/lego/certificates/lego-boulder-bench.com.json",
+   "sig_alg": "1.3.6.1.5.5.7.6.67"
+  },
+  {
+   "ca": "boulder",
+   "kind": "cert",
+   "id": "lego",
+   "step": "renew-ari-disabled",
+   "sha256": "6326bcbfac13333641f561ece57f4e3c7c1e51f3ab4ff6f76f7049e1c346ec88",
    "sig_alg": "1.3.6.1.5.5.7.6.67",
-   "mtc": "yes"
+   "new": "yes",
+   "pem_blocks": "1"
   },
   {
    "ca": "boulder",
@@ -367,7 +385,18 @@
    "secs": 9,
    "outcome": "pass",
    "command": "bench/clients/acmesh.sh issue",
-   "log_tail": "[Tue Dec 22 09:39:39 UTC 2026] Using CA: https://localhost:14443/directory\n[Tue Dec 22 09:39:39 UTC 2026] Standalone mode.\n[Tue Dec 22 09:39:40 UTC 2026] Account key creation OK.\n[Tue Dec 22 09:39:40 UTC 2026] Registering account: https://localhost:14443/directory\n[Tue Dec 22 09:39:40 UTC 2026] Registered\n[Tue Dec 22 09:39:40 UTC 2026] ACCOUNT_THUMBPRINT='8mHVN6-QQqvzHSBNohVhBpqgprELohxn_nLCz6prkVQ'\n[Tue Dec 22 09:39:40 UTC 2026] Creating domain key\n[Tue Dec 22 09:39:40 UTC 2026] The domain key is here: work/acmesh-home/acmesh-boulder-bench.com_mldsa/acmesh-boulder-bench.com.key\n[Tue Dec 22 09:39:40 UTC 2026] Single domain='acmesh-boulder-bench.com'\n[Tue Dec 22 09:39:40 UTC 2026] Getting webroot for domain='acmesh-boulder-bench.com'\n[Tue Dec 22 09:39:40 UTC 2026] Verifying: acmesh-boulder-bench.com\n[Tue Dec 22 09:39:40 UTC 2026] Standalone mode server\n[Tue Dec 22 09:39:41 UTC 2026] Pending. The CA is processing your order, please wait. (1/30)\n[Tue Dec 22 09:39:43 UTC 2026] Success\n[Tue Dec 22 09:39:44 UTC 2026] Verification finished, beginning signing.\n[Tue Dec 22 09:39:44 UTC 2026] Let's finalize the order.\n[Tue Dec 22 09:39:44 UTC 2026] Le_OrderFinalize='https://localhost:14443/acme/finalize/2/3'\n[Tue Dec 22 09:39:45 UTC 2026] Order status is 'processing', let's sleep and retry.\n[Tue Dec 22 09:39:45 UTC 2026] Sleeping for 3 seconds then retrying\n[Tue Dec 22 09:39:48 UTC 2026] Polling order status: https://localhost:14443/acme/order/2/3\n[Tue Dec 22 09:39:48 UTC 2026] Downloading cert.\n[Tue Dec 22 09:39:48 UTC 2026] Le_LinkCert='https://localhost:14443/acme/mtc/2/3/44947.4.1.0.3/844424930131971'\n[Tue Dec 22 09:39:48 UTC 2026] Cert success.\n[certificate removed from this log]\n[Tue Dec 22 09:39:48 UTC 2026] Your cert is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/acmesh-boulder-bench.com.cer\n[Tue Dec 22 09:39:48 UTC 2026] Your cert key is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/acmesh-boulder-bench.com.key\n[Tue Dec 22 09:39:48 UTC 2026] And the full-chain cert is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/fullchain.cer"
+   "log_tail": "[Tue Dec 22 09:50:01 UTC 2026] Using CA: https://localhost:14443/directory\n[Tue Dec 22 09:50:01 UTC 2026] Standalone mode.\n[Tue Dec 22 09:50:01 UTC 2026] Account key creation OK.\n[Tue Dec 22 09:50:01 UTC 2026] Registering account: https://localhost:14443/directory\n[Tue Dec 22 09:50:01 UTC 2026] Registered\n[Tue Dec 22 09:50:01 UTC 2026] ACCOUNT_THUMBPRINT='jGiSVayAiQL0eYbhbDt8LvHo6RROJzy4lTot_e4_tCQ'\n[Tue Dec 22 09:50:01 UTC 2026] Creating domain key\n[Tue Dec 22 09:50:01 UTC 2026] The domain key is here: work/acmesh-home/acmesh-boulder-bench.com_mldsa/acmesh-boulder-bench.com.key\n[Tue Dec 22 09:50:01 UTC 2026] Single domain='acmesh-boulder-bench.com'\n[Tue Dec 22 09:50:02 UTC 2026] Getting webroot for domain='acmesh-boulder-bench.com'\n[Tue Dec 22 09:50:02 UTC 2026] Verifying: acmesh-boulder-bench.com\n[Tue Dec 22 09:50:02 UTC 2026] Standalone mode server\n[Tue Dec 22 09:50:03 UTC 2026] Pending. The CA is processing your order, please wait. (1/30)\n[Tue Dec 22 09:50:05 UTC 2026] Success\n[Tue Dec 22 09:50:06 UTC 2026] Verification finished, beginning signing.\n[Tue Dec 22 09:50:06 UTC 2026] Let's finalize the order.\n[Tue Dec 22 09:50:06 UTC 2026] Le_OrderFinalize='https://localhost:14443/acme/finalize/2/3'\n[Tue Dec 22 09:50:06 UTC 2026] Order status is 'processing', let's sleep and retry.\n[Tue Dec 22 09:50:06 UTC 2026] Sleeping for 3 seconds then retrying\n[Tue Dec 22 09:50:09 UTC 2026] Polling order status: https://localhost:14443/acme/order/2/3\n[Tue Dec 22 09:50:09 UTC 2026] Downloading cert.\n[Tue Dec 22 09:50:09 UTC 2026] Le_LinkCert='https://localhost:14443/acme/mtc/2/3/44947.4.1.0.3/844424930131971'\n[Tue Dec 22 09:50:09 UTC 2026] Cert success.\n[certificate removed from this log]\n[Tue Dec 22 09:50:09 UTC 2026] Your cert is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/acmesh-boulder-bench.com.cer\n[Tue Dec 22 09:50:09 UTC 2026] Your cert key is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/acmesh-boulder-bench.com.key\n[Tue Dec 22 09:50:09 UTC 2026] And the full-chain cert is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/fullchain.cer",
+   "sig_alg": "1.3.6.1.5.5.7.6.67"
+  },
+  {
+   "ca": "boulder",
+   "kind": "cert",
+   "id": "acmesh",
+   "step": "issue",
+   "sha256": "48c1990e96f890dc1fd0d630fd52fa9f5445eed888bd3ebe352fe4ddf77028e6",
+   "sig_alg": "1.3.6.1.5.5.7.6.67",
+   "new": "yes",
+   "pem_blocks": "1"
   },
   {
    "ca": "boulder",
@@ -379,7 +408,18 @@
    "secs": 4,
    "outcome": "pass",
    "command": "bench/clients/acmesh.sh renew",
-   "log_tail": "[Tue Dec 22 09:39:49 UTC 2026] Renew: acmesh-boulder-bench.com\n[Tue Dec 22 09:39:49 UTC 2026] Renewing: 'acmesh-boulder-bench.com'\n[Tue Dec 22 09:39:49 UTC 2026] Renewing using Le_API=https://localhost:14443/directory\n[Tue Dec 22 09:39:49 UTC 2026] Using CA: https://localhost:14443/directory\n[Tue Dec 22 09:39:49 UTC 2026] Standalone mode.\n[Tue Dec 22 09:39:49 UTC 2026] Single domain='acmesh-boulder-bench.com'\n[Tue Dec 22 09:39:49 UTC 2026] ARI 'replaces' rejected by CA, retrying newOrder without 'replaces'.\n[Tue Dec 22 09:39:50 UTC 2026] Getting webroot for domain='acmesh-boulder-bench.com'\n[Tue Dec 22 09:39:50 UTC 2026] acmesh-boulder-bench.com is already verified, skipping http-01.\n[Tue Dec 22 09:39:50 UTC 2026] Verification finished, beginning signing.\n[Tue Dec 22 09:39:50 UTC 2026] Let's finalize the order.\n[Tue Dec 22 09:39:50 UTC 2026] Le_OrderFinalize='https://localhost:14443/acme/finalize/2/4'\n[Tue Dec 22 09:39:50 UTC 2026] Order status is 'processing', let's sleep and retry.\n[Tue Dec 22 09:39:50 UTC 2026] Sleeping for 3 seconds then retrying\n[Tue Dec 22 09:39:53 UTC 2026] Polling order status: https://localhost:14443/acme/order/2/4\n[Tue Dec 22 09:39:53 UTC 2026] Downloading cert.\n[Tue Dec 22 09:39:53 UTC 2026] Le_LinkCert='https://localhost:14443/acme/mtc/2/4/44947.4.1.0.3/844424930131972'\n[Tue Dec 22 09:39:53 UTC 2026] Cert success.\n[certificate removed from this log]\n[Tue Dec 22 09:39:53 UTC 2026] Your cert is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/acmesh-boulder-bench.com.cer\n[Tue Dec 22 09:39:53 UTC 2026] Your cert key is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/acmesh-boulder-bench.com.key\n[Tue Dec 22 09:39:53 UTC 2026] And the full-chain cert is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/fullchain.cer"
+   "log_tail": "[Tue Dec 22 09:50:11 UTC 2026] Renew: acmesh-boulder-bench.com\n[Tue Dec 22 09:50:11 UTC 2026] Renewing: 'acmesh-boulder-bench.com'\n[Tue Dec 22 09:50:11 UTC 2026] Renewing using Le_API=https://localhost:14443/directory\n[Tue Dec 22 09:50:11 UTC 2026] Using CA: https://localhost:14443/directory\n[Tue Dec 22 09:50:11 UTC 2026] Standalone mode.\n[Tue Dec 22 09:50:11 UTC 2026] Single domain='acmesh-boulder-bench.com'\n[Tue Dec 22 09:50:11 UTC 2026] ARI 'replaces' rejected by CA, retrying newOrder without 'replaces'.\n[Tue Dec 22 09:50:12 UTC 2026] Getting webroot for domain='acmesh-boulder-bench.com'\n[Tue Dec 22 09:50:12 UTC 2026] acmesh-boulder-bench.com is already verified, skipping http-01.\n[Tue Dec 22 09:50:12 UTC 2026] Verification finished, beginning signing.\n[Tue Dec 22 09:50:12 UTC 2026] Let's finalize the order.\n[Tue Dec 22 09:50:12 UTC 2026] Le_OrderFinalize='https://localhost:14443/acme/finalize/2/4'\n[Tue Dec 22 09:50:12 UTC 2026] Order status is 'processing', let's sleep and retry.\n[Tue Dec 22 09:50:12 UTC 2026] Sleeping for 3 seconds then retrying\n[Tue Dec 22 09:50:15 UTC 2026] Polling order status: https://localhost:14443/acme/order/2/4\n[Tue Dec 22 09:50:15 UTC 2026] Downloading cert.\n[Tue Dec 22 09:50:15 UTC 2026] Le_LinkCert='https://localhost:14443/acme/mtc/2/4/44947.4.1.0.3/844424930131972'\n[Tue Dec 22 09:50:15 UTC 2026] Cert success.\n[certificate removed from this log]\n[Tue Dec 22 09:50:15 UTC 2026] Your cert is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/acmesh-boulder-bench.com.cer\n[Tue Dec 22 09:50:15 UTC 2026] Your cert key is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/acmesh-boulder-bench.com.key\n[Tue Dec 22 09:50:15 UTC 2026] And the full-chain cert is in: work/acmesh-home/acmesh-boulder-bench.com_mldsa/fullchain.cer",
+   "sig_alg": "1.3.6.1.5.5.7.6.67"
+  },
+  {
+   "ca": "boulder",
+   "kind": "cert",
+   "id": "acmesh",
+   "step": "renew",
+   "sha256": "6d08de0a8b92cdfa8cd9fb0dbb139f2a4168097eaf76821d4e7cc0b9e926ece9",
+   "sig_alg": "1.3.6.1.5.5.7.6.67",
+   "new": "yes",
+   "pem_blocks": "1"
   },
   {
    "ca": "boulder",
@@ -388,7 +428,7 @@
    "step": "issue",
    "cell": "issue",
    "exit": 1,
-   "secs": 2,
+   "secs": 1,
    "outcome": "fail",
    "error": "Error finalizing order :: invalid public key in CSR: ECDSA curve P-384 not allowed",
    "error_core": "ECDSA curve P-384 not allowed",
@@ -401,8 +441,9 @@
    "kind": "cert",
    "id": "lego",
    "name": "lego-boulder-bench.com",
-   "sha256": "2E:9F:4F:49:46:90:20:64:B4:5A:F5:47:02:A5:AA:74:5D:EA:DF:0F:49:D8:C1:CA:92:59:63:3A:A5:6A:2D:72",
-   "sig_alg": "1.3.6.1.5.5.7.6.67"
+   "sha256": "D7:31:06:9C:76:9A:B0:E3:DB:ED:29:32:81:3A:E8:37:FA:13:CF:F7:D1:07:5B:06:01:44:64:40:01:5A:9B:6F",
+   "sig_alg": "1.3.6.1.5.5.7.6.67",
+   "ref": "yes"
   },
   {
    "ca": "boulder",
@@ -418,7 +459,7 @@
    "error_core": "ca md too weak",
    "error_slug": "ca-md-too-weak",
    "command": "bench/servers/nginx.sh start default 9441 work/certs/lego.crt work/certs/lego.key lego-boulder-bench.com",
-   "log_tail": "# variant default: distro defaults\n2026/12/22 09:39:57 [emerg] 23137#23137: SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)"
+   "log_tail": "# variant default: distro defaults\n2026/12/22 09:50:19 [emerg] 23753#23753: SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)"
   },
   {
    "ca": "boulder",
@@ -447,7 +488,7 @@
    "error_core": "ca md too weak",
    "error_slug": "ca-md-too-weak",
    "command": "bench/servers/openssl-distro.sh start default 9443 work/certs/lego.crt work/certs/lego.key lego-boulder-bench.com",
-   "log_tail": "Using default temp DH parameters\nerror setting certificate\n40F70535677F0000:error:0A00018E:SSL routines:SSL_CTX_use_certificate:ca md too weak:../ssl/ssl_rsa.c:252:"
+   "log_tail": "Using default temp DH parameters\nerror setting certificate\n4047AA946A7F0000:error:0A00018E:SSL routines:SSL_CTX_use_certificate:ca md too weak:../ssl/ssl_rsa.c:252:"
   },
   {
    "ca": "boulder",
@@ -488,7 +529,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/curl.sh verify 9442 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [25 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server accepted http/1.1\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:41:05 2026 GMT\n*   expire date: Dec 29 00:41:04 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
+   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [25 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server accepted http/1.1\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:51:26 2026 GMT\n*   expire date: Dec 29 00:51:25 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
   },
   {
    "ca": "boulder",
@@ -522,7 +563,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/openssl-distro.sh verify 9442 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-   "log_tail": "Connecting to 127.0.0.1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40070862EB7F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:41:05 2026 GMT; NotAfter: Dec 29 00:41:04 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7793 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
+   "log_tail": "Connecting to 127.0.0.1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40A70EABD97F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:51:26 2026 GMT; NotAfter: Dec 29 00:51:25 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7793 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
   },
   {
    "ca": "boulder",
@@ -536,7 +577,7 @@
    "secs": 0,
    "outcome": "pass",
    "command": "bench/verifiers/openssl-mtcbranch.sh verify 9442 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-   "log_tail": "Connecting to 127.0.0.1\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 08:41:05 2026 GMT; NotAfter: Dec 29 00:41:04 2026 GMT\n---\nServer certificate\n[certificate removed from this log]\nsubject=\nissuer=id-rdna-trustAnchorID=#0D0582DF130401\n---\nNo client certificate CA names sent\nPeer signature type: mldsa44\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 10317 bytes and written 1677 bytes\nVerification: OK\nVerified peername: lego-boulder-bench.com\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nServer public key is 10496 bit\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE"
+   "log_tail": "Connecting to 127.0.0.1\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 08:51:26 2026 GMT; NotAfter: Dec 29 00:51:25 2026 GMT\n---\nServer certificate\n[certificate removed from this log]\nsubject=\nissuer=id-rdna-trustAnchorID=#0D0582DF130401\n---\nNo client certificate CA names sent\nPeer signature type: mldsa44\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 10317 bytes and written 1677 bytes\nVerification: OK\nVerified peername: lego-boulder-bench.com\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nServer public key is 10496 bit\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE"
   },
   {
    "ca": "boulder",
@@ -553,7 +594,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/curl.sh verify 9444 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:41:05 2026 GMT\n*   expire date: Dec 29 00:41:04 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
+   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:51:26 2026 GMT\n*   expire date: Dec 29 00:51:25 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
   },
   {
    "ca": "boulder",
@@ -581,13 +622,13 @@
    "step": "verify",
    "cell": "openssl-distro/seclevel0",
    "exit": 1,
-   "secs": 0,
+   "secs": 1,
    "outcome": "fail",
    "error": "verify error:num=20:unable to get local issuer certificate",
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/openssl-distro.sh verify 9444 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-   "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40A7C261A97F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:41:05 2026 GMT; NotAfter: Dec 29 00:41:04 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
+   "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40776FB0597F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:51:26 2026 GMT; NotAfter: Dec 29 00:51:25 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
   },
   {
    "ca": "boulder",
@@ -601,7 +642,7 @@
    "secs": 0,
    "outcome": "pass",
    "command": "bench/verifiers/openssl-mtcbranch.sh verify 9444 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-   "log_tail": "    Timeout   : 7200 (sec)\n    Verify return code: 0 (ok)\n    Extended master secret: no\n    Max Early Data: 0\n---\nread R BLOCK\n---\nPost-Handshake New Session Ticket arrived:\nSSL-Session:\n    Protocol  : TLSv1.3\n    Cipher    : TLS_AES_256_GCM_SHA384\n    Session-ID: EA826B4BFA856F3114A787726792A6AE89263B9EC9530807210E4A81A747EFA3\n    Session-ID-ctx: \n    Resumption PSK: 427CE77437D1F6B6EF0594FA61A9CEC825F1B0D5FC3EAAF9F5B2A8324EE5EFBDF59739CEB5083E2918A6CEA0422725B1\n    PSK identity: None\n    PSK identity hint: None\n    SRP username: None\n    TLS session ticket lifetime hint: 7200 (seconds)\n    TLS session ticket:\n    0000 - 66 fe 02 d5 72 7d 2a 66-6a a3 88 e3 66 d6 f9 dd   f...r}*fj...f...\n    0010 - 8e a8 58 a1 9f a2 b1 be-f8 14 e8 38 bb 75 e1 bb   ..X........8.u..\n    0020 - a7 8c 28 f8 ad c9 46 be-28 cd 47 80 2a 6c 50 f7   ..(...F.(.G.*lP.\n    0030 - ec 68 20 64 e5 50 21 8c-0b 1b ad e6 e9 db f0 19   .h d.P!.........\n    0040 - c4 26 3a fa 1c 55 3a 24-e7 60 e5 fa da 67 89 87   .&:..U:$.`...g..\n    0050 - de 13 42 4f a4 2b 3c 5b-d0 a4 d1 cd dc ac ce 99   ..BO.+<[........\n    0060 - 65 8c 44 bb 5b 4a 76 95-aa 76 57 92 52 f5 ca 83   e.D.[Jv..vW.R...\n    0070 - 33 39 30 9d 7a 04 a3 d0-57 e3 3d 98 07 6e d4 6f   390.z...W.=..n.o\n    0080 - 40 a8 02 f1 07 74 ab 8f-88 6f c4 86 a6 3e 94 11   @....t...o...>..\n    0090 - 7c 35 96 36 1f 05 23 c9-27 90 98 9f 74 08 13 aa   |5.6..#.'...t...\n    00a0 - ee 30 47 39 ed 01 07 f1-b2 2c 92 b8 b7 8b 93 8d   .0G9.....,......\n    00b0 - c4 d9 c3 24 c5 9b 14 bd-66 e2 09 8d 20 89 89 b2   ...$....f... ...\n    00c0 - 2b 91 a6 32 d6 c0 65 9c-40 6a 48 58 f7 4d 8a ef   +..2..e.@jHX.M..\n\n    Start Time: 1797932415\n    Timeout   : 7200 (sec)\n    Verify return code: 0 (ok)\n    Extended master secret: no\n    Max Early Data: 0\n---\nread R BLOCK"
+   "log_tail": "Connecting to ::1\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 08:51:26 2026 GMT; NotAfter: Dec 29 00:51:25 2026 GMT\n---\nServer certificate\n[certificate removed from this log]\nsubject=\nissuer=id-rdna-trustAnchorID=#0D0582DF130401\n---\nNo client certificate CA names sent\nPeer signature type: mldsa44\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 10313 bytes and written 1677 bytes\nVerification: OK\nVerified peername: lego-boulder-bench.com\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nServer public key is 10496 bit\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE"
   },
   {
    "ca": "boulder",
@@ -618,7 +659,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/curl.sh verify 9445 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:41:05 2026 GMT\n*   expire date: Dec 29 00:41:04 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
+   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1577 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/boulder/test/certs/webpki/mtca-1.cert.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [6518 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 08:51:26 2026 GMT\n*   expire date: Dec 29 00:51:25 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130401\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-boulder-bench.com\" matches cert's \"lego-boulder-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
   },
   {
    "ca": "boulder",
@@ -652,7 +693,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/openssl-distro.sh verify 9445 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-   "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40276CA4177F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:41:05 2026 GMT; NotAfter: Dec 29 00:41:04 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
+   "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n4057EF8E0C7F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 08:51:26 2026 GMT; NotAfter: Dec 29 00:51:25 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1571 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
   },
   {
    "ca": "boulder",
@@ -666,7 +707,7 @@
    "secs": 0,
    "outcome": "pass",
    "command": "bench/verifiers/openssl-mtcbranch.sh verify 9445 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-   "log_tail": "Connecting to ::1\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 08:41:05 2026 GMT; NotAfter: Dec 29 00:41:04 2026 GMT\n---\nServer certificate\n[certificate removed from this log]\nsubject=\nissuer=id-rdna-trustAnchorID=#0D0582DF130401\n---\nNo client certificate CA names sent\nPeer signature type: mldsa44\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 10313 bytes and written 1677 bytes\nVerification: OK\nVerified peername: lego-boulder-bench.com\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nServer public key is 10496 bit\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE"
+   "log_tail": "This TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE\n---\nPost-Handshake New Session Ticket arrived:\nSSL-Session:\n    Protocol  : TLSv1.3\n    Cipher    : TLS_AES_256_GCM_SHA384\n    SRP username: None\n    TLS session ticket lifetime hint: 7200 (seconds)\n\n    Start Time: 1797933038\n    Timeout   : 7200 (sec)\n    Verify return code: 0 (ok)\n    Extended master secret: no\n    Max Early Data: 0\n---\nread R BLOCK\n---\nPost-Handshake New Session Ticket arrived:\nSSL-Session:\n    Protocol  : TLSv1.3\n    Cipher    : TLS_AES_256_GCM_SHA384\n    SRP username: None\n    TLS session ticket lifetime hint: 7200 (seconds)\n\n    Start Time: 1797933038\n    Timeout   : 7200 (sec)\n    Verify return code: 0 (ok)\n    Extended master secret: no\n    Max Early Data: 0\n---\nread R BLOCK"
   },
   {
    "ca": "boulder",
@@ -682,7 +723,7 @@
    "error_core": "Merkle Tree Certificate subtree is not trusted",
    "error_slug": "merkle-tree-certificate-subtree-is-not-trusted",
    "command": "bench/verifiers/openssl-mtcbranch.sh verify 9601 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-1.cert.pem",
-   "log_tail": "Connecting to ::1\n806B028A2D7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-44 digest_verify:\n806B028A2D7F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl/statem/statem_clnt.c:2745:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 08:41:05 2026 GMT; NotAfter: Dec 29 00:41:04 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1604 bytes\nVerification error: Merkle Tree Certificate subtree is not trusted\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 110 (Merkle Tree Certificate subtree is not trusted)\n---\nECH: NOT CONFIGURED: -103\n---"
+   "log_tail": "Connecting to ::1\n80CBF122A77F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-44 digest_verify:\n80CBF122A77F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl/statem/statem_clnt.c:2745:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 08:51:26 2026 GMT; NotAfter: Dec 29 00:51:25 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1604 bytes\nVerification error: Merkle Tree Certificate subtree is not trusted\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 110 (Merkle Tree Certificate subtree is not trusted)\n---\nECH: NOT CONFIGURED: -103\n---"
   },
   {
    "ca": "boulder",
@@ -698,7 +739,7 @@
    "error_core": "No trusted Merkle Tree Certificate CA for the issuer",
    "error_slug": "no-trusted-merkle-tree-certificate-ca-for-the-issuer",
    "command": "bench/verifiers/openssl-mtcbranch.sh verify 9602 lego-boulder-bench.com work/boulder/test/certs/webpki/mtca-2.cert.pem",
-   "log_tail": "Connecting to ::1\n808B26D5C97F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl/statem/statem_clnt.c:2745:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 08:41:05 2026 GMT; NotAfter: Dec 29 00:41:04 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1604 bytes\nVerification error: No trusted Merkle Tree Certificate CA for the issuer\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 107 (No trusted Merkle Tree Certificate CA for the issuer)\n---\nECH: NOT CONFIGURED: -103\n---"
+   "log_tail": "Connecting to ::1\n805B7DD2027F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl/statem/statem_clnt.c:2745:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0582DF130401\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 08:51:26 2026 GMT; NotAfter: Dec 29 00:51:25 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7789 bytes and written 1604 bytes\nVerification error: No trusted Merkle Tree Certificate CA for the issuer\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 107 (No trusted Merkle Tree Certificate CA for the issuer)\n---\nECH: NOT CONFIGURED: -103\n---"
   },
   {
    "ca": "cactus",
@@ -707,7 +748,7 @@
    "step": "start",
    "cell": "start",
    "exit": 0,
-   "secs": 16,
+   "secs": 22,
    "outcome": "pass",
    "command": "bench/ca/cactus.sh start",
    "log_tail": "go build -o bin/cactus ./cmd/cactus\ngo: downloading github.com/prometheus/client_golang v1.24.1\ngo: downloading github.com/go-jose/go-jose/v4 v4.1.5\ngo: downloading golang.org/x/crypto v0.57.0\ngo: downloading golang.org/x/mod v0.41.0\ngo: downloading github.com/beorn7/perks v1.0.1\ngo: downloading github.com/cespare/xxhash/v2 v2.3.0\ngo: downloading github.com/prometheus/client_model v0.6.2\ngo: downloading github.com/prometheus/common v0.70.1\ngo: downloading github.com/prometheus/procfs v0.21.1\ngo: downloading google.golang.org/protobuf v1.36.11\ngo: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822\ngo: downloading golang.org/x/sys v0.48.0\ngo build -o bin/cactus-cli ./cmd/cactus-cli\ngo build -o bin/cactus-keygen ./cmd/cactus-keygen\ngo build -o bin/cactus-pollinate ./cmd/cactus-pollinate\n{\"newNonce\":\"https://localhost:14443/new-nonce\",\"newAccount\":\"https://localhost:14443/new-account\",\"newOrder\":\"https://localhost:14443/new-order\"}\nrehash: warning: skipping ca-certificates.crt, it does not contain exactly one certificate or CRL\n{\"newNonce\":\"https://localhost:14443/new-nonce\",\"newAccount\":\"https://localhost:14443/new-account\",\"newOrder\":\"https://localhost:14443/new-order\"}\ncactus e07fde7955072eb0e80eede0948da583eaa95466"
@@ -730,7 +771,7 @@
    "id": "lego",
    "cell": "run",
    "exit": 0,
-   "secs": 0,
+   "secs": 1,
    "outcome": "pass",
    "command": "bench/clients/lego.sh install",
    "log_tail": "lego_v5.10.3_linux_amd64.tar.gz: OK\nlego version 5.10.3 linux/amd64\n5.10.3"
@@ -940,7 +981,7 @@
    "id": "go",
    "cell": "run",
    "exit": 0,
-   "secs": 1,
+   "secs": 0,
    "outcome": "pass",
    "command": "bench/verifiers/go.sh install",
    "log_tail": "1.27.5"
@@ -1019,12 +1060,21 @@
    "step": "issue",
    "cell": "issue",
    "exit": 0,
-   "secs": 0,
+   "secs": 1,
    "outcome": "pass",
    "command": "bench/clients/lego.sh issue",
-   "log_tail": "# this CA refuses ML-DSA-44 account keys: register an EC P-384 account first\n2026-12-22T09:36:46.277470388Z INFO  Private key saved. filepath=work/lego/accounts/localhost_14443/bench@cactus-bench.com/bench@cactus-bench.com.key\n2026-12-22T09:36:46.287235821Z INFO  Registering the account. email=bench@cactus-bench.com\n2026-12-22T09:36:46.290339274Z WARN  !!!! HEADS UP !!!!\n\nYour account credentials have been saved in your\nconfiguration directory at \"work/lego/accounts\".\n\nYou should make a secure backup of this folder now. This\nconfiguration directory will also contain private keys\ngenerated by lego and certificates obtained from the ACME\nserver. Making regular backups of this folder is ideal.\n\n2026-12-22T09:36:46.324238108Z INFO  Obtaining bundled SAN certificate. domains=lego-cactus-bench.com\n2026-12-22T09:36:46.384463955Z INFO  Authorization is already valid; skipping the challenge. domain=lego-cactus-bench.com\n2026-12-22T09:36:46.384484606Z INFO  Validations succeeded; requesting certificates. domains=lego-cactus-bench.com\n2026-12-22T09:36:46.901327197Z INFO  Server responded with a certificate. domains=lego-cactus-bench.com\n2026-12-22T09:36:46.901437362Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.crt\n2026-12-22T09:36:46.901484111Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.issuer.crt\n2026-12-22T09:36:46.901502859Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.key\n2026-12-22T09:36:46.901574987Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.json",
+   "log_tail": "# this CA refuses ML-DSA-44 account keys: register an EC P-384 account first\n2026-12-22T09:47:16.538400758Z INFO  Private key saved. filepath=work/lego/accounts/localhost_14443/bench@cactus-bench.com/bench@cactus-bench.com.key\n2026-12-22T09:47:16.549762419Z INFO  Registering the account. email=bench@cactus-bench.com\n2026-12-22T09:47:16.553757998Z WARN  !!!! HEADS UP !!!!\n\nYour account credentials have been saved in your\nconfiguration directory at \"work/lego/accounts\".\n\nYou should make a secure backup of this folder now. This\nconfiguration directory will also contain private keys\ngenerated by lego and certificates obtained from the ACME\nserver. Making regular backups of this folder is ideal.\n\n2026-12-22T09:47:16.591115200Z INFO  Obtaining bundled SAN certificate. domains=lego-cactus-bench.com\n2026-12-22T09:47:16.652345042Z INFO  Authorization is already valid; skipping the challenge. domain=lego-cactus-bench.com\n2026-12-22T09:47:16.652369849Z INFO  Validations succeeded; requesting certificates. domains=lego-cactus-bench.com\n2026-12-22T09:47:17.417951540Z INFO  Server responded with a certificate. domains=lego-cactus-bench.com\n2026-12-22T09:47:17.418087366Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.crt\n2026-12-22T09:47:17.418133045Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.issuer.crt\n2026-12-22T09:47:17.418156090Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.key\n2026-12-22T09:47:17.418235560Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.json",
+   "sig_alg": "1.3.6.1.5.5.7.6.67"
+  },
+  {
+   "ca": "cactus",
+   "kind": "cert",
+   "id": "lego",
+   "step": "issue",
+   "sha256": "a0dbc6f80765a99e4c3f6c9635cedda8125f49ddbc4c9b825166353b65912027",
    "sig_alg": "1.3.6.1.5.5.7.6.67",
-   "mtc": "yes"
+   "new": "yes",
+   "pem_blocks": "1"
   },
   {
    "ca": "cactus",
@@ -1036,9 +1086,18 @@
    "secs": 1,
    "outcome": "pass",
    "command": "bench/clients/lego.sh renew",
-   "log_tail": "2026-12-22T09:36:47.977951509Z INFO  Renewing certificate cert-name=lego-cactus-bench.com\n2026-12-22T09:36:47.987006186Z WARN  The server does not advertise a renewal info endpoint. cert-name=lego-cactus-bench.com error=\"renewalInfo[get/post]: server does not advertise a renewal info endpoint\"\n2026-12-22T09:36:47.987044743Z INFO  Trying renewal. cert-name=lego-cactus-bench.com time-remaining=6d23h59m58s12ms957029ns\n2026-12-22T09:36:47.987165994Z INFO  Obtaining bundled SAN certificate. domains=lego-cactus-bench.com\n2026-12-22T09:36:48.047421535Z INFO  Authorization is already valid; skipping the challenge. domain=lego-cactus-bench.com\n2026-12-22T09:36:48.047442426Z INFO  Validations succeeded; requesting certificates. domains=lego-cactus-bench.com\n2026-12-22T09:36:48.900713264Z INFO  Server responded with a certificate. domains=lego-cactus-bench.com\n2026-12-22T09:36:48.900778801Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.crt\n2026-12-22T09:36:48.900856156Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.issuer.crt\n2026-12-22T09:36:48.900872372Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.key\n2026-12-22T09:36:48.900926360Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.json",
+   "log_tail": "2026-12-22T09:47:18.524934412Z INFO  Renewing certificate cert-name=lego-cactus-bench.com\n2026-12-22T09:47:18.536464106Z WARN  The server does not advertise a renewal info endpoint. cert-name=lego-cactus-bench.com error=\"renewalInfo[get/post]: server does not advertise a renewal info endpoint\"\n2026-12-22T09:47:18.536499299Z INFO  Trying renewal. cert-name=lego-cactus-bench.com time-remaining=6d23h59m57s463ms503896ns\n2026-12-22T09:47:18.536540371Z INFO  Obtaining bundled SAN certificate. domains=lego-cactus-bench.com\n2026-12-22T09:47:18.597434385Z INFO  Authorization is already valid; skipping the challenge. domain=lego-cactus-bench.com\n2026-12-22T09:47:18.597459413Z INFO  Validations succeeded; requesting certificates. domains=lego-cactus-bench.com\n2026-12-22T09:47:19.418730984Z INFO  Server responded with a certificate. domains=lego-cactus-bench.com\n2026-12-22T09:47:19.418789683Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.crt\n2026-12-22T09:47:19.418867461Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.issuer.crt\n2026-12-22T09:47:19.418887190Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.key\n2026-12-22T09:47:19.418946400Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.json",
+   "sig_alg": "1.3.6.1.5.5.7.6.67"
+  },
+  {
+   "ca": "cactus",
+   "kind": "cert",
+   "id": "lego",
+   "step": "renew",
+   "sha256": "6671bbb14d4274b80386e3e97b540cad38db41798529e3a2d849338de6bde60a",
    "sig_alg": "1.3.6.1.5.5.7.6.67",
-   "mtc": "yes"
+   "new": "yes",
+   "pem_blocks": "1"
   },
   {
    "ca": "cactus",
@@ -1050,9 +1109,18 @@
    "secs": 1,
    "outcome": "pass",
    "command": "bench/clients/lego.sh renew-ari-disabled",
-   "log_tail": "2026-12-22T09:36:49.975836561Z INFO  Renewing certificate cert-name=lego-cactus-bench.com\n2026-12-22T09:36:49.975964252Z INFO  Trying renewal. cert-name=lego-cactus-bench.com time-remaining=6d23h59m58s24ms38022ns\n2026-12-22T09:36:49.984964452Z INFO  Obtaining bundled SAN certificate. domains=lego-cactus-bench.com\n2026-12-22T09:36:50.044767259Z INFO  Authorization is already valid; skipping the challenge. domain=lego-cactus-bench.com\n2026-12-22T09:36:50.044790724Z INFO  Validations succeeded; requesting certificates. domains=lego-cactus-bench.com\n2026-12-22T09:36:50.900792490Z INFO  Server responded with a certificate. domains=lego-cactus-bench.com\n2026-12-22T09:36:50.900855524Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.crt\n2026-12-22T09:36:50.901110054Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.issuer.crt\n2026-12-22T09:36:50.901128152Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.key\n2026-12-22T09:36:50.901321851Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.json",
+   "log_tail": "2026-12-22T09:47:20.523412271Z INFO  Renewing certificate cert-name=lego-cactus-bench.com\n2026-12-22T09:47:20.523599153Z INFO  Trying renewal. cert-name=lego-cactus-bench.com time-remaining=6d23h59m57s476ms403561ns\n2026-12-22T09:47:20.532845163Z INFO  Obtaining bundled SAN certificate. domains=lego-cactus-bench.com\n2026-12-22T09:47:20.612262143Z INFO  Authorization is already valid; skipping the challenge. domain=lego-cactus-bench.com\n2026-12-22T09:47:20.612286560Z INFO  Validations succeeded; requesting certificates. domains=lego-cactus-bench.com\n2026-12-22T09:47:21.445502465Z INFO  Server responded with a certificate. domains=lego-cactus-bench.com\n2026-12-22T09:47:21.445572360Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.crt\n2026-12-22T09:47:21.449214502Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.issuer.crt\n2026-12-22T09:47:21.449261413Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.key\n2026-12-22T09:47:21.479372592Z INFO  Writing file. filepath=work/lego/certificates/lego-cactus-bench.com.json",
+   "sig_alg": "1.3.6.1.5.5.7.6.67"
+  },
+  {
+   "ca": "cactus",
+   "kind": "cert",
+   "id": "lego",
+   "step": "renew-ari-disabled",
+   "sha256": "0dd1dac5d0c8d80ac79ea5d0d35592fd329343f4d40af8391b6dc8acfbfeda50",
    "sig_alg": "1.3.6.1.5.5.7.6.67",
-   "mtc": "yes"
+   "new": "yes",
+   "pem_blocks": "1"
   },
   {
    "ca": "cactus",
@@ -1064,7 +1132,18 @@
    "secs": 3,
    "outcome": "pass",
    "command": "bench/clients/acmesh.sh issue",
-   "log_tail": "[Tue Dec 22 09:36:52 UTC 2026] Using CA: https://localhost:14443/directory\n[Tue Dec 22 09:36:52 UTC 2026] Standalone mode.\n[Tue Dec 22 09:36:52 UTC 2026] Account key creation OK.\n[Tue Dec 22 09:36:52 UTC 2026] Registering account: https://localhost:14443/directory\n[Tue Dec 22 09:36:52 UTC 2026] Registered\n[Tue Dec 22 09:36:52 UTC 2026] ACCOUNT_THUMBPRINT='GmFtviZC7Et7oSuqfukWkssqrG8echE6zZrXX3f-6CU'\n[Tue Dec 22 09:36:52 UTC 2026] Creating domain key\n[Tue Dec 22 09:36:52 UTC 2026] The domain key is here: work/acmesh-home/acmesh-cactus-bench.com_mldsa/acmesh-cactus-bench.com.key\n[Tue Dec 22 09:36:52 UTC 2026] Single domain='acmesh-cactus-bench.com'\n[Tue Dec 22 09:36:52 UTC 2026] Getting webroot for domain='acmesh-cactus-bench.com'\n[Tue Dec 22 09:36:52 UTC 2026] acmesh-cactus-bench.com is already verified, skipping http-01.\n[Tue Dec 22 09:36:52 UTC 2026] Verification finished, beginning signing.\n[Tue Dec 22 09:36:52 UTC 2026] Let's finalize the order.\n[Tue Dec 22 09:36:52 UTC 2026] Le_OrderFinalize='https://localhost:14443/finalize/343a4f58bf625b3905c7d4f7afc1f03c'\n[Tue Dec 22 09:36:53 UTC 2026] Downloading cert.\n[Tue Dec 22 09:36:53 UTC 2026] Le_LinkCert='https://localhost:14443/cert/fac4b6c6fbb05cad86dad224310d40be'\n[Tue Dec 22 09:36:54 UTC 2026] Cert success.\n[certificate removed from this log]\n[Tue Dec 22 09:36:54 UTC 2026] Your cert is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/acmesh-cactus-bench.com.cer\n[Tue Dec 22 09:36:54 UTC 2026] Your cert key is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/acmesh-cactus-bench.com.key\n[Tue Dec 22 09:36:54 UTC 2026] And the full-chain cert is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/fullchain.cer"
+   "log_tail": "[Tue Dec 22 09:47:23 UTC 2026] Using CA: https://localhost:14443/directory\n[Tue Dec 22 09:47:23 UTC 2026] Standalone mode.\n[Tue Dec 22 09:47:23 UTC 2026] Account key creation OK.\n[Tue Dec 22 09:47:23 UTC 2026] Registering account: https://localhost:14443/directory\n[Tue Dec 22 09:47:23 UTC 2026] Registered\n[Tue Dec 22 09:47:24 UTC 2026] ACCOUNT_THUMBPRINT='9w_2FTqEgiw3KuP8eIbGaOq3Ln5sroOiQ-23vprQErg'\n[Tue Dec 22 09:47:24 UTC 2026] Creating domain key\n[Tue Dec 22 09:47:24 UTC 2026] The domain key is here: work/acmesh-home/acmesh-cactus-bench.com_mldsa/acmesh-cactus-bench.com.key\n[Tue Dec 22 09:47:24 UTC 2026] Single domain='acmesh-cactus-bench.com'\n[Tue Dec 22 09:47:24 UTC 2026] Getting webroot for domain='acmesh-cactus-bench.com'\n[Tue Dec 22 09:47:24 UTC 2026] acmesh-cactus-bench.com is already verified, skipping http-01.\n[Tue Dec 22 09:47:24 UTC 2026] Verification finished, beginning signing.\n[Tue Dec 22 09:47:24 UTC 2026] Let's finalize the order.\n[Tue Dec 22 09:47:24 UTC 2026] Le_OrderFinalize='https://localhost:14443/finalize/b910da49a710af7909fffbe852ef07db'\n[Tue Dec 22 09:47:25 UTC 2026] Downloading cert.\n[Tue Dec 22 09:47:25 UTC 2026] Le_LinkCert='https://localhost:14443/cert/1c46cafcc2cb8ba364609a97df7942ee'\n[Tue Dec 22 09:47:25 UTC 2026] Cert success.\n[certificate removed from this log]\n[Tue Dec 22 09:47:25 UTC 2026] Your cert is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/acmesh-cactus-bench.com.cer\n[Tue Dec 22 09:47:25 UTC 2026] Your cert key is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/acmesh-cactus-bench.com.key\n[Tue Dec 22 09:47:25 UTC 2026] And the full-chain cert is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/fullchain.cer",
+   "sig_alg": "1.3.6.1.5.5.7.6.67"
+  },
+  {
+   "ca": "cactus",
+   "kind": "cert",
+   "id": "acmesh",
+   "step": "issue",
+   "sha256": "aa01ea80b1c7abe1754909d8b76b6b8e486d03e32ae93e7322cda45e672f827f",
+   "sig_alg": "1.3.6.1.5.5.7.6.67",
+   "new": "yes",
+   "pem_blocks": "1"
   },
   {
    "ca": "cactus",
@@ -1076,7 +1155,18 @@
    "secs": 2,
    "outcome": "pass",
    "command": "bench/clients/acmesh.sh renew",
-   "log_tail": "[Tue Dec 22 09:36:55 UTC 2026] Renew: acmesh-cactus-bench.com\n[Tue Dec 22 09:36:55 UTC 2026] Renewing: 'acmesh-cactus-bench.com'\n[Tue Dec 22 09:36:55 UTC 2026] Renewing using Le_API=https://localhost:14443/directory\n[Tue Dec 22 09:36:55 UTC 2026] Using CA: https://localhost:14443/directory\n[Tue Dec 22 09:36:55 UTC 2026] Standalone mode.\n[Tue Dec 22 09:36:55 UTC 2026] Single domain='acmesh-cactus-bench.com'\n[Tue Dec 22 09:36:55 UTC 2026] Getting webroot for domain='acmesh-cactus-bench.com'\n[Tue Dec 22 09:36:55 UTC 2026] acmesh-cactus-bench.com is already verified, skipping http-01.\n[Tue Dec 22 09:36:55 UTC 2026] Verification finished, beginning signing.\n[Tue Dec 22 09:36:55 UTC 2026] Let's finalize the order.\n[Tue Dec 22 09:36:55 UTC 2026] Le_OrderFinalize='https://localhost:14443/finalize/2decb0e13df45123775f7f508062ce52'\n[Tue Dec 22 09:36:56 UTC 2026] Downloading cert.\n[Tue Dec 22 09:36:56 UTC 2026] Le_LinkCert='https://localhost:14443/cert/6a6fe7f6d86bf5f6adfe12c8a0ff365b'\n[Tue Dec 22 09:36:57 UTC 2026] Cert success.\n[certificate removed from this log]\n[Tue Dec 22 09:36:57 UTC 2026] Your cert is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/acmesh-cactus-bench.com.cer\n[Tue Dec 22 09:36:57 UTC 2026] Your cert key is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/acmesh-cactus-bench.com.key\n[Tue Dec 22 09:36:57 UTC 2026] And the full-chain cert is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/fullchain.cer"
+   "log_tail": "[Tue Dec 22 09:47:26 UTC 2026] Renew: acmesh-cactus-bench.com\n[Tue Dec 22 09:47:26 UTC 2026] Renewing: 'acmesh-cactus-bench.com'\n[Tue Dec 22 09:47:26 UTC 2026] Renewing using Le_API=https://localhost:14443/directory\n[Tue Dec 22 09:47:27 UTC 2026] Using CA: https://localhost:14443/directory\n[Tue Dec 22 09:47:27 UTC 2026] Standalone mode.\n[Tue Dec 22 09:47:27 UTC 2026] Single domain='acmesh-cactus-bench.com'\n[Tue Dec 22 09:47:27 UTC 2026] Getting webroot for domain='acmesh-cactus-bench.com'\n[Tue Dec 22 09:47:27 UTC 2026] acmesh-cactus-bench.com is already verified, skipping http-01.\n[Tue Dec 22 09:47:27 UTC 2026] Verification finished, beginning signing.\n[Tue Dec 22 09:47:27 UTC 2026] Let's finalize the order.\n[Tue Dec 22 09:47:27 UTC 2026] Le_OrderFinalize='https://localhost:14443/finalize/56dc566f4fcd8af6b0e7786d04139110'\n[Tue Dec 22 09:47:28 UTC 2026] Downloading cert.\n[Tue Dec 22 09:47:28 UTC 2026] Le_LinkCert='https://localhost:14443/cert/79a9546d31d24353c4e28c09a4145d39'\n[Tue Dec 22 09:47:28 UTC 2026] Cert success.\n[certificate removed from this log]\n[Tue Dec 22 09:47:28 UTC 2026] Your cert is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/acmesh-cactus-bench.com.cer\n[Tue Dec 22 09:47:28 UTC 2026] Your cert key is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/acmesh-cactus-bench.com.key\n[Tue Dec 22 09:47:28 UTC 2026] And the full-chain cert is in: work/acmesh-home/acmesh-cactus-bench.com_mldsa/fullchain.cer",
+   "sig_alg": "1.3.6.1.5.5.7.6.67"
+  },
+  {
+   "ca": "cactus",
+   "kind": "cert",
+   "id": "acmesh",
+   "step": "renew",
+   "sha256": "62e1a8020bf74c48d43dd8181f4a50a764c710535025b8f289969d429e557610",
+   "sig_alg": "1.3.6.1.5.5.7.6.67",
+   "new": "yes",
+   "pem_blocks": "1"
   },
   {
    "ca": "cactus",
@@ -1085,7 +1175,7 @@
    "step": "issue",
    "cell": "issue",
    "exit": 1,
-   "secs": 1,
+   "secs": 2,
    "outcome": "fail",
    "error": "failed to parse fullchain into cert and chain: less than 2 certificates in chain",
    "error_core": "less than 2 certificates in chain",
@@ -1098,8 +1188,9 @@
    "kind": "cert",
    "id": "lego",
    "name": "lego-cactus-bench.com",
-   "sha256": "E2:94:83:98:E8:68:72:D5:3C:3F:3B:14:91:56:D1:D2:2B:9E:C5:BB:F8:D9:54:F7:A5:34:70:CD:8A:4C:51:9B",
-   "sig_alg": "1.3.6.1.5.5.7.6.67"
+   "sha256": "9D:B3:6D:9C:01:F3:AC:83:A8:65:55:60:32:AD:D8:29:F2:5C:0A:51:47:53:23:B0:AC:A4:4D:DB:69:32:FD:CC",
+   "sig_alg": "1.3.6.1.5.5.7.6.67",
+   "ref": "yes"
   },
   {
    "ca": "cactus",
@@ -1109,13 +1200,13 @@
    "step": "start",
    "cell": "default",
    "exit": 1,
-   "secs": 1,
+   "secs": 0,
    "outcome": "fail",
    "error": "[emerg] SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)",
    "error_core": "ca md too weak",
    "error_slug": "ca-md-too-weak",
    "command": "bench/servers/nginx.sh start default 9441 work/certs/lego.crt work/certs/lego.key lego-cactus-bench.com",
-   "log_tail": "# variant default: distro defaults\n2026/12/22 09:37:01 [emerg] 9501#9501: SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)"
+   "log_tail": "# variant default: distro defaults\n2026/12/22 09:47:32 [emerg] 9554#9554: SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)"
   },
   {
    "ca": "cactus",
@@ -1144,7 +1235,7 @@
    "error_core": "ca md too weak",
    "error_slug": "ca-md-too-weak",
    "command": "bench/servers/openssl-distro.sh start default 9443 work/certs/lego.crt work/certs/lego.key lego-cactus-bench.com",
-   "log_tail": "Using default temp DH parameters\nerror setting certificate\n40A763DF647F0000:error:0A00018E:SSL routines:SSL_CTX_use_certificate:ca md too weak:../ssl/ssl_rsa.c:252:"
+   "log_tail": "Using default temp DH parameters\nerror setting certificate\n4067E63BC67F0000:error:0A00018E:SSL routines:SSL_CTX_use_certificate:ca md too weak:../ssl/ssl_rsa.c:252:"
   },
   {
    "ca": "cactus",
@@ -1185,7 +1276,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/curl.sh verify 9442 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [25 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server accepted http/1.1\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:36:50 2026 GMT\n*   expire date: Dec 29 09:36:50 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
+   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [25 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server accepted http/1.1\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:47:20 2026 GMT\n*   expire date: Dec 29 09:47:20 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
   },
   {
    "ca": "cactus",
@@ -1219,7 +1310,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/openssl-distro.sh verify 9442 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-   "log_tail": "Connecting to 127.0.0.1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n408767AEFC7E0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:36:50 2026 GMT; NotAfter: Dec 29 09:36:50 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5217 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
+   "log_tail": "Connecting to 127.0.0.1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n407712E6F77F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:47:20 2026 GMT; NotAfter: Dec 29 09:47:20 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5217 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
   },
   {
    "ca": "cactus",
@@ -1233,7 +1324,7 @@
    "secs": 0,
    "outcome": "pass",
    "command": "bench/verifiers/openssl-mtcbranch.sh verify 9442 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-   "log_tail": "Connecting to 127.0.0.1\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 09:36:50 2026 GMT; NotAfter: Dec 29 09:36:50 2026 GMT\n---\nServer certificate\n[certificate removed from this log]\nsubject=\nissuer=id-rdna-trustAnchorID=#0D0682DA4B2F0163\n---\nNo client certificate CA names sent\nPeer signature type: mldsa44\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7741 bytes and written 1677 bytes\nVerification: OK\nVerified peername: lego-cactus-bench.com\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nServer public key is 10496 bit\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE"
+   "log_tail": "Connecting to 127.0.0.1\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 09:47:20 2026 GMT; NotAfter: Dec 29 09:47:20 2026 GMT\n---\nServer certificate\n[certificate removed from this log]\nsubject=\nissuer=id-rdna-trustAnchorID=#0D0682DA4B2F0163\n---\nNo client certificate CA names sent\nPeer signature type: mldsa44\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7741 bytes and written 1677 bytes\nVerification: OK\nVerified peername: lego-cactus-bench.com\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nServer public key is 10496 bit\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE"
   },
   {
    "ca": "cactus",
@@ -1250,7 +1341,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/curl.sh verify 9444 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:36:50 2026 GMT\n*   expire date: Dec 29 09:36:50 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
+   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:47:20 2026 GMT\n*   expire date: Dec 29 09:47:20 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
   },
   {
    "ca": "cactus",
@@ -1284,7 +1375,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/openssl-distro.sh verify 9444 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-   "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40874BCCD07F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:36:50 2026 GMT; NotAfter: Dec 29 09:36:50 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5213 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
+   "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40474594BA7F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:47:20 2026 GMT; NotAfter: Dec 29 09:47:20 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5213 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
   },
   {
    "ca": "cactus",
@@ -1298,7 +1389,7 @@
    "secs": 0,
    "outcome": "pass",
    "command": "bench/verifiers/openssl-mtcbranch.sh verify 9444 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-   "log_tail": "Connecting to ::1\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 09:36:50 2026 GMT; NotAfter: Dec 29 09:36:50 2026 GMT\n---\nServer certificate\n[certificate removed from this log]\nsubject=\nissuer=id-rdna-trustAnchorID=#0D0682DA4B2F0163\n---\nNo client certificate CA names sent\nPeer signature type: mldsa44\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7737 bytes and written 1677 bytes\nVerification: OK\nVerified peername: lego-cactus-bench.com\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nServer public key is 10496 bit\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE"
+   "log_tail": "Connecting to ::1\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 09:47:20 2026 GMT; NotAfter: Dec 29 09:47:20 2026 GMT\n---\nServer certificate\n[certificate removed from this log]\nsubject=\nissuer=id-rdna-trustAnchorID=#0D0682DA4B2F0163\n---\nNo client certificate CA names sent\nPeer signature type: mldsa44\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7737 bytes and written 1677 bytes\nVerification: OK\nVerified peername: lego-cactus-bench.com\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nServer public key is 10496 bit\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE"
   },
   {
    "ca": "cactus",
@@ -1315,7 +1406,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/curl.sh verify 9445 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:36:50 2026 GMT\n*   expire date: Dec 29 09:36:50 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
+   "log_tail": "} [5 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n} [1576 bytes data]\n* SSL Trust Anchors:\n*   CAfile: work/mtc-ca-cactus.pem\n*   CApath: /etc/ssl/certs\n{ [5 bytes data]\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n{ [1210 bytes data]\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n{ [1 bytes data]\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n{ [6 bytes data]\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n{ [3942 bytes data]\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n{ [2428 bytes data]\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n{ [52 bytes data]\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n} [1 bytes data]\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n} [52 bytes data]\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ml-dsa-44\n* ALPN: server did not agree on a protocol. Uses default.\n* Server certificate:\n*   subject: \n*   start date: Dec 22 09:47:20 2026 GMT\n*   expire date: Dec 29 09:47:20 2026 GMT\n*   issuer: 1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n*   Certificate level 0: Public key type ML-DSA-44 (10496/128 Bits/secBits), signed using 1.3.6.1.5.5.7.6.67\n*   subjectAltName: \"lego-cactus-bench.com\" matches cert's \"lego-cactus-bench.com\"\n* SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n* closing connection #0\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."
   },
   {
    "ca": "cactus",
@@ -1349,7 +1440,7 @@
    "error_core": "unable to get local issuer certificate",
    "error_slug": "unable-to-get-local-issuer-certificate",
    "command": "bench/verifiers/openssl-distro.sh verify 9445 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-   "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40C73087677F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:36:50 2026 GMT; NotAfter: Dec 29 09:36:50 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5213 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
+   "log_tail": "Connecting to ::1\ndepth=0 \nverify error:num=20:unable to get local issuer certificate\n40E7C854197F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:../ssl/statem/statem_clnt.c:2124:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:1.3.6.1.5.5.7.25.3=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: undefined\n   v:NotBefore: Dec 22 09:47:20 2026 GMT; NotAfter: Dec 29 09:47:20 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5213 bytes and written 1570 bytes\nVerification error: unable to get local issuer certificate\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 20 (unable to get local issuer certificate)\n---"
   },
   {
    "ca": "cactus",
@@ -1363,7 +1454,7 @@
    "secs": 0,
    "outcome": "pass",
    "command": "bench/verifiers/openssl-mtcbranch.sh verify 9445 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-   "log_tail": "Connecting to ::1\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 09:36:50 2026 GMT; NotAfter: Dec 29 09:36:50 2026 GMT\n---\nServer certificate\n[certificate removed from this log]\nsubject=\nissuer=id-rdna-trustAnchorID=#0D0682DA4B2F0163\n---\nNo client certificate CA names sent\nPeer signature type: mldsa44\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 7737 bytes and written 1677 bytes\nVerification: OK\nVerified peername: lego-cactus-bench.com\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nServer public key is 10496 bit\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE"
+   "log_tail": "This TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nECH: NOT CONFIGURED: -103\n---\nDONE\n---\nPost-Handshake New Session Ticket arrived:\nSSL-Session:\n    Protocol  : TLSv1.3\n    Cipher    : TLS_AES_256_GCM_SHA384\n    SRP username: None\n    TLS session ticket lifetime hint: 7200 (seconds)\n\n    Start Time: 1797932870\n    Timeout   : 7200 (sec)\n    Verify return code: 0 (ok)\n    Extended master secret: no\n    Max Early Data: 0\n---\nread R BLOCK\n---\nPost-Handshake New Session Ticket arrived:\nSSL-Session:\n    Protocol  : TLSv1.3\n    Cipher    : TLS_AES_256_GCM_SHA384\n    SRP username: None\n    TLS session ticket lifetime hint: 7200 (seconds)\n\n    Start Time: 1797932870\n    Timeout   : 7200 (sec)\n    Verify return code: 0 (ok)\n    Extended master secret: no\n    Max Early Data: 0\n---\nread R BLOCK"
   },
   {
    "ca": "cactus",
@@ -1379,7 +1470,7 @@
    "error_core": "Merkle Tree Certificate subtree is not trusted",
    "error_slug": "merkle-tree-certificate-subtree-is-not-trusted",
    "command": "bench/verifiers/openssl-mtcbranch.sh verify 9601 lego-cactus-bench.com work/mtc-ca-cactus.pem",
-   "log_tail": "Connecting to ::1\n80DBECF9B07F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-44 digest_verify:\n80DBECF9B07F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl/statem/statem_clnt.c:2745:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 09:36:50 2026 GMT; NotAfter: Dec 29 09:36:50 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5213 bytes and written 1604 bytes\nVerification error: Merkle Tree Certificate subtree is not trusted\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 110 (Merkle Tree Certificate subtree is not trusted)\n---\nECH: NOT CONFIGURED: -103\n---"
+   "log_tail": "Connecting to ::1\n805B6805D07F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-44 digest_verify:\n805B6805D07F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl/statem/statem_clnt.c:2745:\nCONNECTED(00000003)\n---\nCertificate chain\n 0 s:\n   i:id-rdna-trustAnchorID=#0D0682DA4B2F0163\n   a:PKEY: ML-DSA-44, 10496 (bit); sigalg: MTC Proof\n   v:NotBefore: Dec 22 09:47:20 2026 GMT; NotAfter: Dec 29 09:47:20 2026 GMT\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nSSL handshake has read 5213 bytes and written 1604 bytes\nVerification error: Merkle Tree Certificate subtree is not trusted\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 110 (Merkle Tree Certificate subtree is not trusted)\n---\nECH: NOT CONFIGURED: -103\n---"
   }
  ]
 }

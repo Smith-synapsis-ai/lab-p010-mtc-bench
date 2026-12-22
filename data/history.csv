@@ -97,3 +97,52 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,openssl-mtcbranch/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51023820735
 2026-12-22,cactus,verifier,openssl-mtcbranch,openssl-mtcbranch/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51023820735
 2026-12-22,cactus,control,tampered,verify,fail,,merkle-tree-certificate-subtree-is-not-trusted,51023820735
+2026-12-22,boulder,client,lego,issue,pass,5.10.3,,51025803744
+2026-12-22,boulder,client,lego,renew,fail,5.10.3,could-not-validate-ari-replaces-field,51025803744
+2026-12-22,boulder,client,lego,renew-ari-disabled,pass,5.10.3,,51025803744
+2026-12-22,boulder,client,acmesh,issue,pass,3.1.9 (git f5e0d74),,51025803744
+2026-12-22,boulder,client,acmesh,renew,pass,3.1.9 (git f5e0d74),,51025803744
+2026-12-22,boulder,client,certbot,issue,fail,5.12.1,ecdsa-curve-p-384-not-allowed,51025803744
+2026-12-22,boulder,server,nginx,default,fail,1.28.3 (Ubuntu) with OpenSSL 3.5.5,ca-md-too-weak,51025803744
+2026-12-22,boulder,server,nginx,seclevel0,pass,1.28.3 (Ubuntu) with OpenSSL 3.5.5,,51025803744
+2026-12-22,boulder,server,openssl-distro,default,fail,3.5.5,ca-md-too-weak,51025803744
+2026-12-22,boulder,server,openssl-distro,seclevel0,pass,3.5.5,,51025803744
+2026-12-22,boulder,server,openssl-mtcbranch,default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51025803744
+2026-12-22,boulder,verifier,curl,nginx/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,boulder,verifier,go,nginx/seclevel0,fail,1.27.5,tls-handshake-failure,51025803744
+2026-12-22,boulder,verifier,openssl-distro,nginx/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,boulder,verifier,openssl-mtcbranch,nginx/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51025803744
+2026-12-22,boulder,verifier,curl,openssl-distro/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,boulder,verifier,go,openssl-distro/seclevel0,fail,1.27.5,tls-handshake-failure,51025803744
+2026-12-22,boulder,verifier,openssl-distro,openssl-distro/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,boulder,verifier,openssl-mtcbranch,openssl-distro/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51025803744
+2026-12-22,boulder,verifier,curl,openssl-mtcbranch/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,boulder,verifier,go,openssl-mtcbranch/default,fail,1.27.5,tls-handshake-failure,51025803744
+2026-12-22,boulder,verifier,openssl-distro,openssl-mtcbranch/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,boulder,verifier,openssl-mtcbranch,openssl-mtcbranch/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51025803744
+2026-12-22,boulder,control,tampered,verify,fail,,merkle-tree-certificate-subtree-is-not-trusted,51025803744
+2026-12-22,boulder,control,wrong-ca,verify,fail,,no-trusted-merkle-tree-certificate-ca-for-the-issuer,51025803744
+2026-12-22,cactus,client,lego,issue,pass,5.10.3,,51025803744
+2026-12-22,cactus,client,lego,renew,pass,5.10.3,,51025803744
+2026-12-22,cactus,client,lego,renew-ari-disabled,pass,5.10.3,,51025803744
+2026-12-22,cactus,client,acmesh,issue,pass,3.1.9 (git f5e0d74),,51025803744
+2026-12-22,cactus,client,acmesh,renew,pass,3.1.9 (git f5e0d74),,51025803744
+2026-12-22,cactus,client,certbot,issue,fail,5.12.1,less-than-2-certificates-in-chain,51025803744
+2026-12-22,cactus,server,nginx,default,fail,1.28.3 (Ubuntu) with OpenSSL 3.5.5,ca-md-too-weak,51025803744
+2026-12-22,cactus,server,nginx,seclevel0,pass,1.28.3 (Ubuntu) with OpenSSL 3.5.5,,51025803744
+2026-12-22,cactus,server,openssl-distro,default,fail,3.5.5,ca-md-too-weak,51025803744
+2026-12-22,cactus,server,openssl-distro,seclevel0,pass,3.5.5,,51025803744
+2026-12-22,cactus,server,openssl-mtcbranch,default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51025803744
+2026-12-22,cactus,verifier,curl,nginx/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,cactus,verifier,go,nginx/seclevel0,fail,1.27.5,tls-handshake-failure,51025803744
+2026-12-22,cactus,verifier,openssl-distro,nginx/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,cactus,verifier,openssl-mtcbranch,nginx/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51025803744
+2026-12-22,cactus,verifier,curl,openssl-distro/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,cactus,verifier,go,openssl-distro/seclevel0,fail,1.27.5,tls-handshake-failure,51025803744
+2026-12-22,cactus,verifier,openssl-distro,openssl-distro/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,cactus,verifier,openssl-mtcbranch,openssl-distro/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51025803744
+2026-12-22,cactus,verifier,curl,openssl-mtcbranch/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,cactus,verifier,go,openssl-mtcbranch/default,fail,1.27.5,tls-handshake-failure,51025803744
+2026-12-22,cactus,verifier,openssl-distro,openssl-mtcbranch/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51025803744
+2026-12-22,cactus,verifier,openssl-mtcbranch,openssl-mtcbranch/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51025803744
+2026-12-22,cactus,control,tampered,verify,fail,,merkle-tree-certificate-subtree-is-not-trusted,51025803744
