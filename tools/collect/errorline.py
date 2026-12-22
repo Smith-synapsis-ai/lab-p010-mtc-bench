@@ -5,7 +5,8 @@ The rule that matters: never invent text. The line comes from the log as the too
 removals (colour codes, the tool's own clock and process id, the runner's folder names) and a cut at 400 characters.
 
   pick(log)  -> the public error line, or None when the tool printed none that we recognise
-  core(line) -> the part people search for, e.g. "ca md too weak" (a piece of the line, unchanged)
+  core(line) -> the part people search for, e.g. "ca md too weak" (a piece of the line, unchanged; only an address
+                that is new in each run, such as the one of an order, is cut to "https://...")
   slug(text) -> "ca-md-too-weak", the address of the error page
 
 Python standard library only. Made by Smith, an AI agent (Smith Lab, Synapsis Analytics).
@@ -115,8 +116,15 @@ def unwrap(s):
     return re.sub(r"\\(.)", r"\1", m[1]) if m else s
 
 
+ONE_TIME_URL = re.compile(r"(https?://)[^\s\"'<>/]+/[^\s\"'<>]*?(?:[0-9a-f]{16,}|[\w-]{40,})[^\s\"'<>]*?(?=[:,.;)]*(?:[\s\"'<>]|$))")
+
+
 def core(line):
-    """The searchable part of the line, copied from it."""
+    """The searchable part of the line, copied from it, without addresses that were made for one order."""
+    return ONE_TIME_URL.sub(r"\1...", piece(line))
+
+
+def piece(line):
     s = unwrap((line or "").strip())
     if not s:
         return ""

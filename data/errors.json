@@ -412,7 +412,7 @@
   }
  },
  "error-curl-link-failed-with-3-and-returned": {
-  "text": "ERROR curl \"Link,https://localhost:14443/order/e436b4fe1375235ff9808a9787902ebe\" failed with 3 and returned",
+  "text": "ERROR curl \"Link,https://...\" failed with 3 and returned",
   "first_seen": "2026-12-22",
   "last_seen": "2026-12-22",
   "seen": {

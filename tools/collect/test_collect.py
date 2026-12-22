@@ -113,6 +113,19 @@ class ErrorLine(unittest.TestCase):
             for word in line.split():
                 self.assertIn(word.replace('("work/', '("' + RUN + "work/"), squeezed)
 
+    def test_the_address_of_one_order_is_not_in_the_heading(self):
+        line = 'getssl: ERROR curl "Link,https://localhost:14443/order/%s" failed with 3 and returned ""'
+        slugs = set()
+        for order in ("e436b4fe1375235ff9808a9787902ebe", "0e8bc18ef776968f51240129dca62e6c"):
+            got = el.pick("+ x\n" + line % order + "\n")
+            self.assertEqual(got, line % order)                                     # the exact text stays exact
+            self.assertEqual(el.core(got), 'ERROR curl "Link,https://..." failed with 3 and returned')
+            slugs.add(el.slug(el.core(got)))
+        self.assertEqual(slugs, {"error-curl-link-failed-with-3-and-returned"})     # the address of the page did not change
+        self.assertEqual(el.core("Error: cannot fetch https://a.com/order/0123456789abcdef0123: Connection refused by the server"), "Connection refused by the server")
+        self.assertEqual(el.core("Fetching of https://a.com/order/0123456789abcdef0123, failed"), "Fetching of https://..., failed")
+        self.assertEqual(el.core("cannot reach https://localhost:14443/directory at all"), "cannot reach https://localhost:14443/directory at all")
+
     def test_nothing_to_quote(self):
         self.assertIsNone(el.pick("+ cmd\nall quiet\n"))
         self.assertIsNone(el.pick(""))
