@@ -65,6 +65,14 @@ fi
 echo "::endgroup::"
 . "$WORK/ca.env"
 
+# The ACME client needs port 80 for HTTP-01 and port 443 for TLS-ALPN-01. Say so now if something else listens there.
+if [ "$ca" = boulder ] && command -v ss >/dev/null; then
+  for p in 80 443; do
+    who="$(sudo ss -Hltnp "sport = :$p" || true)"
+    [ -z "$who" ] || echo "::warning title=MTC test CA::Port $p is in use, so your ACME client cannot listen there: $(tr -s ' ' <<<"$who" | head -n 1)"
+  done
+fi
+
 suffix=example.com dns_api=""
 if [ "$ca" = boulder ]; then dns_api=http://10.77.77.77:8055; fi
 {
