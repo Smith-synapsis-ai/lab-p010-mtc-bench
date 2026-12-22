@@ -108,7 +108,7 @@ class Build(unittest.TestCase):
             co.collect(self.tmp / f"art{self.runs}", self.root / "data", "https://github.com/x/y/actions/runs/1", f"{day}T09:00:00Z")
 
     def build(self):
-        with contextlib.redirect_stdout(io.StringIO()):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as self.warned:
             self.listed = bp.build(self.root, self.out)
         return {str(p.relative_to(self.out)): Page(p.read_text()) for p in self.out.rglob("*.html")}
 
@@ -232,6 +232,65 @@ class Build(unittest.TestCase):
             self.upstream(shape)
             text = self.build()["clients/certbot/index.html"].text
         self.assertIn("An issue is open.", text)
+
+    def guide(self, **change):
+        """One guide with every kind of block, in place of the real ones."""
+        d = self.tmp / "guides"
+        d.mkdir(exist_ok=True)
+        (self.root / "bench").mkdir(exist_ok=True)
+        (self.root / "bench" / "s.sh").write_text('conf="server { listen $port ssl; server_name $dom; return 301 https://\\$host; }"\nlego run --server "$URL" \\\n  --http\n')
+        g = {"slug": "a-question", "order": 1, "title": "Why does it fail?", "published": "2026-12-22T10:00:00Z", "updated": "2026-12-22T10:00:00Z", "answer": "See `x` and [this error](errors/ca-md-too-weak/).",
+             "related": ["server/nginx", "errors/ca-md-too-weak"], "versions": ["server/nginx", "client/none"], "sources": [["A source", "https://example.org/a"]],
+             "body": [{"h": "Head"}, {"p": "nginx {version:server/nginx}, {ca:boulder}, [no page](errors/none/), <b>"}, {"ul": ["one"]}, {"ol": ["two"]},
+                      {"checks": [{"label": "nginx default", "cell": "server/nginx/boulder/default", "expect": "fail"}, {"label": "gone", "cell": "server/none/boulder/x", "expect": "pass"}]},
+                      {"grid": {"of": "scenario/dual-cert", "head": "Server", "cols": [["curl", "curl"]], "rows": [{"key": "nginx", "label": "nginx", "expect": ["MTC fail"]}, {"key": "haproxy", "label": "HAProxy", "expect": ["ECDSA pass"]}]}},
+                      {"error_of": "server/nginx/boulder/default", "slug": "ca-md-too-weak"}, {"code": "an old line", "log": "https://github.com/x/y/actions/runs/7"},
+                      {"code": "server {\n  # ours\n  listen 443 ssl;\n  return 301 https://$host;\n}", "script": "bench/s.sh", "vars": {"443": "$port"}, "proof": ["--http"], "cells": ["scenario/dual-cert/boulder/haproxy: *"]}]}
+        (d / "g.json").write_text(json.dumps({**g, **change}))
+        old, bp.GUIDES = bp.GUIDES, d
+        self.addCleanup(setattr, bp, "GUIDES", old)
+
+    def test_guide_takes_results_from_the_data(self):
+        self.collect(records())
+        self.guide()
+        pages = self.build()
+        p = pages["guides/a-question/index.html"]
+        for want in ("nginx 1.2, Boulder v1 (test), no page, <b>", "ca md too weak)", "MTC failed", "ECDSA verified", "Not tested", "Copied from the log of run 7", "It passed with an MTC from Boulder in run 1"):
+            self.assertIn(want, p.text)
+        self.assertNotIn("differs from the text", p.text)
+        self.assertNotIn("has changed since", p.text)
+        self.assertEqual(self.warned.getvalue(), "")
+        self.assertEqual((p.ld[0]["@type"], p.ld[0]["headline"], p.ld[0]["datePublished"]), ("TechArticle", "Why does it fail?", "2026-12-22T10:00:00Z"))
+        self.assertIn("../../errors/ca-md-too-weak/", p.links)
+        for name in ("index.html", "404.html", "guides/index.html", "servers/nginx/index.html", "errors/ca-md-too-weak/index.html"):
+            self.assertIn("Why does it fail?", pages[name].text, name)
+        self.assertIn("guides/a-question/", self.listed)
+        self.assertIn("<title>Guide: Why does it fail?</title>", (self.out / "feed.xml").read_text())
+        ET.parse(self.out / "feed.xml")
+
+    def test_guide_says_when_the_newest_run_differs(self):
+        self.collect([(dict(r, exit=0) if r.get("id") == "nginx" and "exit" in r else dict(r, exit=1) if r.get("step") == "haproxy: curl" else r, log) for r, log in records()])
+        self.guide()
+        (self.root / "bench" / "s.sh").write_text("server {")
+        text = self.build()["guides/a-question/index.html"].text
+        self.assertIn("differs from the text of this page in: nginx default; HAProxy, curl; the set-up of a snippet (haproxy)", text)
+        self.assertIn("The script has changed since", text)
+        self.assertIn("::warning::", self.warned.getvalue())
+
+    def test_the_real_guides(self):
+        """Form only: a new result or a changed script must not stop the site, build_pages.py warns about those."""
+        self.collect(records())
+        pages, files = self.build(), sorted(bp.GUIDES.glob("*.json"))
+        self.assertTrue(files)
+        for f in files:
+            g = json.loads(f.read_text())
+            self.assertEqual((g["slug"], bp.slugify(g["slug"])), (f.stem, f.stem))
+            self.assertIn(f"guides/{f.stem}/index.html", pages)
+            self.assertRegex(g["published"] + g["updated"], r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ){2}$")
+            self.assertTrue(all(bp.is_url(u) for _, u in g["sources"]))
+            for ref in [x["cell"] for b in g["body"] for x in b.get("checks", [])] + [x for b in g["body"] for x in b.get("cells", [])] + [b["error_of"] for b in g["body"] if "error_of" in b]:
+                self.assertIn(ref.split("/")[0], bp.KINDS, ref)
+                self.assertEqual(len(ref.split("/", 3)), 4, ref)
 
     def test_no_data_yet(self):
         pages = self.build()

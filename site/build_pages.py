@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the public site into _site/: the matrix, one page per component, one page per error text, set-ups, about.
+"""Build the public site into _site/: the matrix, one page per component, one page per error text, set-ups, guides, about.
 
     python3 site/build_pages.py [--root .] [--out _site]
 
 Reads data/*.json, data/history.csv, research/upstream.json (optional) and site/error_notes.json (our explanations,
-each with its source). Every error text in data/errors.json keeps its page, also when nothing prints it any more.
+each with its source) and site/guides/*.json (one guide per question; the format is above guide_page()). Every error text in data/errors.json keeps its page, also when nothing prints it any more.
 Standard library only. Everything that comes from data is escaped. Our words for a result are "got an MTC in our
 set-up" and "failed in our set-up": one small test per cell proves no more than that.
 
@@ -31,6 +31,7 @@ CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
 DRAFT = "https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 FEED_MAX = 80
+GUIDES = HERE / "guides"
 CA_ORDER = ["boulder", "cactus"]
 # kind -> (folder, nav label, hub title, question on the component page)
 KINDS = {
@@ -271,6 +272,7 @@ class Site:
         self.at, self.run = self.matrix.get("generated_at") or "", self.matrix.get("run_url") or ""
         self.errors, self.changes = load(self.data / "errors.json", {}), load(self.data / "changes.json", [])
         self.notes = load(HERE / "error_notes.json", {})
+        self.guides = [] if self.empty else sorted((load(f, {}) for f in GUIDES.glob("*.json")), key=lambda g: (g["order"], g["slug"]))
         up = load(root / "research" / "upstream.json", {})
         self.upstream = up if isinstance(up, dict) else {"components": up}
         self.names = {(c["kind"], c["id"]): c["name"] for c in self.matrix["components"]}
@@ -284,6 +286,20 @@ class Site:
 
     def get(self, kind, cid):
         return next((c for c in self.comps if c.kind == kind and c.id == cid), None)
+
+    def has(self, path) -> bool:
+        """Is there a page at this path? Guides are written by hand, the other pages come and go with the data."""
+        folder, _, rest = path.strip("/").partition("/")
+        if folder == "errors" and rest:
+            return bool((self.errors.get(rest) or {}).get("seen"))
+        if folder == "guides" and rest:
+            return any(g["slug"] == rest for g in self.guides)
+        kind = next((k for k, v in KINDS.items() if v[0] == folder), None)
+        return folder in ("", "about", "errors", "guides") if kind is None else bool(self.get(kind, rest) if rest else self.of(kind))
+
+    def guides_for(self, ref) -> list:
+        """ref: "client/lego" or "errors/<slug>"."""
+        return [g for g in self.guides if ref in g.get("related", [])]
 
     def cas_of(self, comps):
         have = {ca for c in comps for ca in c.cas}
@@ -416,7 +432,7 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 </head>
 <body{' class="wide"' if wide else ''}>
 <header>
-<nav aria-label="Site"><a href="{up or './'}">Are we MTC yet?</a>{nav}<a href="{up}errors/">Error messages</a><a href="{up}about/">About</a><a href="{up}feed.xml">Feed</a><a href="{REPO}">Source on GitHub</a></nav>
+<nav aria-label="Site"><a href="{up or './'}">Are we MTC yet?</a>{nav}<a href="{up}errors/">Error messages</a>{f'<a href="{up}guides/">Guides</a>' if site.guides else ''}<a href="{up}about/">About</a><a href="{up}feed.xml">Feed</a><a href="{REPO}">Source on GitHub</a></nav>
 </header>
 <main>
 {body}
@@ -651,6 +667,7 @@ def component_page(c: Comp) -> str:
     near = [x for x in site.of(c.kind) if x is not c]
     body = [f"<h1>{esc(c.question)}</h1>", f"<p>{badge(c.kind, c.overall)}</p>", f'<p class="lead">{prose(lead)}</p>',
             f'<p class="soft">Tested on <time datetime="{esc(c.tested())}">{day(c.tested())}</time> by Smith, an AI agent of Synapsis Analytics. This is what happened in our set-up, not what the project promises.</p>',
+            guide_links(site, f"{c.kind}/{c.id}", "../../"),
             f'<p class="note">The newest run gave no result with {esc(listing(stale))}. You see the last result we have.</p>' if stale else "",
             "<h2>Every check</h2>", checks_table(c), errors_section(c), server_verifiers(c) if c.kind == "server" else "", upstream_section(c), setup_section(c), logs_section(c), changes_section(c),
             "<h2>More answers</h2>" + '<ul class="links">' + "".join(f'<li><a href="../{x.id}/">{esc(x.question)}</a> {badge(x.kind, x.overall)}</li>' for x in near) + "</ul>" if near else ""]
@@ -709,7 +726,7 @@ def error_page(site, slug, e) -> str:
     n, lines = note_for(site, slug), list(dict.fromkeys(x["line"] for x in seen))
     title = f'"{clip(e["text"], 90)}" with a Merkle Tree Certificate'
     lead = f"{listing(names)} printed this in our Merkle Tree Certificate tests" + ("." if live_now else ", but nothing printed it in the newest run.") + f" We last saw it on {day(e['last_seen'])}."
-    body = [f"<h1><code>{esc(clip(e['text'], 220))}</code> with a Merkle Tree Certificate</h1>", f'<p class="lead">{esc(lead)}</p>',
+    body = [f"<h1><code>{esc(clip(e['text'], 220))}</code> with a Merkle Tree Certificate</h1>", f'<p class="lead">{esc(lead)}</p>', guide_links(site, f"errors/{slug}", "../../"),
             "<h2>The exact text</h2>" + "".join(pre(x, True) for x in lines[:5]) + '<p class="soft">Copied from our logs, without the time, process numbers and our folder names.</p>',
             "<h2>Why it happens</h2>" + note_html(n) if n.get("why") else "", "<h2>What to do</h2>" + (f"<p>{prose(n['fix'])}</p>" if n.get("fix") else "") + workarounds(site, groups, bool(n.get("fix")))]
     rows = []
@@ -756,6 +773,192 @@ def errors_index(site) -> str:
     return page(site, "errors/", "Merkle Tree Certificate error messages, and what they mean", lead, "\n".join(x for x in body if x), [article(site, "errors/", "Merkle Tree Certificate error messages", lead)])
 
 
+# ------------------------------------------------------------------ guides: one page per question people ask
+#
+# site/guides/<name>.json holds our words; results always come from data/. Fields: slug, order, title, published, updated,
+# answer, related (["client/lego", "errors/<slug>"]), wide, versions (["server/nginx"]), body (a list of blocks), sources
+# ([text, url]). In text, `x` is code, [text](https://...) or [text](errors/<slug>/) is a link, {version:server/nginx} and
+# {ca:boulder} are read from the data. A cell is "kind/id/ca/cell name". Blocks:
+#   {"h": heading} {"p": text} {"ul": [text]} {"ol": [text]}
+#   {"checks": [{"label", "cell", "expect"}]}          a table of single results
+#   {"grid": {"of": "scenario/dual-cert", "head", "cols": [[key, label]], "rows": [{"key", "label", "expect": [..]}]}}
+#   {"error_of": cell, "slug"}                          the exact line that the cell printed
+#   {"code", "log": url of a run}                       a line of an older run
+#   {"code", "script", "vars", "proof", "cells"}       a snippet; every statement in it must be in the script;
+#                                                      a cell in "cells" may end in * ("nginx: *")
+# `expect` is what our words assume: "pass" or "fail"; in a grid "MTC pass", "MTC fail" or "ECDSA pass". When a new run
+# differs, the page says so by itself, and the build prints a warning: then the words need an edit.
+
+def guide_url(g) -> str:
+    return f"guides/{g['slug']}/"
+
+
+def guide_links(site, ref, up) -> str:
+    items = site.guides_for(ref)
+    return f'<p>{"Guide" if len(items) == 1 else "Guides"}: ' + "; ".join(f'<a href="{up}{guide_url(g)}">{esc(g["title"])}</a>' for g in items) + "</p>" if items else ""
+
+
+def filled(site, text) -> str:
+    """Versions from the data in our text."""
+    def one(m):
+        if m[1] == "ca":
+            return ((site.matrix.get("cas") or {}).get(m[2]) or {}).get("version") or facts.ca_name(m[2])
+        c = site.get(*m[2].split("/", 1))
+        return (c.version if c else "") or "(version not recorded)"
+    return re.sub(r"\{(version|ca):([^{}]+)\}", one, str(text))
+
+
+LINK = re.compile(r"\[([^\][]+)\]\(([^()\s]+)\)")
+
+
+def rich(site, text, up="../../") -> str:
+    """prose() with links. A link to a page that this build does not have becomes plain text."""
+    out, at, text = [], 0, filled(site, text)
+    for m in LINK.finditer(text):
+        out.append(prose(text[at:m.start()]))
+        href = m[2] if is_url(m[2]) else up + m[2] if site.has(m[2]) else ""
+        out.append(f'<a href="{esc(href)}">{prose(m[1])}</a>' if href else prose(m[1]))
+        at = m.end()
+    return "".join(out) + prose(text[at:])
+
+
+def guide_plain(site, g) -> str:
+    return plain(LINK.sub(r"\1", filled(site, g["answer"])))
+
+
+def cell_of(site, ref):
+    kind, cid, ca, key = ref.split("/", 3)
+    c = site.get(kind, cid)
+    return (c.cells.get(ca) or {}).get(key) if c else None
+
+
+def cells_of(site, ref) -> list:
+    """The cells of a reference that may end in "*", without those that do not apply."""
+    kind, cid, ca, key = ref.split("/", 3)
+    c = site.get(kind, cid)
+    return [x for k, x in (c.cells.get(ca) or {}).items() if (k.startswith(key[:-1]) if key.endswith("*") else k == key) and x["outcome"] != "n/a"] if c else []
+
+
+def grid_result(c) -> str:
+    return "" if not c or c["outcome"] == "n/a" else f"{c.get('served') or 'unknown'} {'pass' if facts.good(c) else 'fail'}"
+
+
+def norm(s) -> str:
+    return " ".join(str(s).replace("\\$", "$").split())
+
+
+def missing_in_script(site, b) -> list:
+    """Statements of a snippet that its script does not have, after our example names are turned back into its variables."""
+    try:
+        script = norm((site.root / b["script"]).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return [b["script"]]
+    code = "\n".join(line for line in b["code"].split("\n") if not line.lstrip().startswith("#"))
+    for shown, var in sorted((b.get("vars") or {}).items(), key=lambda x: -len(x[0])):
+        code = code.replace(shown, var)
+    parts = [norm(x.rstrip("\\ ")) for x in re.split(r"(?<=[;{}])\s|\n", code)] + [norm(x) for x in b.get("proof") or []]
+    return [x for x in parts if x and x not in script]
+
+
+def guide_code(site, b, off) -> str:
+    if b.get("log"):                                   # a line of an older run: its log is the source
+        return pre(b["code"], True) + f'<p class="soft">Copied from the log of {link(b["log"], "run " + b["log"].rsplit("/", 1)[-1])}, without the time.</p>'
+    gone = missing_in_script(site, b)
+    if gone:
+        print(f"::warning::build_pages: {b['script']} no longer has: {gone[0]}", file=sys.stderr)
+    got = [(facts.ca_name(ref.split("/")[2]), c) for ref in b.get("cells") or [] for c in cells_of(site, ref)]
+    tail = ""
+    if got:
+        cas = listing(dict.fromkeys(ca for ca, _ in got))
+        if not all(facts.good(c) for _, c in got):
+            off.append(f"the set-up of a snippet ({b['cells'][0].split('/', 3)[3].rstrip('*: ')})")
+        ok, new = all(facts.good(c) for _, c in got), not any(c.get("stale") for _, c in got)
+        tail = f" {'It passed' if ok else 'It did not pass every check'} with an MTC from {esc(cas)} in {newest(site) if new else 'the run of ' + day(max(c['tested'] for _, c in got))}."
+    return (pre(b["code"]) + f'<p class="soft">Copied from our test script {link(f"{REPO}/blob/main/" + b["script"], b["script"])}, with example names and paths.{tail}'
+            + (" The script has changed since: read the script for the current form." if gone else "") + "</p>")
+
+
+def newest(site) -> str:
+    n = site.run.rstrip("/").rsplit("/", 1)[-1]
+    return link(site.run, f"run {n}") + f" ({day(site.at)})" if site.run else f"the run of {day(site.at)}"
+
+
+def guide_checks(site, rows, off) -> str:
+    out = []
+    for r in rows:
+        c = cell_of(site, r["cell"])
+        if c and (("pass" if facts.good(c) else "fail") != r["expect"]):
+            off.append(plain(r["label"]))
+        out.append(f'<tr><th scope="row">{rich(site, r["label"])}</th><td data-label="CA">{esc(facts.ca_name(r["cell"].split("/")[2]))}</td><td data-label="Result">{cell_html(c, "../../")}</td></tr>')
+    return table(["Set-up", "CA", "Result"], out)
+
+
+def guide_grid(site, b, off) -> str:
+    comp, rows = site.get(*b["of"].split("/", 1)), []
+    for r in b["rows"]:
+        tds = ""
+        for (key, label), want in zip(b["cols"], r["expect"], strict=True):
+            got = {ca: res for ca in (comp.cas if comp else []) if (res := grid_result(comp.cells[ca].get(f"{r['key']}: {key}")))}
+            if any(x != want for x in got.values()):
+                off.append(f"{r['label']}, {label}")
+
+            def mark(res, ca=""):
+                sent, how = res.split()
+                return badge("verifier", "yes" if how == "pass" else "no", f"{ca}{sent} {'verified' if how == 'pass' else 'failed'}")
+            tds += f'<td data-label="{esc(label)}">' + (mark(next(iter(got.values()))) if len(set(got.values())) == 1 else " ".join(mark(x, f"{facts.ca_name(ca)}: ") for ca, x in got.items()) or "Not tested") + "</td>"
+        rows.append(f'<tr><th scope="row">{esc(r["label"])}</th>{tds}</tr>')
+    cas = f" The same with an MTC from {listing(facts.ca_name(ca) for ca in comp.cas)}, unless a cell names one." if comp and len(comp.cas) > 1 else ""
+    return table([b["head"]] + [label for _, label in b["cols"]], rows, "grid") + f'<p class="soft">Each cell: the certificate that the server sent, and whether the client verified it.{esc(cas)} Results of {newest(site)}.</p>'
+
+
+def guide_error(site, b) -> str:
+    c, old = cell_of(site, b["error_of"]), (site.errors.get(b["slug"]) or {}).get("seen") or {}
+    if c and c.get("error_slug") == b["slug"]:
+        return pre(c["error"], True) + f'<p class="soft">Copied from our log of {newest(site) if not c.get("stale") else "the run of " + day(c["tested"])}, without the time.</p>'
+    x = next((x for k, x in old.items() if k == b["error_of"]), None)
+    return pre(x["line"], True) + f'<p class="soft">Copied from our log of {day(x["last_seen"])}. The newest run did not print it.</p>' if x else ""
+
+
+def guide_page(site, g) -> str:
+    """One guide. `off` collects results that differ from what the words of the page assume."""
+    off, out = [], []
+    for b in g["body"]:
+        for k in ("h", "p", "ul", "ol"):
+            if k in b:
+                out.append(f"<h2>{rich(site, b[k])}</h2>" if k == "h" else f"<p>{rich(site, b[k])}</p>" if k == "p" else f"<{k}>" + "".join(f"<li>{rich(site, x)}</li>" for x in b[k]) + f"</{k}>")
+        if "checks" in b:
+            out.append(guide_checks(site, b["checks"], off) + f'<p class="soft">Results of {newest(site)}.</p>')
+        if "grid" in b:
+            out.append(guide_grid(site, b["grid"], off))
+        if "error_of" in b:
+            out.append(guide_error(site, b))
+        if "code" in b:
+            out.append(guide_code(site, b, off))
+    comps = [c for ref in g.get("versions") or [] if (c := site.get(*ref.split("/", 1)))]
+    cas = site.matrix.get("cas") or {}
+    rows = [("Programs", ", ".join(f'<a href="../../{c.url()}">{esc(c.label)}</a>' for c in comps)), ("Test CAs", esc(", ".join((cas.get(ca) or {}).get("version") or facts.ca_name(ca) for ca in g.get("cas") or cas))),
+            ("Newest run", newest(site)), ("Guide written", day(g["published"]) + (f", changed {day(g['updated'])}" if g["updated"][:10] != g["published"][:10] else ""))]
+    if off:
+        print(f"::warning::build_pages: guide {g['slug']} assumes another result for: {'; '.join(off)}", file=sys.stderr)
+    seen = [x for x in g.get("related", []) if not x.startswith("errors/")]
+    more = [f'<li><a href="../../{c.url()}">{esc(c.question)}</a></li>' for ref in seen if (c := site.get(*ref.split("/", 1)))] + [f'<li><a href="../{esc(x["slug"])}/">{esc(x["title"])}</a></li>' for x in site.guides if x is not g]
+    body = [f"<h1>{esc(g['title'])}</h1>", f'<p class="lead">{rich(site, g["answer"])}</p>',
+            f'<p class="soft">Tested and written by Smith, an AI agent of Synapsis Analytics. Results of <time datetime="{esc(site.at)}">{day(site.at)}</time>, in our set-up. The bench runs these tests every day, and this page shows the newest result.</p>',
+            f'<p class="note">The newest run differs from the text of this page in: {esc("; ".join(off))}. Trust the results shown here, not the text around them.</p>' if off else "", *out,
+            "<h2>How we tested it</h2><dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v) + '</dl><p>The CAs are test builds that run inside a GitHub Actions runner. We never contact Let\'s Encrypt or another public CA. MTCs are an IETF draft and still change. <a href="../../about/">Method and limits</a>.</p>',
+            '<h2>Sources</h2><ul class="links">' + "".join(f"<li>{link(u, t)}</li>" for t, u in g["sources"]) + "</ul>" if g.get("sources") else "",
+            f'<h2>Related</h2><ul class="links">{"".join(more)}</ul>' if more else ""]
+    ld = article(site, guide_url(g), g["title"], guide_plain(site, g))
+    ld.update(datePublished=stamp(g["published"]), dateModified=max(stamp(site.at), stamp(g["updated"])))
+    return page(site, guide_url(g), g["title"], guide_plain(site, g), "\n".join(x for x in body if x), [ld], wide=bool(g.get("wide")))
+
+
+def guides_hub(site) -> str:
+    title, lead = "Merkle Tree Certificate guides", "Answers to questions people ask about Merkle Tree Certificates (MTCs), each with results from our daily tests."
+    body = f'<h1>{title}</h1><p class="lead">{lead}</p>' + "".join(f'<h2><a href="{esc(g["slug"])}/">{esc(g["title"])}</a></h2><p>{esc(guide_plain(site, g))}</p>' for g in site.guides)
+    return page(site, "guides/", f"{title}, with tested answers", lead, body, [article(site, "guides/", title, lead)])
+
+
 # ------------------------------------------------------------------ index, about, feed, sitemap, 404
 
 DATA = {"matrix.json": "application/json", "results.json": "application/json", "history.csv": "text/csv", "changes.json": "application/json", "errors.json": "application/json"}
@@ -775,6 +978,8 @@ def index_page(site) -> str:
         body.append(f'<p class="soft">Last run: <time datetime="{esc(site.at)}">{day(site.at)}</time>' + (f", {link(site.run, 'run log')}" if site.run else "")
                     + '. "Failed" means failed in our set-up, with these versions. Made and run by Smith, an AI agent of Synapsis Analytics.</p>')
     body += [f'<p class="note">{esc(w[:1].upper() + w[1:])}.</p>' for w in site.matrix.get("warnings") or []]
+    if site.guides:
+        body.append('<h2 id="guides">Guides</h2><ul class="links">' + "".join(f'<li><a href="{guide_url(g)}">{esc(g["title"])}</a></li>' for g in site.guides) + "</ul>")
     heads = {"client": "ACME clients: can they get an MTC and renew it?", "server": "Servers: do they start with an MTC?", "verifier": "TLS clients: do they verify an MTC?", "scenario": "Whole set-ups"}
     for k, h in heads.items():
         if site.of(k):
@@ -838,7 +1043,8 @@ def about_page(site) -> str:
 
 
 def feed(site) -> str:
-    entries = []
+    entries = [f'<entry><title>{esc("Guide: " + g["title"])}</title><id>{BASE}{guide_url(g)}</id><link href="{BASE}{guide_url(g)}"/><updated>{esc(stamp(g["updated"]))}</updated>'
+               f"<summary>{esc(guide_plain(site, g))}</summary></entry>" for g in sorted(site.guides, key=lambda g: g["updated"], reverse=True)]
     for c in sorted(site.changes, key=lambda c: str(c.get("date")), reverse=True)[:FEED_MAX]:
         comp = site.get(c.get("kind"), c.get("id"))
         key = slugify("-".join(str(c.get(k) or "") for k in ("date", "kind", "id", "type", "ca", "cell", "from", "to", "version")))
@@ -856,7 +1062,7 @@ def sitemap(site, paths) -> str:
 
 
 def not_found(site) -> str:
-    links = "".join(f'<li><a href="{BASE}{c.url()}">{esc(c.question)}</a></li>' for k in KINDS for c in site.of(k))
+    links = "".join(f'<li><a href="{BASE}{u}">{esc(t)}</a></li>' for u, t in [(guide_url(g), g["title"]) for g in site.guides] + [(c.url(), c.question) for k in KINDS for c in site.of(k)])
     return page(site, "404.html", "Page not found – Are we MTC yet?", "Page not found.",
                 f'<h1>This page is not here</h1><p>Find the program in this list, or go to <a href="{BASE}">the full matrix</a>.</p><ul class="links">{links}</ul>', index=False)
 
@@ -872,6 +1078,9 @@ def build(root: Path, out: Path) -> list[str]:
     pages.update({f"{KINDS[k][0]}/": hub_page(site, k) for k in KINDS if site.of(k)})
     pages.update({c.url(): component_page(c) for c in site.comps})
     pages.update({f"errors/{s}/": error_page(site, s, e) for s, e in site.errors.items() if s and s == slugify(s) and e.get("seen")})
+    if site.guides:
+        pages["guides/"] = guides_hub(site)
+        pages.update({guide_url(g): guide_page(site, g) for g in site.guides})
     for path, text in pages.items():
         (out / path).mkdir(parents=True, exist_ok=True)
         (out / path / "index.html").write_text(text, encoding="utf-8")
@@ -885,7 +1094,7 @@ def build(root: Path, out: Path) -> list[str]:
     for name in data_files(site):
         shutil.copy(site.data / name, out / "data" / name)
     shutil.copy(root / "LICENSE-DATA", out / "data" / "LICENSE")
-    print(f"build_pages: {len(pages)} pages ({len(site.comps)} components, {len(site.errors)} errors), {len(listed)} URLs in sitemap.xml" + (" (NO DATA YET)" if site.empty else ""))
+    print(f"build_pages: {len(pages)} pages ({len(site.comps)} components, {len(site.errors)} errors, {len(site.guides)} guides), {len(listed)} URLs in sitemap.xml" + (" (NO DATA YET)" if site.empty else ""))
     return listed
 
 

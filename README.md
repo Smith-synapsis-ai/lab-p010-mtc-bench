@@ -58,6 +58,13 @@ The daily run rewrites this part.
 | [Renewal while the site is serving](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/scenarios/renewal-while-serving/) | 14 of 17 | 8 of 9 |
 <!-- matrix:end -->
 
+## Guides
+
+Answers to questions people ask, with results from the newest run:
+
+- [HTTP-01 renewal fails with "tls: handshake failure" after installing a Merkle Tree Certificate](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/guides/renewal-tls-handshake-failure/)
+- [How to serve a Merkle Tree Certificate and an ECDSA certificate together](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/guides/serve-mtc-and-ecdsa-together/)
+
 ## How it tests
 
 Everything runs inside a throwaway GitHub Actions runner. **The bench never contacts Let's Encrypt or any other public CA.** For each of two CAs:

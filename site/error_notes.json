@@ -59,6 +59,7 @@
  },
  "tls-handshake-failure": {
   "why": "The server ended the handshake. Our Go test client printed the same error with certificate checks switched off, so checking the certificate is not what failed. It fails against every OpenSSL-based server we tried (also OpenSSL 3.5.10 and OpenSSL's MTC branch), but the handshake completes against Caddy, a Go server. Go lists in `signature_algorithms_cert` which signatures it accepts on certificates, and an OpenSSL server then drops a certificate whose CA signature it cannot match to that list (`check_cert_usable()` in ssl/t1_lib.c); an MTC's \"signature\" is a Merkle tree proof, so no certificate is left. We read this in the source; the open Go report below is about the same failure. Boulder's validator, also written in Go, reported this error in our set-up when port 80 redirected to an https site that served only an MTC, so the renewal failed.",
+  "fix": "If a certificate renewal printed this: answer `/.well-known/acme-challenge/` on port 80 without a redirect to https, or serve an ECDSA certificate beside the MTC. Both made the renewal work in our set-up. If your own Go program printed it, an ECDSA certificate on the server helped there too: in our tests nginx and Apache then sent Go the ECDSA one.",
   "sources": [
    [
     "golang/go#84037",
