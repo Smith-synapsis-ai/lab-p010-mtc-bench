@@ -207,14 +207,20 @@
         "version": "v4.37.1",
         "date": "2026-12-19"
       },
-      "summary": "Version 4.37.0 (11 December 2026) accepts ml-dsa-44, ml-dsa-65 and ml-dsa-87 as key lengths for accounts and certificates. We found no public report about an MTC order.",
-      "mtc_status_summary": "Version 4.37.0 (11 December 2026) accepts ml-dsa-44, ml-dsa-65 and ml-dsa-87 as key lengths for accounts and certificates. We found no public report about an MTC order.",
+      "summary": "No stable release has ML-DSA keys yet: 4.37.1 (19 December 2026) accepts only EC and RSA key lengths. The pre-release 4.38.0-beta2 (19 December 2026) accepts ml-dsa-44, ml-dsa-65 and ml-dsa-87 for accounts and certificates, and its release notes say that support for MTCs has started. We found no public report about an MTC order.",
+      "mtc_status_summary": "No stable release has ML-DSA keys yet: 4.37.1 (19 December 2026) accepts only EC and RSA key lengths. The pre-release 4.38.0-beta2 (19 December 2026) accepts ml-dsa-44, ml-dsa-65 and ml-dsa-87 for accounts and certificates, and its release notes say that support for MTCs has started. We found no public report about an MTC order.",
       "tracking": [
         {
           "url": "https://github.com/rmbolger/Posh-ACME/pull/726",
           "title": "ML-DSA + Upgrade and move BouncyCastle into an ALC",
           "state": "merged",
           "date": "2026-12-07"
+        },
+        {
+          "url": "https://www.powershellgallery.com/packages/Posh-ACME/4.38.0-beta2",
+          "title": "Posh-ACME 4.38.0-beta2, release notes: \"Added ML-DSA Support for ACME Accounts and Certificates\"",
+          "state": "pre-release",
+          "date": "2026-12-19"
         }
       ],
       "le_thread_reports": [
@@ -225,7 +231,7 @@
           "summary": "The author ran the full certificate flow on staging with an ML-DSA-44 account key."
         }
       ],
-      "sources_checked_at": "2026-12-22T09:37:06Z"
+      "sources_checked_at": "2026-12-22T12:45:03Z"
     },
     {
       "id": "dehydrated",
