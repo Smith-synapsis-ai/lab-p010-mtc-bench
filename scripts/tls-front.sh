@@ -4,9 +4,9 @@
 # usage: tls-front.sh <upstream host:port>   -> https://localhost:14443
 set -euo pipefail
 W="${WORK:?}/front"; mkdir -p "$W"; cd "$W"
-openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-384 -nodes -keyout ca.key -out ca.pem -days 2 -subj "/CN=bench front CA" 2>/dev/null
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-384 -nodes -keyout ca.key -out ca.pem -days 2 -subj "/CN=bench front CA" -addext "keyUsage=critical,keyCertSign,cRLSign" 2>/dev/null
 openssl req -x509 -CA ca.pem -CAkey ca.key -newkey ec -pkeyopt ec_paramgen_curve:P-384 -nodes -keyout front.key -out front.pem \
-  -days 2 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" -addext "basicConstraints=critical,CA:FALSE" 2>/dev/null
+  -days 2 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" -addext "basicConstraints=critical,CA:FALSE" -addext "keyUsage=critical,digitalSignature" 2>/dev/null
 sudo cp ca.pem /usr/local/share/ca-certificates/bench-front.crt
 sudo update-ca-certificates >/dev/null
 cat >front.conf <<C

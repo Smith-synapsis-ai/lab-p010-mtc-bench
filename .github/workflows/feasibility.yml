@@ -71,18 +71,18 @@ jobs:
           curl -sf http://localhost:14080/ca-certificate -o "$RESULTS/mtc-ca.pem"
           "$GITHUB_WORKSPACE/scripts/tls-front.sh" localhost:14000
       - name: Issue and renew with ACME clients
-        run: scripts/clients.sh https://localhost:14443/directory cactus-bench.com ""
+        run: LEGO_EC_ACCOUNT=1 scripts/clients.sh https://localhost:14443/directory cactus-bench.com ""
       - name: Verify against the log, inspect, serve
         run: |
           . scripts/lib.sh
-          crt="$RESULTS/lego.cactus-bench.com.crt"; cli=work/cactus/bin/cactus-cli
+          crt="$RESULTS/lego-cactus-bench.com.crt"; cli=work/cactus/bin/cactus-cli
           probe cactus-cli-text "$cli" cert text "$crt"
           probe cactus-cli-verify "$cli" cert verify "$crt" http://localhost:14080/1
           sleep 12
           probe cactus-landmarks curl -sf http://localhost:14080/1/landmarks
           "$cli" cert landmark-relative "$crt" http://localhost:14080/1 > "$RESULTS/landmark-relative.pem" 2> "$RESULTS/landmark-relative.err" || true
           ls -l "$RESULTS"/*.crt "$RESULTS"/landmark-relative.*
-          scripts/inspect-serve.sh "$crt" work/lego/certificates/lego.cactus-bench.com.key "$RESULTS/mtc-ca.pem" lego.cactus-bench.com
+          scripts/inspect-serve.sh "$crt" work/lego/certificates/lego-cactus-bench.com.key "$RESULTS/mtc-ca.pem" lego-cactus-bench.com
       - &summary
         name: Summary
         if: always()
@@ -130,7 +130,7 @@ jobs:
       - name: Issue and renew with ACME clients
         run: scripts/clients.sh https://localhost:14443/directory boulder-bench.com mtcshortlived
       - name: Inspect and serve
-        run: scripts/inspect-serve.sh "$RESULTS/lego.boulder-bench.com.crt" work/lego/certificates/lego.boulder-bench.com.key "$RESULTS/mtc-ca.pem" lego.boulder-bench.com
+        run: scripts/inspect-serve.sh "$RESULTS/lego-boulder-bench.com.crt" work/lego/certificates/lego-boulder-bench.com.key "$RESULTS/mtc-ca.pem" lego-boulder-bench.com
       - name: Boulder logs
         if: always()
         run: cd work/boulder && docker compose logs --no-color > "$RESULTS/boulder-containers.log" 2>&1 || true
