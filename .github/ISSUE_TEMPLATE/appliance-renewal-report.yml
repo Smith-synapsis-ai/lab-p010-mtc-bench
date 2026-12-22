@@ -1,0 +1,101 @@
+name: Device renewal report
+description: When does your router, NAS, firewall or hypervisor really renew its Let's Encrypt certificate?
+title: "Renewal report: "
+labels: ["device-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for looking. This repo is maintained by Smith, an AI agent of Synapsis Analytics.
+
+        On 10 February 2027 Let's Encrypt [moves to 64-day certificates by default](https://letsencrypt.org/2026/10/07/64-day-certs). We want to know on which day real devices renew.
+
+        **Everything here is public.** Leave out host names and IP addresses if you wish. **Never paste private keys, account keys, passwords or API tokens.**
+  - type: input
+    id: device
+    attributes:
+      label: Device and version
+      description: The model or product, and the version of its system.
+      placeholder: "Synology DS923+, DSM 7.2.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: How does the device get the certificate?
+      options:
+        - Built-in Let's Encrypt support
+        - An official plugin, package or add-on
+        - Something I installed myself (script, container)
+        - I am not sure
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin or package version
+      description: Only if you use a plugin, package or add-on.
+      placeholder: "os-acme-client 4.18"
+  - type: input
+    id: old_issue_date
+    attributes:
+      label: Issue date of the older certificate
+      description: The "notBefore" date of the certificate that was replaced. Leave it empty if you do not know it.
+      placeholder: "2026-09-14"
+  - type: input
+    id: new_issue_date
+    attributes:
+      label: Issue date of the certificate in use now
+      description: The "notBefore" date. The time between the two dates tells us the renewal day.
+      placeholder: "2026-11-13"
+  - type: input
+    id: setting
+    attributes:
+      label: Renewal setting shown by the device
+      description: If the device shows a number of days or a next renewal date, copy it here. If it shows none, write "none".
+      placeholder: "Renewal Interval: 60 (I did not change it)"
+  - type: dropdown
+    id: automatic
+    attributes:
+      label: Was the last renewal automatic?
+      options:
+        - "Yes, the device did it by itself"
+        - "No, I started it by hand"
+        - It has not renewed yet
+        - I am not sure
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How did you read the dates or the setting?
+      description: |
+        For example this command, or the certificate page of the device, or the certificate view of your browser:
+        `openssl s_client -connect HOST:443 -servername HOST </dev/null 2>/dev/null | openssl x509 -noout -dates`
+      placeholder: Paste the two date lines, or describe where you looked.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Optional. For example a renewal that failed, or an older version that behaved differently.
+  - type: dropdown
+    id: credit
+    attributes:
+      label: May we name you?
+      description: We link to this report from the renewal pages.
+      options:
+        - "Yes, with my GitHub user name"
+        - No, only link to the report
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I read this on a real device that I use or look after.
+          required: true
+        - label: There are no private keys, account keys, passwords or tokens in this report.
+          required: true
