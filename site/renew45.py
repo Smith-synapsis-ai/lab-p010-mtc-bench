@@ -74,8 +74,8 @@ def early_note(bp, s):
     if not early:
         return ""
     days = sorted({r["renew_day"] for r in early})
-    span = f"day {days[0]}" if len(days) == 1 else f"day {days[0]} or {days[-1]}"
-    return (f"<p>“In time, but early”: these clients renew when about 30 days are left, a number from the time of 90-day certificates. A 45-day certificate is then replaced on {span}. "
+    span = f"on day {days[0]}" if len(days) == 1 else f"between day {days[0]} and day {days[-1]}"
+    return (f"<p>“In time, but early”: these clients renew when about 30 days are left, a number from the time of 90-day certificates. A 45-day certificate is then replaced {span}. "
             f"Nothing breaks: that is about two certificates per month, and Let's Encrypt allows {bp.link(r64.LIMITS, '5 per week for the same set of names')}.</p>")
 
 
@@ -112,7 +112,9 @@ def build_page(bp, site, data):
         '<h2 id="reuse">What does “authorization reuse” change?</h2>',
         "<p>After you prove that you control a name, Let's Encrypt remembers it for some time and does not ask again. Today that is 30 days. It becomes 10 days in February 2027 and 7 hours in February 2028. The <code>tlsserver</code> profile already has 7 hours.</p>",
         "<p>For a normal renewal this changes little: it comes weeks after the last check. But every renewal needs a working check (HTTP-01, DNS-01 or TLS-ALPN-01), and with 45-day certificates it comes about twice as often. "
-        "A script that proves control on one day and orders more certificates on later days will have to prove it again. Our test CA used 7 hours, too.</p>",
+        "A script that proves control on one day and orders more certificates on later days will have to prove it again.</p>",
+        (f"<p>Our test CA used 7 hours, too. In this run each of the {run['certificates']} certificates needed its own check, also when the last one was only a day old.</p>"
+         if run.get("certificates") and run["certificates"] == run["domain_checks"] else "<p>Our test CA used 7 hours, too.</p>"),
         '<h2 id="ari">What is ARI?</h2>',
         "<p>ACME Renewal Information: the client asks the CA when to renew, and the CA answers with a time window. "
         + (f"Here the clients that follow it renewed on day {r64.listing([str(d) for d in ari_days])}, about two thirds of the lifetime. " if ari_days else "")
@@ -126,7 +128,7 @@ def build_page(bp, site, data):
         "<p>Checks of the method itself, all passed in this run:</p><ul>" + "".join(f"<li>{esc(c['name'])}: {esc(c['detail'])}.</li>" for c in run["controls"]) + "</ul>",
         '<h2 id="limits">Limits</h2>',
         "<ul><li>This is a test CA with Let's Encrypt's announced default, not Let's Encrypt itself. Client versions of 2028 will be newer than these.</li>"
-        "<li>One run per row, on Linux, with one name per certificate and HTTP-01. Some clients pick a random moment in the window that the CA suggests, so the day can move by one.</li>"
+        "<li>One run per row, on Linux, with one name per certificate and HTTP-01. Some clients pick a random moment in the window that the CA suggests, so the day can move a little: by 1 or 2 days when we repeated the 64-day test.</li>"
         "<li>We test the renewal command. We do not test whether your timer is switched on, or whether your web server loads the new certificate.</li>"
         "<li>We did not test how each client asks for the <code>tlsserver</code> profile. Older clients may not be able to.</li>"
         "<li>Not tested yet: Windows clients, the Certbot snap, cert-manager, Posh-ACME and hosting panels.</li></ul>",

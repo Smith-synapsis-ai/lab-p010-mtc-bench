@@ -46,6 +46,19 @@ def excerpt(text, keep=6):
     return "\n".join(x if len(x) <= 260 else x[:257] + "..." for x in chosen)
 
 
+def domain_checks(folder):
+    """How many certificates the CA was asked to issue, and how many domain checks it needed for them (from its access log)."""
+    log = folder / "acme-access.log"
+    orders, checks = 0, set()
+    for line in log.read_text(encoding="utf-8", errors="replace").splitlines() if log.exists() else []:
+        m = re.match(r"[\d.]+\|200\|POST /acme/(finalize|chall)/(\d+/\d+)", line)
+        if m and m[1] == "finalize":
+            orders += 1
+        elif m:
+            checks.add(m[2])
+    return {"certificates": orders, "domain_checks": len(checks)}
+
+
 def verdict(life, issued, renewals, days):
     if not issued:
         return "n/a"
@@ -80,7 +93,7 @@ def collect(folder, run_url):
             "log_renewal": excerpt(logs.get(first, "")) if first else "",
             "log_day_before": excerpt(logs.get(first - 1, ""), 4) if first and first - 1 in logs and first > 1 else "",
             "log": f"renew64-{life}/row--{r['id']}.log", "run": run_url})
-    return {"lifetime_days": life, "started": iso(run["t0"]), "days": days, "run": run_url, "controls": controls}, out
+    return {"lifetime_days": life, "started": iso(run["t0"]), "days": days, "run": run_url, "controls": controls, **domain_checks(folder)}, out
 
 
 def main():

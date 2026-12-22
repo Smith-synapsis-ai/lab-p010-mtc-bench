@@ -10,6 +10,7 @@ TIGHT = 7   # days: less than this is "in time, but only just"
 TITLE = "Will my certificate renew in time with Let's Encrypt's 64-day certificates?"
 SHORT = "Will my certificate renew in time with 64-day certificates?"
 POST = "https://letsencrypt.org/2026/10/07/64-day-certs"
+REPEAT = "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51081426958"
 LIMITS = "https://letsencrypt.org/docs/rate-limits/"
 EARLIER = "https://github.com/The-DevOps-Daily/le-64-day-renewal-check"
 GUIDES_MARK = '<h2 id="guides">Guides</h2><ul class="links">'
@@ -135,7 +136,7 @@ def build_page(bp, site, data):
         f'<p>Renewing every day is not harmless. Let\'s Encrypt allows {link(LIMITS, "5 certificates per week for the same set of names")}; then you get one more every 34 hours. A client that renews every day uses them up faster than that. Our test CA had this limit switched off, so the table shows what the client tries.</p>',
         '<h2 id="what-to-do">What to do</h2>', what_to_do(bp, {r["id"]: r for r in rows}),
         '<h2 id="ari">What is ARI?</h2>',
-        "<p>ACME Renewal Information: the client asks the CA when to renew, and the CA answers with a time window. For a 64-day certificate the window of our test CA is around day 42 to 43, two thirds of the lifetime. A client that asks does not need a number of days. “Yes” in the tables means that the CA's log shows the client asking for this certificate.</p>",
+        "<p>ACME Renewal Information: the client asks the CA when to renew, and the CA answers with a time window. For a 64-day certificate the window of our test CA is around day 42 to 44, two thirds of the lifetime. A client that asks does not need a number of days. “Yes” in the tables means that the CA's log shows the client asking for this certificate.</p>",
         '<h2 id="method">How we tested it</h2>',
         "<ul><li>The CA is Boulder, the software that Let's Encrypt uses, with its test configuration. We changed its default profile to 64 days, and the time that a domain check can be reused to 10 days, as announced for Let's Encrypt.</li>"
         "<li>The CA and all clients run in one throwaway virtual machine. We move the clock of the whole machine, so the CA and the clients always agree on the date.</li>"
@@ -145,7 +146,8 @@ def build_page(bp, site, data):
         "<p>Checks of the method itself, all passed in this run:</p><ul>" + "".join(f"<li>{esc(c['name'])}: {esc(c['detail'])}.</li>" for c in run["controls"]) + "</ul>",
         '<h2 id="limits">Limits</h2>',
         "<ul><li>This is a test CA with Let's Encrypt's announced default, not Let's Encrypt itself.</li>"
-        "<li>One run per row, on Linux, with one name per certificate and HTTP-01. Some clients pick a random moment in the window that the CA suggests, so the day can move by one.</li>"
+        "<li>One run per row, on Linux, with one name per certificate and HTTP-01. Some clients pick a random moment in the window that the CA suggests, so the day can move a little. "
+        f"We {link(REPEAT, 'repeated the whole 64-day test')} on the same day: 34 of the 37 rows had their first renewal on the same day as here. The other three (acme.sh 3.1.8 with <code>--days 60</code>, lego 5.10.3 and uacme 1.8.1, all with ARI) moved by 1 or 2 days, still in time.</li>"
         "<li>We test the renewal command. We do not test whether your timer is switched on, or whether your web server loads the new certificate.</li>"
         "<li>Not tested yet: Windows clients, the Certbot snap, cert-manager, Posh-ACME and hosting panels.</li></ul>",
         (f"<p>We could not get a certificate with: {esc(listing([full(r) for r in known]))}. That says nothing about their renewals.</p>" if known else ""),
