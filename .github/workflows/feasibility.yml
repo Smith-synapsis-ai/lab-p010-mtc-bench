@@ -1,0 +1,140 @@
+name: feasibility
+# Can a CA that issues Merkle Tree Certificates run inside a free GitHub Actions runner?
+# Everything here talks to a CA inside the runner. It never contacts Let's Encrypt.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: feasibility
+env:
+  LEGO_VERSION: "5.10.3"
+  ACMESH_REF: f5e0d74f8472e1088ee9c9b116da1e1ef609fe75
+  OPENSSL_MTC_REF: f162afa9289dd351cff74b557e0310a973096162   # openssl feature/merkle-tree-certificates
+  CACTUS_REF: e07fde7955072eb0e80eede0948da583eaa95466
+  BOULDER_TAG: v0.20261214.0
+  BOULDER_COMMIT: 68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57
+
+jobs:
+  openssl:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache
+        with:
+          path: /opt/openssl-mtc
+          key: openssl-mtc-${{ env.OPENSSL_MTC_REF }}-1
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git init -q o && cd o
+          git fetch -q --depth 1 https://github.com/openssl/openssl "$OPENSSL_MTC_REF" && git checkout -q FETCH_HEAD
+          ./Configure --prefix=/opt/openssl-mtc --libdir=lib no-tests no-docs -Wl,-rpath,/opt/openssl-mtc/lib >/dev/null
+          make -j"$(nproc)" >/dev/null
+          sudo make install_sw install_ssldirs >/dev/null
+      - run: /opt/openssl-mtc/bin/openssl version && /opt/openssl-mtc/bin/openssl s_client -help 2>&1 | grep mtc
+
+  cactus:
+    needs: openssl
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    env:
+      RESULTS: ${{ github.workspace }}/results
+      WORK: ${{ github.workspace }}/work
+      OPENSSL_MTC: /opt/openssl-mtc
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27"
+          cache: false
+      - &openssl
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /opt/openssl-mtc
+          key: openssl-mtc-${{ env.OPENSSL_MTC_REF }}-1
+          fail-on-cache-miss: true
+      - &tools
+        run: mkdir -p "$RESULTS" && scripts/tools.sh
+      - name: Build and start cactus
+        run: |
+          git clone -q https://github.com/mcpherrinm/cactus work/cactus && cd work/cactus && git checkout -q "$CACTUS_REF"
+          make build
+          jq '.landmarks.time_between_landmarks_ms=10000 | .data_dir="'"$WORK"'/cactus-data"' config-example.json > config.json
+          mkdir -p "$WORK/cactus-data/keys"
+          nohup ./bin/cactus -config config.json > "$RESULTS/cactus-server.log" 2>&1 &
+          timeout 30 sh -c 'until curl -sf http://localhost:14000/directory; do sleep 1; done'
+          curl -sf http://localhost:14080/ca-certificate -o "$RESULTS/mtc-ca.pem"
+      - name: Issue and renew with ACME clients
+        run: scripts/clients.sh http://localhost:14000/directory cactus-bench.com ""
+      - name: Verify against the log, inspect, serve
+        run: |
+          . scripts/lib.sh
+          crt="$RESULTS/lego.cactus-bench.com.crt"; cli=work/cactus/bin/cactus-cli
+          probe cactus-cli-text "$cli" cert text "$crt"
+          probe cactus-cli-verify "$cli" cert verify "$crt" http://localhost:14080/1
+          sleep 12
+          probe cactus-landmarks curl -sf http://localhost:14080/1/landmarks
+          "$cli" cert landmark-relative "$crt" http://localhost:14080/1 > "$RESULTS/landmark-relative.pem" 2> "$RESULTS/landmark-relative.err" || true
+          ls -l "$RESULTS"/*.crt "$RESULTS"/landmark-relative.*
+          scripts/inspect-serve.sh "$crt" "$RESULTS/lego.cactus-bench.com.key" "$RESULTS/mtc-ca.pem" lego.cactus-bench.com
+      - &summary
+        name: Summary
+        if: always()
+        run: |
+          { echo "| probe ($GITHUB_JOB) | exit code |"; echo "|---|---|"; jq -r '"| \(.name) | \(.exit) |"' "$RESULTS/results.jsonl"; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: cactus-results
+          path: results
+
+  boulder:
+    needs: openssl
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    env:
+      RESULTS: ${{ github.workspace }}/results
+      WORK: ${{ github.workspace }}/work
+      OPENSSL_MTC: /opt/openssl-mtc
+      # The image tags Boulder's own CI uses at BOULDER_TAG.
+      BOULDER_TOOLS_TAG: go1.27.4_2026-12-10
+      BOULDER_VTCOMBOSERVER_TAG: vitessv24.0.3_2026-12-09
+      BOULDER_SUNLIGHT_TAG: sunlightv0.10.2_2026-10-29
+      COMPOSE_FILE: docker-compose.yml:docker-compose.next.yml:../../boulder.override.yml
+    steps:
+      - *checkout
+      - *go
+      - *openssl
+      - *tools
+      - name: Fetch Boulder and its images
+        run: |
+          git clone -q --depth 1 -b "$BOULDER_TAG" https://github.com/letsencrypt/boulder work/boulder && cd work/boulder
+          test "$(git rev-parse HEAD)" = "$BOULDER_COMMIT"
+          grep -q "$BOULDER_TOOLS_TAG" .github/workflows/boulder-ci.yml
+          docker compose pull --quiet || docker compose pull --quiet
+      - name: Start Boulder (config-next)
+        working-directory: work/boulder
+        run: |
+          docker compose run --rm bsetup
+          docker compose up -d
+          timeout 420 sh -c 'until docker compose logs boulder 2>/dev/null | grep -q "All servers running"; do sleep 3; done' || { docker compose ps -a; docker compose logs --tail 80 boulder; exit 1; }
+          curl -sf http://localhost:4001/directory | tee "$RESULTS/directory.json"
+          cp test/certs/webpki/mtca-1.cert.pem "$RESULTS/mtc-ca.pem"
+      - name: Issue and renew with ACME clients
+        run: scripts/clients.sh http://localhost:4001/directory boulder-bench.com mtcshortlived
+      - name: Inspect and serve
+        run: scripts/inspect-serve.sh "$RESULTS/lego.boulder-bench.com.crt" "$RESULTS/lego.boulder-bench.com.key" "$RESULTS/mtc-ca.pem" lego.boulder-bench.com
+      - name: Boulder logs
+        if: always()
+        run: cd work/boulder && docker compose logs --no-color > "$RESULTS/boulder-containers.log" 2>&1 || true
+      - *summary
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: boulder-results
+          path: results

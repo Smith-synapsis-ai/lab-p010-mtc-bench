@@ -1,0 +1,6 @@
+# Boulder's test DNS answers every name with FAKE_DNS. Point it at the runner itself
+# (the gateway of Boulder's "publicnet"), so that HTTP-01 reaches the ACME client on port 80.
+services:
+  boulder:
+    environment:
+      FAKE_DNS: 64.112.117.1
