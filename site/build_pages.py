@@ -728,7 +728,7 @@ def error_page(site, slug, e) -> str:
     lead = f"{listing(names)} printed this in our Merkle Tree Certificate tests" + ("." if live_now else ", but nothing printed it in the newest run.") + f" We last saw it on {day(e['last_seen'])}."
     body = [f"<h1><code>{esc(clip(e['text'], 220))}</code> with a Merkle Tree Certificate</h1>", f'<p class="lead">{esc(lead)}</p>', guide_links(site, f"errors/{slug}", "../../"),
             "<h2>The exact text</h2>" + "".join(pre(x, True) for x in lines[:5]) + '<p class="soft">Copied from our logs, without the time, process numbers and our folder names.</p>',
-            "<h2>Why it happens</h2>" + note_html(n) if n.get("why") else "", "<h2>What to do</h2>" + (f"<p>{prose(n['fix'])}</p>" if n.get("fix") else "") + workarounds(site, groups, bool(n.get("fix")))]
+            "<h2>Why it happens</h2>" + note_html(n) if n.get("why") else "", "<h2>What to do</h2>" + "".join(f"<p>{prose(x)}</p>" for x in ([n["fix"]] if isinstance(n.get("fix"), str) else n.get("fix") or [])) + workarounds(site, groups, bool(n.get("fix")))]
     rows = []
     for x, c, items in groups.values():
         where = "; ".join(dict.fromkeys(f"{facts.ca_name(i['ca'])}, {c.cell_name(i['cell']) if c else i['cell']}" for i, _ in items))
@@ -1056,9 +1056,12 @@ def feed(site) -> str:
 
 
 def sitemap(site, paths) -> str:
-    last = f"<lastmod>{esc(site.at[:10])}</lastmod>" if site.at else ""
+    edited = {guide_url(g): g["updated"][:10] for g in site.guides}
+
+    def last(p):
+        return f"<lastmod>{esc(max(site.at[:10], edited.get(p, '')))}</lastmod>" if site.at else ""
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "\n".join(f"<url><loc>{esc(BASE + p)}</loc>{last}</url>" for p in paths) + "\n</urlset>\n")
+            + "\n".join(f"<url><loc>{esc(BASE + p)}</loc>{last(p)}</url>" for p in paths) + "\n</urlset>\n")
 
 
 def not_found(site) -> str:

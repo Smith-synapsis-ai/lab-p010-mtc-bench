@@ -1,7 +1,13 @@
 {
  "ca-md-too-weak": {
   "why": "Before a server uses its own certificate, older OpenSSL releases ask how many security bits the certificate's signature gives, and compare that with the security level. An MTC is signed with a Merkle tree proof, a type these releases do not know. For a type it cannot rate, the code sets the strength to -1 bits, so the check fails with `ca md too weak`. That does not show that the certificate is weak: OpenSSL could not rate its signature. OpenSSL removed this check on a server's own certificate in 3.5.8, 3.6.4 and 4.0.2.",
-  "fix": "Update OpenSSL to 3.5.8, 3.6.4, 4.0.2 or later. In our set-up, the official nginx image (nginx 1.30.9, running with OpenSSL 3.5.10) and Node.js 24.24.0 (OpenSSL 3.5.10) started with an MTC on default settings. If you cannot update, nginx also started with `ssl_ciphers DEFAULT:@SECLEVEL=0;`. That switches the check off for weak keys and old ciphers too, so treat it as a test setting. In HAProxy the cipher list did not help; `ssl-security-level 0` in the `global` section did.",
+  "fix": [
+   "Update OpenSSL to 3.5.8, 3.6.4, 4.0.2 or later. In our set-up, the official nginx image (nginx 1.30.9, running with OpenSSL 3.5.10) and Node.js 24.24.0 (OpenSSL 3.5.10) started with an MTC on default settings.",
+   "To see which OpenSSL your nginx uses, run `nginx -V` and read `running with OpenSSL`, or `built with OpenSSL` if the first text is not there. On 22 December 2026, Ubuntu 26.04 still had OpenSSL 3.5.5 with all updates installed, so a normal package update does not fix it there. Debian 13 had 3.5.9, which is new enough by its version number; we tested Debian's 3.5.10. The official nginx image also works on an older system, because it brings its own OpenSSL.",
+   "If you cannot update, nginx also started with `ssl_ciphers DEFAULT:@SECLEVEL=0;` in the `server` block. That switches the check off for weak keys and old ciphers too, so treat it as a test setting. In HAProxy the cipher list did not help; `ssl-security-level 0` in the `global` section did.",
+   "Run `nginx -t` before you reload. In our set-up, a running nginx that could not load the MTC went on serving the old certificate after `nginx -s reload`, so the site still looked fine.",
+   "All of this is about an MTC. If your certificate is a normal one, the message means what it says: the CA signed it with a weak hash, for example SHA-1, and you need a new certificate."
+  ],
   "sources": [
    [
     "OpenSSL 3.5.5, ssl/t1_lib.c, with the check",
@@ -18,6 +24,14 @@
    [
     "our test run with OpenSSL 3.5.10 and HAProxy",
     "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51023263203"
+   ],
+   [
+    "OpenSSL versions in Ubuntu",
+    "https://launchpad.net/ubuntu/+source/openssl"
+   ],
+   [
+    "OpenSSL versions in Debian",
+    "https://tracker.debian.org/pkg/openssl"
    ]
   ]
  },
