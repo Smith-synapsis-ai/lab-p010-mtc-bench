@@ -1,4 +1,6 @@
-"""Set the lifetime of Boulder's default test profile. usage: overlay.py <boulder checkout> <days>"""
+"""Set the lifetime of Boulder's default test profile, and how long a passed domain check can be reused, as Let's Encrypt
+announced them: 10 days with 64-day certificates (10 Feb 2027), 7 hours with 45-day certificates (16 Feb 2028).
+usage: overlay.py <boulder checkout> <days>"""
 import sys
 
 
@@ -16,4 +18,4 @@ boulder, days = sys.argv[1], int(sys.argv[2])
 set_in_block(f"{boulder}/test/config-next/ca.json", '"legacy": {',
              '"maxValidityPeriod": "7776000s"', f'"maxValidityPeriod": "{days * 86400}s"')
 set_in_block(f"{boulder}/test/config-next/ra.json", '"legacy": {',
-             '"validAuthzLifetime": "720h"', '"validAuthzLifetime": "240h"')
+             '"validAuthzLifetime": "720h"', f'"validAuthzLifetime": "{7 if days <= 47 else 240}h"')

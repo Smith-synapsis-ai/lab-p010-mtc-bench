@@ -54,9 +54,11 @@ certbot("control-20", "debian12", "renew_before_expiry = 20 days", "20 days", co
 
 
 # --- acme.sh -------------------------------------------------------------------------------------------------------
-def acmesh(rid, where, exe, days=None):
+def acmesh(rid, where, exe, days=None, later=False):
+    """later: the certificate exists already with the default, and the number of days is changed afterwards"""
     d = f" --days {days}" if days else ""
-    row(rid, "acme.sh", where, f"{exe} --home {{H}} --server {{DIR}} --issue -d {{D}} -w {{WR}}{d}",
+    issue = f"{exe} --home {{H}} --server {{DIR}} --issue -d {{D}} -w {{WR}}"
+    row(rid, "acme.sh", where, f"{issue} && {issue}{d} --force" if later else issue + d,
         f"{exe} --cron --home {{H}}", "{H}/{D}_ecc/{D}.cer", f"{exe} --version | tail -n 1 | sed 's/^v//'",
         f"--days {days}" if days else "default")
 
@@ -70,6 +72,10 @@ acmesh("acmesh-debian13", "debian13", "acme.sh")
 acmesh("acmesh-debian13-80", "debian13", "acme.sh", 80)
 acmesh("acmesh-ubuntu2604", "ubuntu2604", "acme.sh")
 acmesh("acmesh-ubuntu2604-80", "ubuntu2604", "acme.sh", 80)
+# The repair for the versions whose default is too late for 45-day certificates.
+acmesh("acmesh-307-30", "vm", "{W}/acmesh-old/acme.sh", 30, later=True)
+acmesh("acmesh-debian13-30", "debian13", "acme.sh", 30, later=True)
+acmesh("acmesh-ubuntu2604-30", "ubuntu2604", "acme.sh", 30, later=True)
 
 
 # --- lego ----------------------------------------------------------------------------------------------------------

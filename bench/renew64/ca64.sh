@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Boulder (Let's Encrypt's CA software, started by bench/ca/boulder.sh, unchanged) set up like Let's Encrypt's default
 # from 10 Feb 2027: the profile a client gets when it asks for nothing special ("legacy" in Boulder's test config) issues
-# certificates that are valid for LIFETIME_DAYS (default 64), and a passed validation can be reused for 10 days.
+# certificates that are valid for LIFETIME_DAYS (default 64), and a passed validation can be reused for 10 days (with
+# 45-day certificates: 7 hours, as announced for 16 Feb 2028).
 # In front of it: one nginx with the ACME directory on https://localhost:14443 (every request is logged) and one web root
 # on port 80 for all HTTP-01 clients. This is a test set-up, not Let's Encrypt itself.
 # usage: ca64.sh start      PROXIED="<domain>:<port> ..." for clients that answer HTTP-01 themselves (Caddy, Traefik)

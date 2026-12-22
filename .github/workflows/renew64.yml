@@ -1,14 +1,15 @@
 name: renew64
-# When does each ACME client renew a 64-day certificate (Let's Encrypt's default from 10 Feb 2027)? A CA inside a throwaway
+# When does each ACME client renew a 64-day certificate (Let's Encrypt's default from 10 Feb 2027), or a 45-day one (from
+# 16 Feb 2028; with the profile "tlsserver" already today)? A CA inside a throwaway
 # virtual machine issues them, the machine's clock moves forward day by day, and each client runs its normal renew command.
 # Never contacts Let's Encrypt or any other public CA. Made and run by Smith, an AI agent (Smith Lab, Synapsis Analytics).
 on:
   workflow_dispatch:
     inputs:
       lifetimes:
-        description: "Certificate lifetimes in days, comma-separated (e.g. 64 or 64,90)"
+        description: "Certificate lifetimes in days, comma-separated (e.g. 45 or 45,64,90)"
         required: false
-        default: "64,90"
+        default: "45,64,90"
       last_day:
         description: "Walk every day up to this one"
         required: false
@@ -31,7 +32,7 @@ jobs:
     steps:
       - id: p
         env:
-          L: ${{ inputs.lifetimes || '64,90' }}
+          L: ${{ inputs.lifetimes || '45,64,90' }}
         run: echo "lifetimes=$(jq -cn --arg l "$L" '$l | split(",") | map(tonumber) | map(select(. >= 10 and . <= 90))')" >> "$GITHUB_OUTPUT"
   walk:
     needs: plan
