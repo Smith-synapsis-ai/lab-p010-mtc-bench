@@ -58,6 +58,18 @@ The daily run rewrites this part.
 | [Renewal while the site is serving](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/scenarios/renewal-while-serving/) | 14 of 17 | 8 of 9 |
 <!-- matrix:end -->
 
+## Test your own client in CI
+
+The CA that these tests use is also a GitHub Action. It starts Boulder in its test configuration (or cactus) inside your runner and gives you an ACME directory that issues MTCs:
+
+```yaml
+- uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1
+  id: mtc
+- run: your-client --server "${{ steps.mtc.outputs.directory-url }}" --profile "${{ steps.mtc.outputs.profile }}"
+```
+
+[`ca/README.md`](ca/README.md) has the inputs, the outputs and complete examples for lego and acme.sh. It is for tests only and never contacts a public CA.
+
 ## How it tests
 
 Everything runs inside a throwaway GitHub Actions runner. **The bench never contacts Let's Encrypt or any other public CA.** For each of two CAs:

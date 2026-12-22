@@ -4,7 +4,7 @@ name: ca-selftest
 on:
   workflow_dispatch:
   push:
-    branches: [main, lane-a-ca-action]
+    branches: [main]
     paths: ["ca/**", "bench/ca/**", "bench/lib.sh", "bench/pins.env", ".github/workflows/ca-selftest.yml"]
 permissions:
   contents: read
@@ -113,7 +113,7 @@ jobs:
     timeout-minutes: 20
     steps:
       # No checkout: like a user's workflow, this job has only what the action brings.
-      - uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@lane-a-ca-action
+      - uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@main
         id: mtc
         with:
           port: 15443

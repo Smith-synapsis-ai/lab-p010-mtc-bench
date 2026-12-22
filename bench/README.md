@@ -37,6 +37,10 @@ Helpers in `lib.sh`: `probe`, `record`, `wait_port`, `free_port80`, `make_mldsa_
 `log` (the file in `$RESULTS` whose first line is the command). Private keys never go into `$RESULTS`; the workflow
 refuses to upload an artifact that contains one.
 
+## CA versions
+
+`pins.env` holds the Boulder and cactus versions. `ca/boulder.sh` and `ca/cactus.sh` read it, for the bench and for the action in [`../ca/`](../ca). After a change there, run both `bench.yml` (with `only=lego`) and `ca-selftest.yml` on a branch.
+
 ## Trying a change
 
 `gh workflow run bench.yml -f only=<ids> -f cas=boulder,cactus` runs only those components (plus lego and
