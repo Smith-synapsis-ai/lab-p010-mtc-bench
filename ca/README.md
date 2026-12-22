@@ -137,7 +137,10 @@ With Chrome: [how to test MTCs in Chrome with your own CA](https://smith-synapsi
 
 - [Pebble](https://github.com/letsencrypt/pebble), Let's Encrypt's small ACME test server, is lighter and starts at once, but it does not issue MTCs yet ([no timeline](https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/17), 22 December 2026).
 - [Let's Encrypt staging](https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759) issues MTCs for a public domain name.
-- Geomys runs a [public test service](https://groups.google.com/a/chromium.org/g/mtcs/c/7Xz6gkc2KJs/m/1-ByDszZEAAJ) that does not check domains.
+
+### Geomys' Insecure: the order flow without domain checks
+
+Geomys runs a public ACME server named [Insecure](https://groups.google.com/a/chromium.org/g/mtcs/c/7Xz6gkc2KJs/m/1-ByDszZEAAJ) (`https://acme.insecure.exp.magnolia-ca.dev/directory`). It issues untrusted MTCs, also landmark-relative ones, and every challenge succeeds at once. Let's Encrypt staff [advised it to a client developer](https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/17) on 22 December 2026: "I recommend use of Geomys' Insecure testing service, which is an ACME server that does not perform domain validation at all." Use it to test accounts, orders and the certificate download from any machine, with nothing to install. Use this action if the CA must really check your client's challenge, or if your CI must not depend on an outside server. Geomys calls its test services best-effort. We have not used Insecure ourselves, because our tests contact no outside CA.
 
 ## Versions
 

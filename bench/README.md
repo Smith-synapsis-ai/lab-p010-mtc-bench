@@ -39,7 +39,7 @@ refuses to upload an artifact that contains one.
 
 ## CA versions
 
-`pins.env` holds the Boulder and cactus versions. `ca/boulder.sh` and `ca/cactus.sh` read it, for the bench and for the action in [`../ca/`](../ca). After a change there, run both `bench.yml` (with `only=lego`) and `ca-selftest.yml` on a branch.
+`pins.env` holds the Boulder and cactus versions. `ca/boulder.sh` and `ca/cactus.sh` read it, for the bench and for the action in [`../ca/`](../ca). It also holds the release and checksum of Boreal ACME, which only its client file reads. After a change of a CA version, run both `bench.yml` (with `only=lego`) and `ca-selftest.yml` on a branch.
 
 ## Trying a change
 

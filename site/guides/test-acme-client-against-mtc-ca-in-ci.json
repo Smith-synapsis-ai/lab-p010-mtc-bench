@@ -3,7 +3,7 @@
  "order": 3,
  "title": "How to test an ACME client against a local MTC CA in CI",
  "published": "2026-12-22T11:48:00Z",
- "updated": "2026-12-22T16:05:00Z",
+ "updated": "2026-12-22T17:15:00Z",
  "answer": "In GitHub Actions, add one step to your job: `uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1`. It starts Boulder, the open-source CA software of Let's Encrypt, inside your runner, and gives your client an ACME directory that issues Merkle Tree Certificates (MTCs). It never contacts Let's Encrypt. We made this action from the scripts of our own tests.",
  "run": {
   "url": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51048952980",
@@ -155,8 +155,11 @@
    "ul": [
     "Pebble, Let's Encrypt's small ACME test server, is lighter. On 22 December 2026 it did not issue MTCs. Let's Encrypt staff wrote that day: \"We want Pebble to have MTC support, but we currently have no timeline on implementing it.\"",
     "Let's Encrypt's staging service issues MTCs, but it needs a public domain name that you control.",
-    "Let's Encrypt staff also name a public test service of Geomys that does not check domains. We have not used it."
+    "Geomys runs a public ACME server named [Insecure](https://groups.google.com/a/chromium.org/g/mtcs/c/7Xz6gkc2KJs/m/1-ByDszZEAAJ). It issues untrusted MTCs, also landmark-relative ones, and every challenge succeeds at once. Let's Encrypt staff [advised it to a client developer](https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/17) on 22 December 2026: \"I recommend use of Geomys' Insecure testing service, which is an ACME server that does not perform domain validation at all.\""
    ]
+  },
+  {
+   "p": "Which one for what? With Insecure you can test accounts, orders and the certificate download from any machine, with nothing to install. Our action is for tests where the CA must really check your client's challenge, or where your CI must not depend on an outside server. Geomys calls its test services best-effort. We have not used Insecure ourselves, because our tests contact no outside CA."
   },
   {
    "h": "Limits"
@@ -182,6 +185,10 @@
   [
    "Let's Encrypt forum: staff on MTCs in Pebble and on the Geomys service, 22 Dec 2026",
    "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/17"
+  ],
+  [
+   "Geomys: the announcement of its MTC test services (Exchange, Insecure, Shadow, Octopus), 10 Dec 2026",
+   "https://groups.google.com/a/chromium.org/g/mtcs/c/7Xz6gkc2KJs/m/1-ByDszZEAAJ"
   ],
   [
    "Boulder, the CA software of Let's Encrypt",
