@@ -4,6 +4,7 @@
 # Each client uses its own registered domain (Boulder's test config allows 2 certificates per registered domain).
 # acmesh-redirect: the same with a site that redirects http to https, as most sites do. The CA's validator (Go) must then
 # connect to the site's own TLS server; first with only the MTC there, then with an ECDSA certificate beside it.
+# acmesh-exempt is the control: the same MTC-only site, but /.well-known/acme-challenge/ is not redirected.
 # Last step, no client: what a reload does when a site at the default security level moves from ECDSA to an MTC.
 set -uo pipefail
 . "$(dirname "$0")/../lib.sh"
@@ -16,15 +17,17 @@ setup() {
   case "$id" in
     lego) port=9801; crt="$D/lego-home/certificates/$dom.crt"; key="$D/lego-home/certificates/$dom.key" ;;
     acmesh) port=9802; crt="$D/acmesh-live/fullchain.pem"; key="$D/acmesh-live/key.pem" ;;
-    acmesh-redirect) port=443; crt="$D/acmesh-redirect-live/fullchain.pem"; key="$D/acmesh-redirect-live/key.pem" ;;
+    acmesh-redirect|acmesh-exempt) port=443; crt="$D/$id-live/fullchain.pem"; key="$D/$id-live/key.pem" ;;
   esac
 }
 
-# conf http|https|redirect|redirect-dual : port 80 for HTTP-01, plus the TLS site once there is a certificate.
+# conf http|https|redirect|redirect-dual|redirect-exempt : port 80 for HTTP-01, plus the TLS site once there is a certificate.
 conf() {
   local tls="" port80="location /.well-known/acme-challenge/ { root $www; }" ec=""
   if [[ "$1" == redirect* ]]; then
     port80='return 301 https://$host$request_uri;'
+    [ "$1" = redirect-exempt ] &&
+      port80="location /.well-known/acme-challenge/ { root $www; } location / { return 301 https://\$host\$request_uri; }"
     if [ "$1" = redirect-dual ]; then
       openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout "$c.ec.key" -out "$c.ec.crt" -days 2 \
         -subj "/CN=$dom" -addext "subjectAltName=DNS:$dom" 2>/dev/null
@@ -54,13 +57,9 @@ lego() {
 }
 acmesh() { sudo "$WORK/acme.sh/acme.sh" --home "$D/acmesh-home" --server "$DIR_URL" -d "$dom" "$@"; }
 
-# Drop the CA's still-valid authorization, so that the renewal has to pass HTTP-01 again, as it would days later.
-forget_authorization() {
-  # --deactivate reads the domain's settings from the RSA/ECDSA folder only; give it a copy of the ML-DSA one.
-  local h="$D/acmesh-home"
-  sudo mkdir -p "$h/$dom" && sudo cp "$h/${dom}_mldsa/$dom.conf" "$h/$dom/$dom.conf"
-  acmesh --deactivate
-}
+# Boulder reuses a finished validation for 7 hours, per account and profile; a real renewal comes days later. Dropping the
+# ACME account makes acme.sh register a new one, so this renewal has to pass HTTP-01 again. (lego: validation is reused.)
+forget_account() { sudo rm -rf "$D/acmesh-home/ca"; echo "# new ACME account, so that the CA must validate the domain again"; }
 
 issue() {
   case "$id" in
@@ -106,6 +105,19 @@ run_redirect() {
     p "renew behind an http to https redirect with only the mtc" _renew "$id"
     conf redirect-dual; sudo nginx -c "$c.conf" -s reload; sleep 2
     p "renew behind an http to https redirect with mtc and ecdsa" _renew "$id"
+    p "new certificate served after reload" _renewed "$id"
+  fi
+  sudo nginx -c "$c.conf" -s stop
+}
+
+run_exempt() {
+  setup acmesh-exempt
+  [ "$CA" = boulder ] || return
+  sudo mkdir -p "$www"; free_port80; conf http
+  sudo nginx -c "$c.conf" || { echo "nginx did not start on port 80"; return; }
+  if p "issue" _issue "$id"; then
+    sudo cat "$crt" >"$c.first.pem"; conf redirect-exempt; sudo nginx -c "$c.conf" -s reload; sleep 2
+    p "renew with only the mtc and the challenge path not redirected" _renew "$id"
     p "new certificate served after reload" _renewed "$id"
   fi
   sudo nginx -c "$c.conf" -s stop
@@ -162,6 +174,7 @@ case "${1:-}" in
     mkdir -p "$D"
     for client in lego acmesh; do run_client "$client"; done
     run_redirect
+    run_exempt
     id=nginx; p "switch from ecdsa to an mtc at the default security level" _switch
     free_port80
     ;;
@@ -171,7 +184,7 @@ case "${1:-}" in
     setup "$2"; shift 2
     case "$id" in
       lego) lego --renew-force --no-random-sleep "$@" && sudo nginx -c "$c.conf" -s reload ;;
-      acmesh*) forget_authorization || exit $?; acmesh --renew --force --mldsa ;;
+      acmesh*) forget_account; acmesh --renew --force --mldsa ;;
     esac ;;
   _renewed)
     setup "$2"; sleep 2
