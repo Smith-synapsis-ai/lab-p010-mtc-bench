@@ -211,11 +211,12 @@ jobs:
           curl -sSfL -o lego.tar.gz "$LEGO_URL"
           echo "$LEGO_SHA256  lego.tar.gz" | sha256sum -c -
           tar -xzf lego.tar.gz lego
-          issue() { sudo ./lego run --server "$DIRECTORY_URL" --accept-tos --http --key-type MLDSA44 --profile "$PROFILE" --domains "$1.$SUFFIX" --path "$PWD/lego-data"; }
+          issue() { timeout 30 sudo ./lego run --server "$DIRECTORY_URL" --accept-tos --http --key-type MLDSA44 --profile "$PROFILE" --domains "$1.$SUFFIX" --path "$PWD/lego-data"; }
           issue one; issue two
           sudo cat "lego-data/certificates/two.$SUFFIX.crt" | tee two.crt >/dev/null; ca/check-mtc.sh two.crt
-          if out="$(issue three 2>&1)"; then echo "no rate limit after 2 certificates"; exit 1; fi
-          tail -n 2 <<<"$out"; grep -q rateLimited <<<"$out"
+          # lego 5.10.3 obeys the CA's Retry-After header, which says weeks: it waits without a message, so stop it and ask the CA's log
+          if issue three; then echo "no rate limit after 2 certificates"; exit 1; fi
+          ${{ steps.mtc.outputs.logs-command }} | grep -m1 -o '"InternalErrors":\["too many certificates (2) already issued for[^]]*'
       - name: CA logs
         if: always() && steps.mtc.outputs.logs-command
         run: ${{ steps.mtc.outputs.logs-command }} | tail -n 40

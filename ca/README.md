@@ -119,6 +119,7 @@ openssl s_client -connect localhost:443 -servername test.example.com -verify_hos
 | `Could not validate ARI 'replaces' field` | Boulder has no ARI for MTCs. Turn ARI off in your client. |
 | `badSignatureAlgorithm` when the account is made (cactus) | cactus refuses ML-DSA-44 *account* keys. Use an EC account key: `lego accounts register --key-type EC384 …` |
 | `contact email has forbidden domain "example.com"` | Boulder does not accept `@example.com`, `@example.net` or `@example.org` addresses. Leave the address out or use another domain. |
+| With `rate-limits: boulder`, your client stops without a message | After 2 certificates for a domain Boulder answers 429 with a `Retry-After` of several weeks. lego 5.10.3, for example, waits for that time. Set a timeout, and look in the CA's logs. |
 | Your client does not trust the directory | Programs with their own CA list do not read the system trust store. Give them `front-ca-pem`, for example `NODE_EXTRA_CA_CERTS` (Node.js) or `REQUESTS_CA_BUNDLE` (Python requests). |
 | Your client runs in a container and cannot reach the directory | The address is `localhost` on the runner. Start the container with `--network host`. |
 | `Port … is in use` | Boulder needs 4001 and 4003, cactus 14000, 14080 and 14090. Change `port` if the clash is 14443. |
