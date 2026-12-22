@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Boulder, Let's Encrypt's CA software, with its own test/config-next settings (profile mtcshortlived, real HTTP-01),
 # started inside this runner from the pinned tag, behind an HTTPS front. This is a test set-up, not what Let's Encrypt runs.
-# usage: boulder.sh start | logs
+# usage: boulder.sh start | logs [docker compose service ...]
 # Optional environment: BOULDER_TAG (another tag than bench/pins.env: the image tags are then read from that tag's own CI file),
 # FRONT_PORT, FRONT_TRUST (see tls-front.sh), RAISE_RATE_LIMITS=true (Boulder's test limits, such as 2 certificates per
 # registered domain, become 10000; the bench keeps Boulder's own values).
@@ -67,6 +67,6 @@ export CA_VERSION="Boulder $BOULDER_TAG (test/config-next)"
 C
     echo "Boulder $BOULDER_TAG ($commit), config-next"
     ;;
-  logs) cd "$B" && image_tags && docker compose logs --no-color ;;
+  logs) cd "$B" && image_tags && docker compose logs --no-color "${@:2}" ;;
   *) usage_error "${1:-}" ;;
 esac

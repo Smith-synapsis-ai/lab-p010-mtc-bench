@@ -51,7 +51,36 @@ jobs:
           run_lego --renew-force --no-random-sleep --ari-disable
           ca/check-mtc.sh "lego-data/certificates/$DOMAIN.crt"
           if cmp first.crt "lego-data/certificates/$DOMAIN.crt"; then echo "not renewed"; exit 1; fi
-          for i in 3 4; do run_lego --renew-force --no-random-sleep --ari-disable; done   # more than Boulder's own limit of 2
+          for _ in 3 4; do run_lego --renew-force --no-random-sleep --ari-disable; done   # more than Boulder's own limit of 2
+      - name: TLS-ALPN-01, and HTTP-01 answered by a container
+        env:
+          DIRECTORY_URL: ${{ steps.mtc.outputs.directory-url }}
+          PROFILE: ${{ steps.mtc.outputs.profile }}
+          SUFFIX: ${{ steps.mtc.outputs.domain-suffix }}
+        run: |
+          run_lego() { sudo ./lego run --server "$DIRECTORY_URL" --accept-tos --path "$PWD/lego-data" --key-type MLDSA44 --profile "$PROFILE" "$@"; }
+          run_lego --tls --domains "alpn.$SUFFIX"
+          sudo cat "lego-data/certificates/alpn.$SUFFIX.crt" > alpn.crt && ca/check-mtc.sh alpn.crt
+          mkdir webroot && chmod 755 webroot
+          docker run -d --name web -p 80:80 -v "$PWD/webroot:/usr/share/nginx/html:ro" nginx:alpine
+          run_lego --http --http.webroot "$PWD/webroot" --domains "container.$SUFFIX"
+          sudo cat "lego-data/certificates/container.$SUFFIX.crt" > container.crt && ca/check-mtc.sh container.crt
+          docker rm -f web
+      - name: The error messages in ca/README.md
+        env:
+          DIRECTORY_URL: ${{ steps.mtc.outputs.directory-url }}
+          PROFILE: ${{ steps.mtc.outputs.profile }}
+          SUFFIX: ${{ steps.mtc.outputs.domain-suffix }}
+        run: |
+          expect() {   # expect <text> <lego options>: lego must fail with this text
+            local want="$1" out; shift
+            if out="$(sudo ./lego run --server "$DIRECTORY_URL" --accept-tos --http --profile "$PROFILE" "$@" 2>&1)"; then echo "lego did not fail: $*"; exit 1; fi
+            tail -n 3 <<<"$out"
+            grep -qF -- "$want" <<<"$out" || { echo "expected: $want"; exit 1; }
+          }
+          expect "ECDSA curve P-256 not allowed" --key-type EC256 --domains "ec.$SUFFIX" --path "$PWD/lego-data"
+          expect "Could not validate ARI 'replaces' field" --key-type MLDSA44 --domains "lego.$SUFFIX" --path "$PWD/lego-data" --renew-force --no-random-sleep
+          expect "forbidden" --key-type MLDSA44 --domains "mail.$SUFFIX" --path "$PWD/lego-mail" --email someone@example.com
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: openssl
         if: matrix.os == 'ubuntu-26.04'
@@ -158,8 +187,8 @@ jobs:
         run: ${{ steps.mtc.outputs.logs-command }} | tail -n 40
 
   unsupported-runner:
-    name: Clear error on macOS
-    runs-on: macos-latest
+    name: Clear error on Windows
+    runs-on: windows-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -171,4 +200,5 @@ jobs:
       - name: The action must refuse
         env:
           OUTCOME: ${{ steps.mtc.outcome }}
+        shell: bash
         run: '[ "$OUTCOME" = failure ]'

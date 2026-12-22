@@ -9,7 +9,7 @@ branding:
   color: green
 inputs:
   ca:
-    description: "The CA to start: boulder (validates like Let's Encrypt's software does; about 3 minutes) or cactus (no validation; about 1 minute)"
+    description: "The CA to start: boulder (checks HTTP-01, DNS-01 and TLS-ALPN-01; ready after about 2.5 minutes) or cactus (checks nothing; about 20 seconds)"
     default: boulder
   port:
     description: The port of the HTTPS address of the ACME directory
@@ -54,6 +54,12 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Linux only
+      if: runner.os != 'Linux'
+      shell: bash
+      run: |
+        echo "::error title=MTC test CA::This action runs only on Linux runners. Use for example runs-on: ubuntu-26.04."
+        exit 1
     - name: Start the MTC test CA
       id: start
       shell: bash

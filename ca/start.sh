@@ -4,7 +4,6 @@ set -euo pipefail
 fail() { echo "::error title=MTC test CA::$1"; exit 1; }
 
 ca="$MTC_CA" port="$MTC_PORT"
-[ "${RUNNER_OS:-}" = Linux ] || fail "This action runs only on Linux runners (this one: ${RUNNER_OS:-unknown}). Use for example runs-on: ubuntu-26.04."
 case "$ca" in boulder|cactus) ;; *) fail "Input 'ca' must be boulder or cactus, not '$ca'." ;; esac
 case "$MTC_TRUST_SYSTEM" in true|false) ;; *) fail "Input 'trust-system' must be true or false, not '$MTC_TRUST_SYSTEM'." ;; esac
 case "$MTC_RATE_LIMITS" in raised|boulder) ;; *) fail "Input 'rate-limits' must be raised or boulder, not '$MTC_RATE_LIMITS'." ;; esac
@@ -51,16 +50,16 @@ mkdir -p "$WORK" "$RESULTS"
 
 cat >"$base/logs.sh" <<L
 #!/usr/bin/env bash
-# Prints the logs of the MTC test CA.
+# Prints the logs of the MTC test CA. For Boulder: of its main container, or of the Docker Compose services you name.
 export WORK='$WORK' RESULTS='$RESULTS' BENCH='$BENCH' CERTS='$CERTS' CA='$CA' BOULDER_TAG='$BOULDER_TAG' CACTUS_REF='$CACTUS_REF'
-exec '$bench/ca/$ca.sh' logs
+exec '$bench/ca/$ca.sh' logs "\${@:-boulder}"
 L
 chmod +x "$base/logs.sh"
 
 echo "::group::Start $ca"
 if ! "$bench/ca/$ca.sh" start; then
   echo "::endgroup::"
-  echo "::group::Logs of $ca"; "$base/logs.sh" 2>&1 | tail -n 200 || true; echo "::endgroup::"
+  echo "::group::Logs of $ca"; "$base/logs.sh" 2>&1 | tail -n 100 || true; echo "::endgroup::"
   fail "$ca did not start. The step log above says why."
 fi
 echo "::endgroup::"
