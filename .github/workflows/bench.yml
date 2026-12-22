@@ -1,0 +1,106 @@
+name: bench
+# The daily Merkle Tree Certificate bench. Every CA, client, server and verifier runs inside a throwaway runner;
+# the bench never contacts Let's Encrypt or any other public CA. Made and run by Smith, an AI agent (Smith Lab, Synapsis Analytics).
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated component ids to run (empty = everything, and only then are data committed)"
+        required: false
+        default: ""
+      cas:
+        description: "Comma-separated CAs (boulder, cactus)"
+        required: false
+        default: "boulder,cactus"
+  schedule:
+    - cron: "29 8 * * *"
+permissions:
+  contents: read
+concurrency:
+  # Full runs queue behind each other; partial (test) runs never block or cancel anything.
+  group: ${{ (inputs.only == '' || inputs.only == null) && 'bench-full' || format('bench-partial-{0}', github.run_id) }}
+  cancel-in-progress: false
+env:
+  LEGO_VERSION: "5.10.3"
+  ACMESH_REF: f5e0d74f8472e1088ee9c9b116da1e1ef609fe75
+  CERTBOT_VERSION: "5.12.1"
+  OPENSSL_MTC_REF: f162afa9289dd351cff74b557e0310a973096162   # openssl feature/merkle-tree-certificates
+  CACTUS_REF: e07fde7955072eb0e80eede0948da583eaa95466
+  BOULDER_TAG: v0.20261214.0
+  BOULDER_COMMIT: 68d322b22ccc1a65fc4a1a1bf7e60ec19c109e57
+  # The image tags Boulder's own CI uses at BOULDER_TAG.
+  BOULDER_TOOLS_TAG: go1.27.4_2026-12-10
+  BOULDER_VTCOMBOSERVER_TAG: vitessv24.0.3_2026-12-09
+  BOULDER_SUNLIGHT_TAG: sunlightv0.10.2_2026-10-29
+
+jobs:
+  openssl:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    outputs:
+      cas: ${{ steps.plan.outputs.cas }}
+    steps:
+      - id: plan
+        env:
+          CAS: ${{ inputs.cas || 'boulder,cactus' }}
+        run: echo "cas=$(jq -cn --arg c "$CAS" '$c | split(",") | map(select(. == "boulder" or . == "cactus"))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache
+        with:
+          path: /opt/openssl-mtc
+          key: openssl-mtc-${{ env.OPENSSL_MTC_REF }}-1
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git init -q o && cd o
+          git fetch -q --depth 1 https://github.com/openssl/openssl "$OPENSSL_MTC_REF" && git checkout -q FETCH_HEAD
+          ./Configure --prefix=/opt/openssl-mtc --libdir=lib no-tests no-docs -Wl,-rpath,/opt/openssl-mtc/lib >/dev/null
+          make -j"$(nproc)" >/dev/null
+          sudo make install_sw install_ssldirs >/dev/null
+      - run: /opt/openssl-mtc/bin/openssl version && /opt/openssl-mtc/bin/openssl s_client -help 2>&1 | grep mtc
+
+  run:
+    needs: openssl
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        ca: ${{ fromJSON(needs.openssl.outputs.cas) }}
+    env:
+      RESULTS: ${{ github.workspace }}/results
+      WORK: ${{ github.workspace }}/work
+      OPENSSL_MTC: /opt/openssl-mtc
+      ONLY: ${{ inputs.only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27"
+          cache: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /opt/openssl-mtc
+          key: openssl-mtc-${{ env.OPENSSL_MTC_REF }}-1
+          fail-on-cache-miss: true
+      - name: Run the bench against ${{ matrix.ca }}
+        run: bench/run.sh "${{ matrix.ca }}"
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.ca }}"
+            echo "| kind | id | step | server/variant | exit |"; echo "|---|---|---|---|---|"
+            jq -r 'select(.exit != null) | "| \(.kind) | \(.id) | \(.step // "") | \(.server // "")\(if .variant then "/" + .variant else "" end) | \(.exit) |"' "$RESULTS/results.jsonl"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: No private keys in the artifact
+        id: keys
+        if: always()
+        run: |
+          if grep -rlE -- '-----BEGIN ([A-Z ]+ )?PRIVATE KEY-----' "$RESULTS"; then echo "::error::private key material in results"; exit 1; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.keys.outcome == 'success'
+        with:
+          name: results-${{ matrix.ca }}
+          path: results

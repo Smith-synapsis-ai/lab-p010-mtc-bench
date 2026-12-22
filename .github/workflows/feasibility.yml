@@ -1,4 +1,6 @@
 name: feasibility
+# Historical (LAB-R0012). Its scripts moved to bench/ in R0013; to re-run it as it was:
+#   gh workflow run feasibility.yml --ref feasibility-r0012
 # Can a CA that issues Merkle Tree Certificates run inside a free GitHub Actions runner?
 # Everything here talks to a CA inside the runner. It never contacts Let's Encrypt.
 on:
