@@ -130,7 +130,7 @@ jobs:
       - name: Issue and renew with ACME clients
         run: scripts/clients.sh https://localhost:14443/directory boulder-bench.com mtcshortlived
       - name: Inspect and serve
-        run: scripts/inspect-serve.sh "$RESULTS/lego-boulder-bench.com.crt" work/lego/certificates/lego-boulder-bench.com.key "$RESULTS/mtc-ca.pem" lego-boulder-bench.com
+        run: OTHER_MTC_CA=$PWD/work/boulder/test/certs/webpki/mtca-2.cert.pem scripts/inspect-serve.sh "$RESULTS/lego-boulder-bench.com.crt" work/lego/certificates/lego-boulder-bench.com.key "$RESULTS/mtc-ca.pem" lego-boulder-bench.com
       - name: Boulder logs
         if: always()
         run: cd work/boulder && docker compose logs --no-color > "$RESULTS/boulder-containers.log" 2>&1 || true

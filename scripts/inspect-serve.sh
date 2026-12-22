@@ -43,4 +43,18 @@ for s in openssl-mtcbranch:9443 openssl-distro:9444 nginx-default:9445 nginx-sec
   probe "verify-go--$sn" "${WORK:?}/bin/goclient" "localhost:$p" "$name" "$ca"
   probe "verify-curl--$sn" curl -sS -v --cacert "$ca" --connect-to "$name:443:localhost:$p" "https://$name/"
 done
+
+# --- negative controls: these two must FAIL, or a green result above means nothing ---
+python3 -I - "$crt" "$t/tampered.pem" <<'PY'
+import base64, re, sys
+b = bytearray(base64.b64decode(re.search(r"-----BEGIN CERTIFICATE-----(.*?)-----END", open(sys.argv[1]).read(), re.S).group(1)))
+b[-200] ^= 1  # inside the last cosignature's bytes
+open(sys.argv[2], "w").write("-----BEGIN CERTIFICATE-----\n" + base64.encodebytes(bytes(b)).decode() + "-----END CERTIFICATE-----\n")
+PY
+"$new" s_server -accept 9447 -cert "$t/tampered.pem" -key "$key" -www >"$RESULTS/server-tampered.log" 2>&1 &
+sleep 2
+probe control-tampered-cert "$new" s_client -connect localhost:9447 -servername "$name" -mtc_cas "$ca" -verify_return_error
+if [ -n "${OTHER_MTC_CA:-}" ]; then
+  probe control-wrong-ca "$new" s_client -connect localhost:9443 -servername "$name" -mtc_cas "$OTHER_MTC_CA" -verify_return_error
+fi
 exit 0
