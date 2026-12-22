@@ -29,8 +29,17 @@ def variant_name(v):
     return VARIANTS.get(v) or v.replace("-", " ")
 
 
+# exit 0 that did not deliver: the client's certificate tells, not its exit code
+NOT_ENOUGH = {"not-mtc": "Got a certificate, but not an MTC", "no-cert": "Ended without an error, but left no certificate", "same-cert": "Ended without an error, but kept the old certificate"}
+
+
+def result(cell):
+    """pass | fail | timeout | n/a, or a key of NOT_ENOUGH."""
+    return cell.get("got") or cell["outcome"]
+
+
 def good(cell):
-    return bool(cell) and cell["outcome"] == "pass" and cell.get("mtc") != "no"
+    return bool(cell) and result(cell) == "pass"
 
 
 def version(comp, ca=None):

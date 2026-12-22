@@ -117,18 +117,18 @@ def controls_hold(records):
 
 def public(r):
     keys = ("ca", "kind", "of", "id", "server", "variant", "step", "cell", "expect", "exit", "secs", "outcome", "error", "error_core", "error_slug", "reason", "command", "log_tail", "version", "meta",
-            "name", "sha256", "sig_alg", "mtc", "note")
+            "name", "sha256", "sig_alg", "got", "new", "ref", "pem_blocks", "note")
     return {k: r[k] for k in keys if r.get(k) not in (None, "")}
 
 
 def cell_of(r, today, prev):
     c = {"outcome": r["outcome"], "exit": r["exit"], "tested": today}
-    for k in ("secs", "error", "error_core", "error_slug", "reason", "command", "mtc", "sig_alg", "note"):
+    for k in ("secs", "error", "error_core", "error_slug", "reason", "command", "got", "sig_alg", "note"):
         if r.get(k) not in (None, ""):
             c[k] = r[k]
     if r["outcome"] in ("fail", "timeout") or r["kind"] == "scenario":
         c["log_tail"] = r["log_tail"]
-    same = prev and prev.get("outcome") == c["outcome"] and prev.get("error_slug") == c.get("error_slug")
+    same = prev and facts.result(prev) == facts.result(c) and prev.get("error_slug") == c.get("error_slug")
     c["since"] = prev.get("since", today) if same else today
     return c
 
@@ -155,8 +155,9 @@ def cell_text(kind, cell):
 
 
 def say(c):
-    if c.get("mtc") == "no":
-        return "got a certificate that is not an MTC"
+    if c.get("got"):
+        text = facts.NOT_ENOUGH[c["got"]]
+        return text[0].lower() + text[1:]
     return SAY[c["outcome"]] + (f" ({c['error_core']})" if c.get("error_core") else "")
 
 
@@ -174,11 +175,11 @@ def diff(old, new, today):
     out = []
     for ca, k, c in fresh:
         before = (old["cells"].get(ca) or {}).get(k)
-        if before and before["outcome"] == c["outcome"] and before.get("error_slug") == c.get("error_slug"):
+        if before and facts.result(before) == facts.result(c) and before.get("error_slug") == c.get("error_slug"):
             continue
-        kind = "flip" if before and before["outcome"] != c["outcome"] else "error" if before else "new-cell"
+        kind = "flip" if before and facts.result(before) != facts.result(c) else "error" if before else "new-cell"
         was = f"was {say(before)}, now {say(c)}" if before else f"first tested, {say(c)}"
-        out.append({**base, "type": kind, "ca": ca, "cell": k, "from": before["outcome"] if before else None, "to": c["outcome"], "version": new["versions"].get(ca, ""),
+        out.append({**base, "type": kind, "ca": ca, "cell": k, "from": facts.result(before) if before else None, "to": facts.result(c), "version": new["versions"].get(ca, ""),
                     "text": f"{label(new, new['versions'].get(ca, ''))} on {facts.ca_name(ca)}, {cell_text(new['kind'], k)}: {was}."})
     moved = {ca: (old["versions"].get(ca), v) for ca, v in new["versions"].items() if old["versions"].get(ca) and v and old["versions"][ca] != v}
     if moved and not out:
@@ -265,13 +266,20 @@ def collect(artifacts, data_dir, run_url="", now=None, readme_file=None):
             elif r["kind"] in KINDS and "exit" in r:
                 cas.setdefault(ca, {})["tested"] = today
 
-    # exit 0 only says that the client got a certificate. A `cert` record tells which signature it carries.
+    # Exit 0 only says that the client did not complain. run.sh records which certificate each step left behind.
     for ca, rs in runs.items():
-        algs = {(r["id"], r.get("step")): str(r["sig_alg"]) for r in rs if r["kind"] == "cert" and r.get("sig_alg")}
+        certs = {(r["id"], r["step"]): r for r in rs if r["kind"] == "cert" and r.get("step")}
         for r in rs:
-            alg = algs.get((r["id"], r.get("step"))) or algs.get((r["id"], None))
-            if r["kind"] == "client" and r.get("outcome") == "pass" and alg:
-                r["sig_alg"], r["mtc"] = alg, "yes" if any(a in alg for a in facts.MTC_ALGS) else "no"
+            if r["kind"] != "client" or r.get("outcome") != "pass" or not certs:
+                continue
+            cert = certs.get((r["id"], r["step"])) or {}
+            r["sig_alg"] = str(cert.get("sig_alg") or "")
+            if not cert:
+                r["got"] = "no-cert"
+            elif not any(a in r["sig_alg"] for a in facts.MTC_ALGS):
+                r["got"] = "not-mtc"
+            elif r["step"].startswith("renew") and cert.get("new") == "no":
+                r["got"] = "same-cert"
 
     parts = {}                                                      # (kind, id) -> ca -> what this run said
     versions, metas = {}, {}                                        # one id can be a client and a server (Caddy): `of` says which
@@ -326,7 +334,7 @@ def collect(artifacts, data_dir, run_url="", now=None, readme_file=None):
     for ca in sorted(runs):
         for r in runs[ca]:
             if "exit" in r and r["kind"] in (*KINDS, "control"):
-                rows.append(dict(zip(HISTORY_FIELDS, [today, ca, r["kind"], r["id"], r["cell"], "bench-fault" if r.get("fault") else r["outcome"], find(versions, ca, r) or "", r.get("error_slug") or "", run_id])))
+                rows.append(dict(zip(HISTORY_FIELDS, [today, ca, r["kind"], r["id"], r["cell"], "bench-fault" if r.get("fault") else facts.result(r), find(versions, ca, r) or "", r.get("error_slug") or "", run_id])))
     with hist.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, HISTORY_FIELDS, lineterminator="\n", extrasaction="ignore")
         w.writeheader()

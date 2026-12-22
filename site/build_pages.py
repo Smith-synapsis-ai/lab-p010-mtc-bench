@@ -203,18 +203,18 @@ class Comp:
 
     def client_sentence(self, cells, name, st, why) -> str:
         issue, renew = cells.get("issue") or {}, cells.get("renew")
-        not_mtc = issue.get("mtc") == "no" and issue.get("outcome") == "pass"
+        odd = {"not-mtc": f"it got a certificate from {name}, but not an MTC", "no-cert": f"it ended without an error with {name}, but left no certificate"}.get(issue.get("got"))
         if st == "no":
-            return f"From {name} it got a certificate, but not an MTC." if not_mtc else f"It failed to get an MTC from {name}{why}."
+            return f"{odd[0].upper()}{odd[1:]}." if odd else f"It failed to get an MTC from {name}{why}."
         if st == "other":
             ways = [facts.step_short(k) for k, c in cells.items() if k.startswith("issue") and k != "issue" and facts.good(c)]
-            first = f"With its own options it got a certificate from {name}, but not an MTC." if not_mtc else f"With its own options it failed to get an MTC from {name}{why}."
+            first = f"With its own options {odd}." if odd else f"With its own options it failed to get an MTC from {name}{why}."
             return f"{first} This passed: {listing(ways)}."
         s = f"It got an MTC from {name}"
         if facts.good(renew):
             return s + " and renewed it."
         if renew and renew["outcome"] != "n/a":
-            s += ", but failed to renew it with default options" + (f": {tick(renew['error_core'])}" if renew.get("error_core") else "") + "."
+            s += (", but the renewal kept the old certificate" if renew.get("got") == "same-cert" else ", but failed to renew it with default options") + (f": {tick(renew['error_core'])}" if renew.get("error_core") else "") + "."
             alt = [facts.step_short(k) for k, c in cells.items() if k.startswith("renew-") and facts.good(c)]
             return s + (f" This passed: {listing(alt)}." if alt else "")
         return s + "."
@@ -339,8 +339,8 @@ def badge(kind, verdict, text=None) -> str:
 
 
 def outcome_badge(c) -> str:
-    if c["outcome"] == "pass" and c.get("mtc") == "no":
-        return badge("client", "other", "Not an MTC")
+    if c.get("got"):
+        return badge("client", "other", {"not-mtc": "Not an MTC", "no-cert": "No certificate", "same-cert": "Not renewed"}[c["got"]]) + soft(esc(facts.NOT_ENOUGH[c["got"]]))
     v, t = {"pass": ("yes", "Passed"), "fail": ("no", "Failed"), "timeout": ("no", "Timed out"), "n/a": ("n/a", "Not applicable")}[c["outcome"]]
     return badge("scenario", v, t)
 
@@ -624,7 +624,8 @@ def component_page(c: Comp) -> str:
             f'<p class="note">The newest run gave no result with {esc(listing(stale))}. You see the last result we have.</p>' if stale else "",
             "<h2>Every check</h2>", checks_table(c), errors_section(c), server_verifiers(c) if c.kind == "server" else "", upstream_section(c), setup_section(c), logs_section(c), changes_section(c),
             "<h2>More answers</h2>" + '<ul class="links">' + "".join(f'<li><a href="../{x.id}/">{esc(x.question)}</a> {badge(x.kind, x.overall)}</li>' for x in near) + "</ul>" if near else ""]
-    title = f"{c.question} Tested {day(c.tested())}"
+    question = c.question.replace("Certificates?", "Certificates (mtcshortlived)?") if c.kind == "client" else c.question      # people search the profile name
+    title = f"{question} Tested {day(c.tested())}"
     return page(site, c.url(), title, lead, "\n".join(x for x in body if x), [article(site, c.url(), c.question, lead)], index=c.overall != "n/a")
 
 
@@ -798,7 +799,7 @@ def about_page(site) -> str:
 <h2 id="limits">Limits</h2>
 <ul><li>One small test per result, with one version, on Ubuntu. "Failed" means failed in our set-up. Another version or setting can give another result.</li>
 <li>The CAs are test builds. Let's Encrypt's staging and production services can behave differently.</li>
-<li>We have not tested browsers, or programs that run only on Windows.</li>
+<li>We have not tested browsers, or programs that need Windows, such as IIS, win-acme and simple-acme.</li>
 <li>If we cannot install a program in a run, that is our fault and not a result. The page then shows the last result and its date.</li>
 <li>Error lines are copied from the logs. We remove only the time, process numbers and our folder names, and cut very long lines.</li></ul>
 <h2 id="licence">Data and code</h2>

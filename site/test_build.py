@@ -149,7 +149,7 @@ class Build(unittest.TestCase):
         self.collect(records())
         pages = self.build()
         c = pages["clients/certbot/index.html"]
-        self.assertTrue(c.title.startswith("Does Certbot support Merkle Tree Certificates?"))
+        self.assertTrue(c.title.startswith("Does Certbot support Merkle Tree Certificates (mtcshortlived)?"))
         self.assertIn("Certbot 1.2 got an MTC in our set-up, but not in every case.", c.text)
         self.assertIn("This passed: get an MTC with our own ML-DSA-44 key (CSR).", c.text)
         self.assertIn("served an MTC in our set-up, but only with a changed setting", pages["servers/nginx/index.html"].text)

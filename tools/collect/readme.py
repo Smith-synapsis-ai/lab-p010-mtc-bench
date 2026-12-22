@@ -35,8 +35,8 @@ def code(text):
 def show(c):
     if not c:
         return "not tested"
-    if c["outcome"] == "pass" and c.get("mtc") == "no":
-        return "⚠️ got a certificate, not an MTC"
+    if c.get("got"):
+        return "⚠️ " + facts.NOT_ENOUGH[c["got"]].lower().replace("mtc", "MTC")
     text = MARK[c["outcome"]] + (" failed" if c["outcome"] == "fail" else " timed out" if c["outcome"] == "timeout" else " n/a" if c["outcome"] == "n/a" else " yes")
     return text + (f": {code(c['error_core'][:90])}" if c.get("error_core") else "") + (" (older run)" if c.get("stale") else "")
 

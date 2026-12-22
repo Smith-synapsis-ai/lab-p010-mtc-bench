@@ -247,9 +247,14 @@ class Collect(unittest.TestCase):
 
     def test_a_certificate_that_is_not_an_mtc(self):
         m = self.run_once({"boulder": [self.client("a", 0, "+ x\n"), self.client("b", 0, "+ x\n"), ({"kind": "cert", "id": "a", "step": "issue", "sig_alg": "sha256WithRSAEncryption"}, None),
-                                       ({"kind": "cert", "id": "b", "sig_alg": "1.3.6.1.5.5.7.6.67"}, None)]})
-        a, b = m["components"]
-        self.assertEqual((facts.overall(a), facts.overall(b)), ("no", "yes"))
+                                       ({"kind": "cert", "id": "b", "step": "issue", "new": "yes", "sig_alg": "1.3.6.1.5.5.7.6.67"}, None), ({"kind": "cert", "id": "b", "ref": "yes", "sig_alg": "1.3.6.1.5.5.7.6.67"}, None),
+                                       self.client("b", 0, "+ x\n", "renew"), ({"kind": "cert", "id": "b", "step": "renew", "new": "no", "sig_alg": "1.3.6.1.5.5.7.6.67"}, None), self.client("c", 0, "+ x\n")]})
+        a, b, c = m["components"]
+        self.assertEqual([facts.overall(x) for x in (a, b, c)], ["no", "yes", "no"])
+        self.assertEqual(facts.result(b["cells"]["boulder"]["renew"]), "same-cert")
+        self.assertEqual(facts.result(c["cells"]["boulder"]["issue"]), "no-cert")
+        self.assertIn("kept the old certificate", readme.block(m))
+        self.assertEqual([r["outcome"] for r in self.history()], ["not-mtc", "pass", "same-cert", "no-cert"])
         self.assertIn("not an MTC", readme.block(m))
 
     def test_hostile_records(self):
