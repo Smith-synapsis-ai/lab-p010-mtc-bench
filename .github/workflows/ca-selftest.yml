@@ -63,6 +63,8 @@ jobs:
           sudo cat "lego-data/certificates/alpn.$SUFFIX.crt" > alpn.crt && ca/check-mtc.sh alpn.crt
           mkdir webroot && chmod 755 webroot
           docker run -d --name web -p 80:80 -v "$PWD/webroot:/usr/share/nginx/html:ro" nginx:alpine
+          echo ready > webroot/ready.txt
+          curl -sSf --retry 10 --retry-all-errors --retry-delay 1 http://localhost/ready.txt
           run_lego --http --http.webroot "$PWD/webroot" --domains "container.$SUFFIX"
           sudo cat "lego-data/certificates/container.$SUFFIX.crt" > container.crt && ca/check-mtc.sh container.crt
           docker rm -f web

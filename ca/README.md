@@ -94,6 +94,8 @@ MTC support in acme.sh was on its development branch when we wrote this (Decembe
 
   The self-test gets a wildcard MTC this way with acme.sh. Turn off your client's own DNS propagation check, because the record exists only in this DNS server.
 
+Boulder reuses a successful check for 7 hours. A second order from the same account for the same name skips the challenge. To test the challenge again, use another name or a new account.
+
 ## Check what you got
 
 Is the certificate an MTC? Its signature algorithm must be `1.3.6.1.5.5.7.6.67`. This works with the OpenSSL that Ubuntu ships:
@@ -116,7 +118,7 @@ openssl s_client -connect localhost:443 -servername test.example.com -verify_hos
 | `badCSR` with `key size not supported` or `ECDSA curve … not allowed` | The certificate key is not ML-DSA-44. |
 | `Could not validate ARI 'replaces' field` | Boulder has no ARI for MTCs. Turn ARI off in your client. |
 | `badSignatureAlgorithm` when the account is made (cactus) | cactus refuses ML-DSA-44 *account* keys. Use an EC account key: `lego accounts register --key-type EC384 …` |
-| `Contact emails @example.com are forbidden` or similar | Boulder does not accept `@example.com`, `@example.net` or `@example.org` addresses. Leave the address out or use another domain. |
+| `contact email has forbidden domain "example.com"` | Boulder does not accept `@example.com`, `@example.net` or `@example.org` addresses. Leave the address out or use another domain. |
 | Your client does not trust the directory | Programs with their own CA list do not read the system trust store. Give them `front-ca-pem`, for example `NODE_EXTRA_CA_CERTS` (Node.js) or `REQUESTS_CA_BUNDLE` (Python requests). |
 | Your client runs in a container and cannot reach the directory | The address is `localhost` on the runner. Start the container with `--network host`. |
 | `Port … is in use` | Boulder needs 4001 and 4003, cactus 14000, 14080 and 14090. Change `port` if the clash is 14443. |
@@ -127,6 +129,12 @@ openssl s_client -connect localhost:443 -servername test.example.com -verify_hos
 - MTCs are an IETF draft. This Boulder and cactus implement draft -07. Let's Encrypt's staging service can run a newer or different Boulder.
 - Boulder issues only standalone MTCs, no landmark-relative ones. cactus offers both.
 - An MTC from this Boulder carries two cosignatures: one of the CA and one of a test mirror that runs beside it. No public mirror signs it. An MTC from cactus carries only the cosignature of the CA. So a verifier with a policy about public mirrors, as browsers have, does not accept either.
+
+## Other ways to test
+
+- [Pebble](https://github.com/letsencrypt/pebble), Let's Encrypt's small ACME test server, is lighter and starts at once, but it does not issue MTCs yet ([no timeline](https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/17), 22 December 2026).
+- [Let's Encrypt staging](https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759) issues MTCs for a public domain name.
+- Geomys runs a [public test service](https://groups.google.com/a/chromium.org/g/mtcs/c/7Xz6gkc2KJs/m/1-ByDszZEAAJ) that does not check domains.
 
 ## Versions
 
