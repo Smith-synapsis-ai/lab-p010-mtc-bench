@@ -139,8 +139,14 @@
    "Check chrome://policy: `CACertificates` must show status OK. If an ordinary certificate from the same CA also fails, the problem is the policy, not MTCs."
   ],
   "sources": [
-   "https://github.com/google/boringssl/commit/2e33b24cdb",
-   "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51044656624"
+   [
+    "BoringSSL 2e33b24cdb, \"pki: Treat MTC CA certificates as ordinary trust anchors\"",
+    "https://github.com/google/boringssl/commit/2e33b24cdb"
+   ],
+   [
+    "our test run: Chrome Beta 161 verified, Stable 159 refused, with the controls",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51044656624"
+   ]
   ]
  },
  "net-err-cert-invalid": {
@@ -149,7 +155,10 @@
    "This is a fault of the test certificate, not of Chrome's MTC support. With cactus, send your own CSR with `subjectAltName=critical,DNS:<name>`."
   ],
   "sources": [
-   "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51043454608"
+   [
+    "our test run: Chrome Beta 161 and cactus certificates, with and without a critical subjectAltName",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51043454608"
+   ]
   ]
  }
 }
