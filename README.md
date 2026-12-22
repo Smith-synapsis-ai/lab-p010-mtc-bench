@@ -46,6 +46,8 @@ Tested once, on 22 December 2026, with a test CA and a clock that moved one day 
 
 A fixed number of days in your configuration changes the result. [The full page](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/renew-64-days/) has those settings, what to do, the log lines and the limits of the test.
 
+**45-day certificates** (Let's Encrypt's opt-in `tlsserver` profile today, the default from 16 February 2028): with default settings, 18 of 21 set-ups renewed before the expiry. acme.sh 3.0.7, 3.1.1 (Debian 13) and 3.1.2 (Ubuntu 26.04) renewed 14 days after it. [See the 45-day results and the setting that fixes it](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/renew-45-days/).
+
 ## The matrix
 
 The daily run rewrites this part.
