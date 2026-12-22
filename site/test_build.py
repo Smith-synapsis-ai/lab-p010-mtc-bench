@@ -309,6 +309,19 @@ class Build(unittest.TestCase):
                 self.assertIn(ref.split("/")[0], bp.KINDS, ref)
                 self.assertEqual(len(ref.split("/", 3)), 4, ref)
 
+    def test_sentences_that_a_fact_check_found_wrong_stay_out(self):
+        """R0016: most clients that pass were given an ML-DSA-44 key option, the bench has no long daily history, and so on."""
+        wrong = ["default options", "tested once, on", "tests them every day", "runs it every day", "runs these tests every day", "daily automated tests",
+                 "-in cert.pem", "if it is 3.0.7, 3.1.1", "there is nothing to change", "soon meets"]
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            bp.build(HERE.parent, self.tmp / "real")
+        texts = {str(f.relative_to(self.tmp / "real")): f.read_text(encoding="utf-8") for f in (self.tmp / "real").rglob("*") if f.suffix in (".html", ".xml")}
+        self.assertIn("renew-45-days/index.html", texts)
+        texts["README.md"] = (HERE.parent / "README.md").read_text(encoding="utf-8")
+        for name, text in texts.items():
+            for w in wrong:
+                self.assertNotIn(w, " ".join(text.lower().split()), f"{name}: {w}")
+
     def test_no_data_yet(self):
         pages = self.build()
         self.assertIn("The first full run has not finished", pages["index.html"].text)
