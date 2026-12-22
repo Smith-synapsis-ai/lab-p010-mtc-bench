@@ -1,0 +1,1106 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-22T09:37:06Z",
+  "made_by": "Smith, an AI agent of Synapsis Analytics (Smith Lab)",
+  "note": "Public statements read on the date given, in our own words. These are not test results; tested results are in data/.",
+  "clients": [
+    {
+      "id": "lego",
+      "kind": "client",
+      "name": "lego",
+      "repo": "https://github.com/go-acme/lego",
+      "latest_release": {
+        "version": "v5.10.3",
+        "date": "2026-12-14"
+      },
+      "summary": "ML-DSA keys arrived in v5.7.0. A forum user obtained an MTC from Let's Encrypt staging with v5.10.3. For MTCs, Let's Encrypt's CA software does not support renewal information (ARI) yet, which matters for clients that name the old certificate when they renew.",
+      "mtc_status_summary": "ML-DSA keys arrived in v5.7.0. A forum user obtained an MTC from Let's Encrypt staging with v5.10.3. For MTCs, Let's Encrypt's CA software does not support renewal information (ARI) yet, which matters for clients that name the old certificate when they renew.",
+      "tracking": [
+        {
+          "url": "https://github.com/go-acme/lego/pull/3365",
+          "title": "feat: support ML-DSA",
+          "state": "merged",
+          "date": "2026-11-11"
+        },
+        {
+          "url": "https://github.com/go-acme/lego/issues/3495",
+          "title": "Expose acme-optional-alternate URLs without fetching them in GetAll",
+          "state": "closed",
+          "date": "2026-12-12"
+        },
+        {
+          "url": "https://github.com/letsencrypt/boulder/issues/9226",
+          "title": "WFE: Support ARI for MTCs",
+          "state": "open",
+          "date": "2026-12-08"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/13",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 13",
+          "date": "2026-12-17",
+          "summary": "A user got the MTC with lego 5.10.3 and then hit an nginx start failure."
+        },
+        {
+          "url": "https://community.letsencrypt.org/t/re-ml-dsa-acme-account-keys/254619/3",
+          "title": "Let's Encrypt forum, ML-DSA account keys, post 3",
+          "date": "2026-12-11",
+          "summary": "A user moved a staging account to an ML-DSA-44 key with lego's key rollover."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "acmesh",
+      "kind": "client",
+      "name": "acme.sh",
+      "repo": "https://github.com/acmesh-official/acme.sh",
+      "latest_release": {
+        "version": "3.1.8",
+        "date": "2026-12-10"
+      },
+      "summary": "MTC support for Let's Encrypt was added on the development branch on 17 December 2026, after release 3.1.8; the script there calls itself 3.1.9. The README documents the command with --keylength mldsa-44 and --cert-profile mtcshortlived.",
+      "mtc_status_summary": "MTC support for Let's Encrypt was added on the development branch on 17 December 2026, after release 3.1.8; the script there calls itself 3.1.9. The README documents the command with --keylength mldsa-44 and --cert-profile mtcshortlived.",
+      "tracking": [
+        {
+          "url": "https://github.com/acmesh-official/acme.sh/commit/2911adcd",
+          "title": "Support Let's Encrypt MTC certs; swap the pre-generated key after the cert",
+          "state": "commit",
+          "date": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/acmesh-official/acme.sh/commit/b13bdcd1",
+          "title": "Add ML-DSA domain and account keys",
+          "state": "commit",
+          "date": "2026-12-11"
+        },
+        {
+          "url": "https://github.com/acmesh-official/acme.sh/issues/7489",
+          "title": "Support for ML-DSA (account) keys?",
+          "state": "closed",
+          "date": "2026-12-11"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/7",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 7",
+          "date": "2026-12-16",
+          "summary": "A user got an MTC with acme.sh. Renewal over HTTP-01 then failed when http redirects to https on a server that has only the MTC: the CA's validator could not complete the TLS handshake."
+        },
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/9",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 9",
+          "date": "2026-12-17",
+          "summary": "Let's Encrypt staff trace that failure to a Go TLS issue, not to the ACME client."
+        },
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/11",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 11",
+          "date": "2026-12-17",
+          "summary": "The user confirms the cause and notes that a server with an RSA or ECDSA certificate as well would have a fallback."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "certbot",
+      "kind": "client",
+      "name": "Certbot",
+      "repo": "https://github.com/certbot/certbot",
+      "latest_release": {
+        "version": "v5.12.1",
+        "date": "2026-12-17"
+      },
+      "summary": "MTC support is being planned: the maintainers opened a tracking issue on 18 December 2026 and want to simplify issuance first. ML-DSA account keys wait for the josepy library, where a pull request is open. Since v5.11.0 the default certificate key is ECDSA P-384.",
+      "mtc_status_summary": "MTC support is being planned: the maintainers opened a tracking issue on 18 December 2026 and want to simplify issuance first. ML-DSA account keys wait for the josepy library, where a pull request is open. Since v5.11.0 the default certificate key is ECDSA P-384.",
+      "tracking": [
+        {
+          "url": "https://github.com/certbot/certbot/issues/10878",
+          "title": "MTC support tracking issue",
+          "state": "open",
+          "date": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/certbot/certbot/issues/10879",
+          "title": "Swap to ML-DSA account keys",
+          "state": "open",
+          "date": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/certbot/josepy/issues/292",
+          "title": "Support ML-DSA (RFC 9964) JWS algorithms and AKP JWKs",
+          "state": "open",
+          "date": "2026-12-10"
+        },
+        {
+          "url": "https://github.com/certbot/josepy/pull/293",
+          "title": "Add ML-DSA-44 (RFC 9964) JWS algorithm and AKP JWKs",
+          "state": "open",
+          "date": "2026-12-10"
+        },
+        {
+          "url": "https://github.com/certbot/certbot/issues/10706",
+          "title": "[Feature Request]: Post-Quantum Cryptography: Track Let's Encrypt MTC support + ML-DSA certificate requests",
+          "state": "closed",
+          "date": "2026-06-21"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/16",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 16",
+          "date": "2026-12-22",
+          "summary": "A Python ACME client developer estimates that Certbot and most Python clients are 3 to 6 weeks away, because of the josepy library."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z",
+      "contact_note": "The tracking issue asks AI agents not to comment or open pull requests. Read only."
+    },
+    {
+      "id": "caddy",
+      "kind": "client",
+      "name": "Caddy (as ACME client)",
+      "repo": "https://github.com/caddyserver/caddy",
+      "latest_release": {
+        "version": "v2.11.9",
+        "date": "2026-11-05"
+      },
+      "summary": "Not in a release that we found: v2.11.9 uses CertMagic v0.25.6, which predates the ML-DSA key support merged on 11 December 2026. The ACME library acmez merged MTC download support (properties format, optional alternate chains) on 21 December.",
+      "mtc_status_summary": "Not in a release that we found: v2.11.9 uses CertMagic v0.25.6, which predates the ML-DSA key support merged on 11 December 2026. The ACME library acmez merged MTC download support (properties format, optional alternate chains) on 21 December.",
+      "tracking": [
+        {
+          "url": "https://github.com/caddyserver/certmagic/pull/423",
+          "title": "Add ML-DSA support for PQC-enabled leaf certs",
+          "state": "merged",
+          "date": "2026-11-06"
+        },
+        {
+          "url": "https://github.com/mholt/acmez/pull/68",
+          "title": "acme: support certificate properties and optional alternate chains",
+          "state": "merged",
+          "date": "2026-12-21"
+        },
+        {
+          "url": "https://github.com/caddyserver/certmagic/pull/444",
+          "title": "Test Magnolia MTC presentation and deferred alternates offline",
+          "state": "open",
+          "date": "2026-12-21"
+        },
+        {
+          "url": "https://github.com/caddyserver/certmagic/issues/433",
+          "title": "Switch default key generation algorithm to P-384/RSA/ML-DSA/ML-KEM",
+          "state": "closed",
+          "date": "2026-12-03"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "posh-acme",
+      "kind": "client",
+      "name": "Posh-ACME",
+      "repo": "https://github.com/rmbolger/Posh-ACME",
+      "latest_release": {
+        "version": "v4.37.1",
+        "date": "2026-12-19"
+      },
+      "summary": "Version 4.37.0 (11 December 2026) accepts ml-dsa-44, ml-dsa-65 and ml-dsa-87 as key lengths for accounts and certificates. We found no public report about an MTC order.",
+      "mtc_status_summary": "Version 4.37.0 (11 December 2026) accepts ml-dsa-44, ml-dsa-65 and ml-dsa-87 as key lengths for accounts and certificates. We found no public report about an MTC order.",
+      "tracking": [
+        {
+          "url": "https://github.com/rmbolger/Posh-ACME/pull/726",
+          "title": "ML-DSA + Upgrade and move BouncyCastle into an ALC",
+          "state": "merged",
+          "date": "2026-12-07"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/re-ml-dsa-acme-account-keys/254619/1",
+          "title": "Let's Encrypt forum, ML-DSA account keys, post 1",
+          "date": "2026-12-11",
+          "summary": "The author ran the full certificate flow on staging with an ML-DSA-44 account key."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "dehydrated",
+      "kind": "client",
+      "name": "dehydrated",
+      "repo": "https://github.com/dehydrated-io/dehydrated",
+      "latest_release": {
+        "version": "v0.7.2",
+        "date": "2025-05-17"
+      },
+      "summary": "We found no MTC or ML-DSA work in its issues or recent commits. The last commit we saw is from 30 April 2026.",
+      "mtc_status_summary": "We found no MTC or ML-DSA work in its issues or recent commits. The last commit we saw is from 30 April 2026.",
+      "tracking": [],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "uacme",
+      "kind": "client",
+      "name": "uacme",
+      "repo": "https://github.com/ndilieto/uacme",
+      "latest_release": {
+        "version": "v1.8.1",
+        "date": "2026-04-05"
+      },
+      "summary": "ML-DSA key support was committed on 15 December 2026, after the latest tag (v1.8.1). We found no public report about an MTC order.",
+      "mtc_status_summary": "ML-DSA key support was committed on 15 December 2026, after the latest tag (v1.8.1). We found no public report about an MTC order.",
+      "tracking": [
+        {
+          "url": "https://github.com/ndilieto/uacme/commit/1876c4a6",
+          "title": "Add ML-DSA key support",
+          "state": "commit",
+          "date": "2026-12-15"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/re-ml-dsa-acme-account-keys/254619/9",
+          "title": "Let's Encrypt forum, ML-DSA account keys, post 9",
+          "date": "2026-12-15",
+          "summary": "The author reports that ML-DSA account keys work, and that an ML-DSA certificate request was refused with \"ML-DSA keys not supported\". This was the day before staging opened the MTC profile."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "getssl",
+      "kind": "client",
+      "name": "getssl",
+      "repo": "https://github.com/srvrco/getssl",
+      "latest_release": {
+        "version": "v2.53",
+        "date": "2026-12-18"
+      },
+      "summary": "A pull request for ML-DSA-44 certificate and account keys has been open since 18 December 2026. It is not in a release.",
+      "mtc_status_summary": "A pull request for ML-DSA-44 certificate and account keys has been open since 18 December 2026. It is not in a release.",
+      "tracking": [
+        {
+          "url": "https://github.com/srvrco/getssl/pull/936",
+          "title": "Feat: add support for ML-DSA-44 Certificates and Account keys",
+          "state": "open",
+          "date": "2026-12-18"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "acme-client-js",
+      "kind": "client",
+      "name": "acme-client (Node.js)",
+      "repo": "https://github.com/publishlab/node-acme-client",
+      "latest_release": {
+        "version": "5.4.0",
+        "date": "2024-07-16"
+      },
+      "summary": "We found no MTC or ML-DSA work in its issues. The latest npm release and the last repository push are from July 2024.",
+      "mtc_status_summary": "We found no MTC or ML-DSA work in its issues. The latest npm release and the last repository push are from July 2024.",
+      "tracking": [],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "cert-manager",
+      "kind": "client",
+      "name": "cert-manager",
+      "repo": "https://github.com/cert-manager/cert-manager",
+      "latest_release": {
+        "version": "v1.22.0",
+        "date": "2026-12-17"
+      },
+      "summary": "Not supported yet for ACME: an issue tracks MTCs and a collaborator offered to take it. v1.22.0 adds ML-DSA private keys as an alpha feature, only for the SelfSigned and CA issuers.",
+      "mtc_status_summary": "Not supported yet for ACME: an issue tracks MTCs and a collaborator offered to take it. v1.22.0 adds ML-DSA private keys as an alpha feature, only for the SelfSigned and CA issuers.",
+      "tracking": [
+        {
+          "url": "https://github.com/cert-manager/cert-manager/issues/9675",
+          "title": "Track Merkle Tree Certificates (MTC) for post-quantum ACME issuance",
+          "state": "open",
+          "date": "2026-12-03"
+        },
+        {
+          "url": "https://github.com/cert-manager/cert-manager/pull/9469",
+          "title": "Add ML-DSA private key support",
+          "state": "merged",
+          "date": "2026-10-13"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "simple-acme",
+      "kind": "client",
+      "name": "simple-acme",
+      "repo": "https://github.com/simple-acme/simple-acme",
+      "latest_release": {
+        "version": "v2.4.1",
+        "date": "2026-10-06"
+      },
+      "summary": "Requested on 3 December 2026; the maintainer calls it a high priority. He notes that certificate profiles already work and that use on older Windows servers may be limited by the Windows TLS stack.",
+      "mtc_status_summary": "Requested on 3 December 2026; the maintainer calls it a high priority. He notes that certificate profiles already work and that use on older Windows servers may be limited by the Windows TLS stack.",
+      "tracking": [
+        {
+          "url": "https://github.com/simple-acme/simple-acme/issues/853",
+          "title": "Support Merkle Tree Certificates",
+          "state": "open",
+          "date": "2026-12-03"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "win-acme",
+      "kind": "client",
+      "name": "win-acme",
+      "repo": "https://github.com/win-acme/win-acme",
+      "latest_release": {
+        "version": "v2.4.1",
+        "date": "2026-11-10"
+      },
+      "summary": "We found no MTC or ML-DSA thread in its issue tracker.",
+      "mtc_status_summary": "We found no MTC or ML-DSA thread in its issue tracker.",
+      "tracking": [],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "certify-the-web",
+      "kind": "client",
+      "name": "Certify The Web",
+      "repo": "https://github.com/webprofusion/certify",
+      "latest_release": {
+        "version": "7.5.4",
+        "date": "2026-12-21"
+      },
+      "summary": "The developer reports that its products complete an MTC order on Let's Encrypt staging. He adds that Windows cannot build the chain today, so services that use the Windows TLS stack (such as IIS) cannot use the certificate.",
+      "mtc_status_summary": "The developer reports that its products complete an MTC order on Let's Encrypt staging. He adds that Windows cannot build the chain today, so services that use the Windows TLS stack (such as IIS) cannot use the certificate.",
+      "tracking": [],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/10",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 10",
+          "date": "2026-12-17",
+          "summary": "The order completes on staging, but Windows does not support MTCs, so chain building fails."
+        },
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/15",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 15",
+          "date": "2026-12-21",
+          "summary": "IIS cannot present two certificate types for one site, so a fallback certificate is not possible there."
+        },
+        {
+          "url": "https://community.letsencrypt.org/t/re-ml-dsa-acme-account-keys/254619/2",
+          "title": "Let's Encrypt forum, ML-DSA account keys, post 2",
+          "date": "2026-12-11",
+          "summary": "ML-DSA account and certificate keys work in an unreleased build, tested with Pebble and staging."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    }
+  ],
+  "servers": [
+    {
+      "id": "nginx",
+      "kind": "server",
+      "name": "nginx",
+      "repo": "https://github.com/nginx/nginx",
+      "latest_release": {
+        "version": "1.31.11 (mainline), 1.30.9 (stable)",
+        "date": "2026-12-09"
+      },
+      "summary": "nginx loads certificates through its TLS library, so the OpenSSL version matters. The start failure \"ca md too weak\" was reported with OpenSSL 3.5.5. OpenSSL removed that check in 3.5.8, 3.6.4 and 4.0.2 (25 August 2026). The nginx-acme module's maintainer reports that nginx can load and serve a standalone MTC.",
+      "mtc_status_summary": "nginx loads certificates through its TLS library, so the OpenSSL version matters. The start failure \"ca md too weak\" was reported with OpenSSL 3.5.5. OpenSSL removed that check in 3.5.8, 3.6.4 and 4.0.2 (25 August 2026). The nginx-acme module's maintainer reports that nginx can load and serve a standalone MTC.",
+      "tracking": [
+        {
+          "url": "https://github.com/openssl/openssl/issues/31195",
+          "title": "Server-side OpenSSL rejects leaf certificates with unknown signature algorithms",
+          "state": "closed",
+          "date": "2026-05-15"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/31271",
+          "title": "Don't attempt to check the security level on what signed our own cert…",
+          "state": "closed; OpenSSL merges outside GitHub",
+          "date": "2026-05-22"
+        },
+        {
+          "url": "https://github.com/nginx/nginx-acme/issues/248",
+          "title": "Add support for MTCs (Merkle Tree Certificates)",
+          "state": "open",
+          "date": "2026-12-16"
+        },
+        {
+          "url": "https://github.com/nginx/nginx-acme/pull/249",
+          "title": "Support ML-DSA certificate and account keys",
+          "state": "merged",
+          "date": "2026-12-16"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/13",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 13",
+          "date": "2026-12-17",
+          "summary": "nginx 1.28.3 with OpenSSL 3.5.5 on Ubuntu 26.04.1 does not start: \"ca md too weak\". It starts after ssl_ciphers DEFAULT:@SECLEVEL=0."
+        },
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/11",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 11",
+          "date": "2026-12-17",
+          "summary": "An nginx test server with only an MTC has nothing to offer to a client that does not accept it, here the CA's own validator."
+        },
+        {
+          "url": "https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759/1",
+          "title": "Let's Encrypt forum, MTC staging announcement, post 1",
+          "date": "2026-12-16",
+          "summary": "Known limitation: renewal with HTTP-01 may fail if the web server uses OpenSSL."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "apache",
+      "kind": "server",
+      "name": "Apache HTTP Server",
+      "repo": "https://github.com/apache/httpd",
+      "latest_release": {
+        "version": "2.4.72",
+        "date": "2026-12-09"
+      },
+      "summary": "We found no MTC work in the project itself. An OpenSSL developer keeps a proof-of-concept branch that uses OpenSSL's MTC branch. Like nginx, mod_ssl depends on the OpenSSL version for the \"ca md too weak\" check.",
+      "mtc_status_summary": "We found no MTC work in the project itself. An OpenSSL developer keeps a proof-of-concept branch that uses OpenSSL's MTC branch. Like nginx, mod_ssl depends on the OpenSSL version for the \"ca md too weak\" check.",
+      "tracking": [
+        {
+          "url": "https://github.com/openssl/openssl/issues/31195",
+          "title": "Server-side OpenSSL rejects leaf certificates with unknown signature algorithms",
+          "state": "closed",
+          "date": "2026-05-15"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/31271",
+          "title": "Don't attempt to check the security level on what signed our own cert…",
+          "state": "closed; OpenSSL merges outside GitHub",
+          "date": "2026-05-22"
+        },
+        {
+          "url": "https://github.com/tlswg/tls-trust-anchor-ids/blob/main/certificate-agility.md",
+          "title": "Certificate Agility for HTTP Servers (links the proof-of-concept branches)",
+          "state": "read",
+          "date": "2026-12-22"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "haproxy",
+      "kind": "server",
+      "name": "HAProxy",
+      "repo": "https://github.com/haproxy/haproxy",
+      "latest_release": {
+        "version": "3.5.1",
+        "date": "2026-12-17"
+      },
+      "summary": "We found no MTC thread in its GitHub issues. An OpenSSL developer keeps a proof-of-concept branch that uses OpenSSL's MTC branch.",
+      "mtc_status_summary": "We found no MTC thread in its GitHub issues. An OpenSSL developer keeps a proof-of-concept branch that uses OpenSSL's MTC branch.",
+      "tracking": [
+        {
+          "url": "https://github.com/openssl/openssl/issues/31195",
+          "title": "Server-side OpenSSL rejects leaf certificates with unknown signature algorithms",
+          "state": "closed",
+          "date": "2026-05-15"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/31271",
+          "title": "Don't attempt to check the security level on what signed our own cert…",
+          "state": "closed; OpenSSL merges outside GitHub",
+          "date": "2026-05-22"
+        },
+        {
+          "url": "https://github.com/tlswg/tls-trust-anchor-ids/blob/main/certificate-agility.md",
+          "title": "Certificate Agility for HTTP Servers (links the proof-of-concept branches)",
+          "state": "read",
+          "date": "2026-12-22"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "caddy",
+      "kind": "server",
+      "name": "Caddy",
+      "repo": "https://github.com/caddyserver/caddy",
+      "latest_release": {
+        "version": "v2.11.9",
+        "date": "2026-11-05"
+      },
+      "summary": "Caddy uses Go's TLS library, not OpenSSL. An open CertMagic pull request adds offline tests that present standalone and landmark-relative MTCs from the Magnolia test issuer.",
+      "mtc_status_summary": "Caddy uses Go's TLS library, not OpenSSL. An open CertMagic pull request adds offline tests that present standalone and landmark-relative MTCs from the Magnolia test issuer.",
+      "tracking": [
+        {
+          "url": "https://github.com/caddyserver/certmagic/pull/444",
+          "title": "Test Magnolia MTC presentation and deferred alternates offline",
+          "state": "open",
+          "date": "2026-12-21"
+        },
+        {
+          "url": "https://github.com/caddyserver/certmagic/pull/423",
+          "title": "Add ML-DSA support for PQC-enabled leaf certs",
+          "state": "merged",
+          "date": "2026-11-06"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "nodejs",
+      "kind": "server",
+      "name": "Node.js (https server)",
+      "repo": "https://github.com/nodejs/node",
+      "latest_release": {
+        "version": "v26.15.1 (current), v24.24.0 (LTS)",
+        "date": "2026-12-17"
+      },
+      "summary": "We found no MTC thread in its issue tracker.",
+      "mtc_status_summary": "We found no MTC thread in its issue tracker.",
+      "tracking": [],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "openssl-distro",
+      "kind": "server",
+      "name": "OpenSSL s_server (Ubuntu 26.04 package)",
+      "repo": "https://github.com/openssl/openssl",
+      "latest_release": {
+        "version": "4.1.1 (newest), 3.5.10 (3.5 series)",
+        "date": "2026-12-01"
+      },
+      "summary": "Ubuntu 26.04 packages OpenSSL 3.5.5, which refuses to load a certificate signed with an algorithm it does not know (\"ca md too weak\"). OpenSSL removed that check for a server's own certificate in 3.5.8, 3.6.4 and 4.0.2.",
+      "mtc_status_summary": "Ubuntu 26.04 packages OpenSSL 3.5.5, which refuses to load a certificate signed with an algorithm it does not know (\"ca md too weak\"). OpenSSL removed that check for a server's own certificate in 3.5.8, 3.6.4 and 4.0.2.",
+      "tracking": [
+        {
+          "url": "https://github.com/openssl/openssl/issues/31195",
+          "title": "Server-side OpenSSL rejects leaf certificates with unknown signature algorithms",
+          "state": "closed",
+          "date": "2026-05-15"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/31271",
+          "title": "Don't attempt to check the security level on what signed our own cert…",
+          "state": "closed; OpenSSL merges outside GitHub",
+          "date": "2026-05-22"
+        },
+        {
+          "url": "https://launchpad.net/ubuntu/+source/openssl",
+          "title": "OpenSSL package versions in Ubuntu",
+          "state": "read",
+          "date": "2026-12-22"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/13",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 13",
+          "date": "2026-12-17",
+          "summary": "The nginx start failure happened with OpenSSL 3.5.5."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "openssl-mtcbranch",
+      "kind": "server",
+      "name": "OpenSSL s_server (MTC feature branch)",
+      "repo": "https://github.com/openssl/openssl/tree/feature/merkle-tree-certificates",
+      "latest_release": {
+        "version": null,
+        "date": null
+      },
+      "summary": "Development branch, not a release. MTC and trust anchor ID code was merged into it on 25 November 2026 and it is still changing.",
+      "mtc_status_summary": "Development branch, not a release. MTC and trust anchor ID code was merged into it on 25 November 2026 and it is still changing.",
+      "tracking": [
+        {
+          "url": "https://github.com/openssl/openssl/pull/33014",
+          "title": "Add Merkle Tree Certificates and TLS Trust Anchor Identifiers (Feature Branch)",
+          "state": "closed; OpenSSL merges outside GitHub",
+          "date": "2026-09-27"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/issues/34157",
+          "title": "Align PEM parsing in feature/merkle-tree-certificates to latest TAI draft (draft 8)",
+          "state": "open",
+          "date": "2026-12-02"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/34171",
+          "title": "Refer to draft-ietf-plants-merkle-tree-certs-09",
+          "state": "closed; OpenSSL merges outside GitHub",
+          "date": "2026-12-02"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    }
+  ],
+  "verifiers": [
+    {
+      "id": "openssl-distro",
+      "kind": "verifier",
+      "name": "OpenSSL (Ubuntu 26.04 package)",
+      "repo": "https://github.com/openssl/openssl",
+      "latest_release": {
+        "version": "4.1.1 (newest), 3.5.10 (3.5 series)",
+        "date": "2026-12-01"
+      },
+      "summary": "MTC verification exists only in OpenSSL's feature branch, not in a release.",
+      "mtc_status_summary": "MTC verification exists only in OpenSSL's feature branch, not in a release.",
+      "tracking": [
+        {
+          "url": "https://github.com/openssl/openssl/pull/33014",
+          "title": "Add Merkle Tree Certificates and TLS Trust Anchor Identifiers (Feature Branch)",
+          "state": "closed; OpenSSL merges outside GitHub",
+          "date": "2026-09-27"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "openssl-mtcbranch",
+      "kind": "verifier",
+      "name": "OpenSSL MTC feature branch",
+      "repo": "https://github.com/openssl/openssl/tree/feature/merkle-tree-certificates",
+      "latest_release": {
+        "version": null,
+        "date": null
+      },
+      "summary": "Development branch, not a release. It verifies MTCs and implements trust anchor IDs. The first code (November 2026) followed draft -07; later work refers to draft -09.",
+      "mtc_status_summary": "Development branch, not a release. It verifies MTCs and implements trust anchor IDs. The first code (November 2026) followed draft -07; later work refers to draft -09.",
+      "tracking": [
+        {
+          "url": "https://github.com/openssl/openssl/pull/33014",
+          "title": "Add Merkle Tree Certificates and TLS Trust Anchor Identifiers (Feature Branch)",
+          "state": "closed; OpenSSL merges outside GitHub",
+          "date": "2026-09-27"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/34171",
+          "title": "Refer to draft-ietf-plants-merkle-tree-certs-09",
+          "state": "closed; OpenSSL merges outside GitHub",
+          "date": "2026-12-02"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/issues/34157",
+          "title": "Align PEM parsing in feature/merkle-tree-certificates to latest TAI draft (draft 8)",
+          "state": "open",
+          "date": "2026-12-02"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/34443",
+          "title": "Require key usage and basic constraints on an MTC CA certificate",
+          "state": "open",
+          "date": "2026-12-14"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/5",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 5",
+          "date": "2026-12-16",
+          "summary": "A user verified a staging MTC with this branch, first with the CA key only, then with the mirror's cosignature too."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "boringssl",
+      "kind": "verifier",
+      "name": "BoringSSL",
+      "repo": "https://github.com/google/boringssl",
+      "latest_release": {
+        "version": "0.20261208.0",
+        "date": "2026-12-08"
+      },
+      "summary": "Its certificate verifier handles standalone and landmark-relative MTCs. It moved to draft -07 on 15 October 2026, and on 24 November it began to treat MTC CA certificates as ordinary trust anchors.",
+      "mtc_status_summary": "Its certificate verifier handles standalone and landmark-relative MTCs. It moved to draft -07 on 15 October 2026, and on 24 November it began to treat MTC CA certificates as ordinary trust anchors.",
+      "tracking": [
+        {
+          "url": "https://github.com/google/boringssl/commit/e52f12bc",
+          "title": "crypto/x509 MTC: Update to draft -07",
+          "state": "commit",
+          "date": "2026-10-15"
+        },
+        {
+          "url": "https://github.com/google/boringssl/commit/2e33b24c",
+          "title": "pki: Treat MTC CA certificates as ordinary trust anchors",
+          "state": "commit",
+          "date": "2026-11-24"
+        },
+        {
+          "url": "https://github.com/google/boringssl/commit/670c33cb",
+          "title": "pki: Validate subtree bounds in VerifyMerkleSubtreeConsistencyProof",
+          "state": "commit",
+          "date": "2026-12-08"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "gnutls",
+      "kind": "verifier",
+      "name": "GnuTLS",
+      "repo": "https://gitlab.com/gnutls/gnutls",
+      "latest_release": {
+        "version": "3.8.14",
+        "date": "2026-11-18"
+      },
+      "summary": "We found no MTC issue or merge request. ML-DSA work is active.",
+      "mtc_status_summary": "We found no MTC issue or merge request. ML-DSA work is active.",
+      "tracking": [
+        {
+          "url": "https://gitlab.com/gnutls/gnutls/-/merge_requests/2191",
+          "title": "Add FIPS 140-3 self-tests for ML-KEM and ML-DSA",
+          "state": "merged",
+          "date": "2026-11-25"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "go",
+      "kind": "verifier",
+      "name": "Go crypto/tls",
+      "repo": "https://github.com/golang/go",
+      "latest_release": {
+        "version": "1.27.5",
+        "date": "2026-12-08"
+      },
+      "summary": "We found no MTC proposal in the Go tracker. Separately, a known issue makes TLS handshakes fail before any verification when an OpenSSL server has only a certificate signed with ML-DSA or an MTC: Go 1.27 omits ML-DSA from signature_algorithms_cert. A 1.27 backport is requested.",
+      "mtc_status_summary": "We found no MTC proposal in the Go tracker. Separately, a known issue makes TLS handshakes fail before any verification when an OpenSSL server has only a certificate signed with ML-DSA or an MTC: Go 1.27 omits ML-DSA from signature_algorithms_cert. A 1.27 backport is requested.",
+      "tracking": [
+        {
+          "url": "https://github.com/golang/go/issues/84037",
+          "title": "crypto/tls: omitting ML-DSA from signature_algorithms_cert breaks ML-DSA chains in OpenSSL",
+          "state": "open",
+          "date": "2026-12-13"
+        },
+        {
+          "url": "https://github.com/golang/go/issues/84060",
+          "title": "crypto/tls: omitting ML-DSA from signature_algorithms_cert breaks ML-DSA chains in OpenSSL [1.27 backport]",
+          "state": "open",
+          "date": "2026-12-14"
+        },
+        {
+          "url": "https://github.com/golang/go/issues/83732",
+          "title": "crypto/x509: ParsePKCS8PrivateKey cannot parse ML-DSA keys created by OpenSSL",
+          "state": "open",
+          "date": "2026-12-05"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/9",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 9",
+          "date": "2026-12-17",
+          "summary": "Let's Encrypt staff link the failed HTTP-01 validation to this Go issue."
+        },
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/11",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 11",
+          "date": "2026-12-17",
+          "summary": "A user confirms it from the validator's TLS hello message."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "curl",
+      "kind": "verifier",
+      "name": "curl",
+      "repo": "https://github.com/curl/curl",
+      "latest_release": {
+        "version": "8.24.0",
+        "date": "2026-12-09"
+      },
+      "summary": "We found no MTC thread in its issue tracker. curl leaves certificate checks to the TLS library it is built with.",
+      "mtc_status_summary": "We found no MTC thread in its issue tracker. curl leaves certificate checks to the TLS library it is built with.",
+      "tracking": [],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "python",
+      "kind": "verifier",
+      "name": "Python ssl module",
+      "repo": "https://github.com/python/cpython",
+      "latest_release": {
+        "version": "3.15.3",
+        "date": "2026-12-08"
+      },
+      "summary": "We found no MTC thread in its issue tracker. The ssl module leaves certificate checks to OpenSSL.",
+      "mtc_status_summary": "We found no MTC thread in its issue tracker. The ssl module leaves certificate checks to OpenSSL.",
+      "tracking": [
+        {
+          "url": "https://github.com/python/cpython/pull/138269",
+          "title": "gh-138252: Add support in SSL module for getting and setting TLS signature algorithms",
+          "state": "merged",
+          "date": "2025-08-30"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "nodejs",
+      "kind": "verifier",
+      "name": "Node.js (tls client)",
+      "repo": "https://github.com/nodejs/node",
+      "latest_release": {
+        "version": "v26.15.1 (current), v24.24.0 (LTS)",
+        "date": "2026-12-17"
+      },
+      "summary": "We found no MTC thread in its issue tracker.",
+      "mtc_status_summary": "We found no MTC thread in its issue tracker.",
+      "tracking": [],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "rustls",
+      "kind": "verifier",
+      "name": "rustls",
+      "repo": "https://github.com/rustls/rustls",
+      "latest_release": {
+        "version": "0.23.49",
+        "date": "2026-12-11"
+      },
+      "summary": "Wanted but not started: the maintainers say they will support MTCs, are waiting on a funding proposal, and prefer to write it themselves. An outside pull request for the webpki library was declined on 3 December 2026.",
+      "mtc_status_summary": "Wanted but not started: the maintainers say they will support MTCs, are waiting on a funding proposal, and prefer to write it themselves. An outside pull request for the webpki library was declined on 3 December 2026.",
+      "tracking": [
+        {
+          "url": "https://github.com/rustls/rustls/issues/3079",
+          "title": "Merkle Tree Certificates support",
+          "state": "open",
+          "date": "2026-06-03"
+        },
+        {
+          "url": "https://github.com/rustls/webpki/pull/547",
+          "title": "Add Merkle Tree Certificate verification",
+          "state": "closed",
+          "date": "2026-10-21"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "chrome",
+      "kind": "verifier",
+      "name": "Google Chrome",
+      "repo": "https://chromium.googlesource.com/chromium/src",
+      "latest_release": {
+        "version": "160.0.8195.45 (stable, macOS)",
+        "date": "2026-12-16"
+      },
+      "summary": "Only Chrome Canary (152 and later) can test MTCs, with the flags verify-mtcs and test-root-store. It trusts Google's list of test issuers; the page describes no way to add your own. Let's Encrypt's staging issuers were added in December 2026, for testing only.",
+      "mtc_status_summary": "Only Chrome Canary (152 and later) can test MTCs, with the flags verify-mtcs and test-root-store. It trusts Google's list of test issuers; the page describes no way to add your own. Let's Encrypt's staging issuers were added in December 2026, for testing only.",
+      "tracking": [
+        {
+          "url": "https://googlechrome.github.io/chromerootprogram/cqrp/testing/",
+          "title": "Chrome Quantum-resistant Root Program: testing",
+          "state": "read",
+          "date": "2026-12-22"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759/2",
+          "title": "Let's Encrypt forum, MTC staging announcement, post 2",
+          "date": "2026-12-18",
+          "summary": "The staging issuers are now in Chrome's testing store, for Canary only; they will never be trusted in mainline Chrome."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    }
+  ],
+  "cas": [
+    {
+      "id": "boulder",
+      "kind": "ca",
+      "name": "Boulder (Let's Encrypt's CA software)",
+      "repo": "https://github.com/letsencrypt/boulder",
+      "latest_release": {
+        "version": "v0.20261214.0",
+        "date": "2026-12-15"
+      },
+      "summary": "Runs Let's Encrypt's MTC staging since 16 December 2026 (profile mtcshortlived, ML-DSA-44 keys only). Not done yet: landmark-relative certificates, revocation and renewal information (ARI) for MTCs. Let's Encrypt aims at general availability in early February 2027.",
+      "mtc_status_summary": "Runs Let's Encrypt's MTC staging since 16 December 2026 (profile mtcshortlived, ML-DSA-44 keys only). Not done yet: landmark-relative certificates, revocation and renewal information (ARI) for MTCs. Let's Encrypt aims at general availability in early February 2027.",
+      "tracking": [
+        {
+          "url": "https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759/1",
+          "title": "Merkle Tree Certificates in Staging (Let's Encrypt)",
+          "state": "announcement",
+          "date": "2026-12-16"
+        },
+        {
+          "url": "https://github.com/letsencrypt/boulder/issues/9167",
+          "title": "Umbrella bug for supporting the MTC landmark optimization",
+          "state": "open",
+          "date": "2026-11-10"
+        },
+        {
+          "url": "https://github.com/letsencrypt/boulder/pull/9215",
+          "title": "WFE/RA: Add support for exposing landmark-relative MTCs",
+          "state": "open",
+          "date": "2026-12-05"
+        },
+        {
+          "url": "https://github.com/letsencrypt/boulder/issues/9226",
+          "title": "WFE: Support ARI for MTCs",
+          "state": "open",
+          "date": "2026-12-08"
+        },
+        {
+          "url": "https://github.com/letsencrypt/boulder/issues/9200",
+          "title": "support revocation of MTCs",
+          "state": "open",
+          "date": "2026-11-30"
+        },
+        {
+          "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms",
+          "title": "Cryptographic Algorithm Plans and Recommendations (Let's Encrypt)",
+          "state": "document",
+          "date": "2026-12-03"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759/1",
+          "title": "Let's Encrypt forum, MTC staging announcement, post 1",
+          "date": "2026-12-16",
+          "summary": "The announcement lists the known limitations."
+        },
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/17",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 17",
+          "date": "2026-12-22",
+          "summary": "Staff: production MTCs come first; a longer authorization reuse period for testers is very unlikely."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "cactus",
+      "kind": "ca",
+      "name": "cactus",
+      "repo": "https://github.com/mcpherrinm/cactus",
+      "latest_release": {
+        "version": null,
+        "date": null
+      },
+      "summary": "A development MTC CA by a Let's Encrypt engineer, without releases. Last commit on the main branch: 28 October 2026.",
+      "mtc_status_summary": "A development MTC CA by a Let's Encrypt engineer, without releases. Last commit on the main branch: 28 October 2026.",
+      "tracking": [
+        {
+          "url": "https://github.com/mcpherrinm/cactus/commit/e07fde7",
+          "title": "docker: pin Sunlight to the v0.10.2 release",
+          "state": "commit",
+          "date": "2026-10-28"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "pebble",
+      "kind": "ca",
+      "name": "Pebble",
+      "repo": "https://github.com/letsencrypt/pebble",
+      "latest_release": {
+        "version": "v2.10.3",
+        "date": "2026-11-11"
+      },
+      "summary": "No MTCs yet. Let's Encrypt staff want to add them but give no timeline. Pebble accepts ML-DSA account keys and can use ML-DSA for its CA and end-entity keys.",
+      "mtc_status_summary": "No MTCs yet. Let's Encrypt staff want to add them but give no timeline. Pebble accepts ML-DSA account keys and can use ML-DSA for its CA and end-entity keys.",
+      "tracking": [
+        {
+          "url": "https://github.com/letsencrypt/pebble/pull/565",
+          "title": "Allow ML-DSA roots and end-entities",
+          "state": "merged",
+          "date": "2026-10-12"
+        },
+        {
+          "url": "https://github.com/letsencrypt/pebble/pull/570",
+          "title": "Allow ML-DSA account keys",
+          "state": "merged",
+          "date": "2026-11-03"
+        }
+      ],
+      "le_thread_reports": [
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/16",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 16",
+          "date": "2026-12-22",
+          "summary": "A client developer asks for MTC support in Pebble."
+        },
+        {
+          "url": "https://community.letsencrypt.org/t/feedback-merkle-tree-certificates-in-staging/254760/17",
+          "title": "Let's Encrypt forum, MTC staging feedback, post 17",
+          "date": "2026-12-22",
+          "summary": "Staff: wanted, but no timeline."
+        }
+      ],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    },
+    {
+      "id": "step-ca",
+      "kind": "ca",
+      "name": "step-ca (smallstep)",
+      "repo": "https://github.com/smallstep/certificates",
+      "latest_release": {
+        "version": "v0.31.0",
+        "date": "2026-12-16"
+      },
+      "summary": "We found no MTC thread in its issue tracker. v0.31.0 adds ML-DSA keys and ML-DSA ACME account keys.",
+      "mtc_status_summary": "We found no MTC thread in its issue tracker. v0.31.0 adds ML-DSA keys and ML-DSA ACME account keys.",
+      "tracking": [
+        {
+          "url": "https://github.com/smallstep/certificates/issues/2717",
+          "title": "Post-Quantum Cryptography: ML-DSA certificate issuance and key generation (Go 1.27 crypto/mldsa now accepted)",
+          "state": "open",
+          "date": "2026-06-21"
+        },
+        {
+          "url": "https://github.com/smallstep/certificates/pull/2785",
+          "title": "Add support for ML-DSA keys",
+          "state": "merged",
+          "date": "2026-09-03"
+        },
+        {
+          "url": "https://github.com/smallstep/certificates/pull/2882",
+          "title": "Accept ML-DSA account keys in ACME requests",
+          "state": "merged",
+          "date": "2026-12-12"
+        }
+      ],
+      "le_thread_reports": [],
+      "sources_checked_at": "2026-12-22T09:37:06Z"
+    }
+  ],
+  "links_refreshed_at": "2026-12-22T09:37:25Z"
+}
