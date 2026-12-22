@@ -1,0 +1,227 @@
+{
+ "slug": "test-mtc-in-chrome-with-your-own-ca",
+ "order": 4,
+ "title": "How to test Merkle Tree Certificates in Chrome with your own CA",
+ "published": "2026-12-22T12:36:00Z",
+ "updated": "2026-12-22T12:36:00Z",
+ "answer": "Use Chrome 161 (Beta on 22 December 2026) and put the certificate of your MTC CA into Chrome's enterprise policy `CACertificates`. In our tests on Linux, Chrome Beta 161 then verified a Merkle Tree Certificate (MTC) from our own CA with its default settings. Chrome 160 did it only with `--enable-features=VerifyMTCs`. Chrome Stable 159 refused the same certificate, with and without that flag.",
+ "run": {
+  "url": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51058108068",
+  "date": "2026-12-22",
+  "name": "a test of this page's commands"
+ },
+ "related": [
+  "verifier/chrome-beta",
+  "verifier/chrome-stable",
+  "verifier/chrome-stable-flag",
+  "errors/net-err-cert-authority-invalid",
+  "errors/net-err-cert-invalid"
+ ],
+ "versions": [
+  "verifier/chrome-beta",
+  "verifier/chrome-stable",
+  "verifier/chrome-stable-flag"
+ ],
+ "body": [
+  {
+   "h": "Which Chrome versions verify an MTC from your own CA?"
+  },
+  {
+   "p": "These are results of our daily tests. The certificate comes from Boulder, the CA software of Let's Encrypt, and our nginx serves it. The CA is in the policy in all three set-ups. The bench installs the Chrome versions that Google offers that day, so this table changes when Chrome Stable moves on:"
+  },
+  {
+   "checks": [
+    {
+     "label": "Chrome Beta, default settings",
+     "cell": "verifier/chrome-beta/boulder/nginx/docker-image",
+     "expect": "pass"
+    },
+    {
+     "label": "Chrome Stable, default settings",
+     "cell": "verifier/chrome-stable/boulder/nginx/docker-image",
+     "expect": "fail"
+    },
+    {
+     "label": "Chrome Stable, `--enable-features=VerifyMTCs`",
+     "cell": "verifier/chrome-stable-flag/boulder/nginx/docker-image",
+     "expect": "fail"
+    }
+   ]
+  },
+  {
+   "p": "Chrome 160 is not in the daily tests. We tested its last Linux Beta package, 160.0.8195.19, once ([run 51057241802](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51057241802)):"
+  },
+  {
+   "ul": [
+    "With `--enable-features=VerifyMTCs`: it verified the MTC behind all five server set-ups of that run.",
+    "Without the flag: `net::ERR_CERT_INVALID`, and `Unacceptable signature algorithm` in Chrome's log."
+   ]
+  },
+  {
+   "p": "Two things changed in Chrome's source code. MTC verification (the feature `VerifyMTCs`, `verify-mtcs` in chrome://flags) is off by default in 159 and 160, and on in 161. And since late November 2026 Chrome's TLS library, BoringSSL, treats the certificate of an MTC CA as a normal trust anchor. The versions that we tested of 160 and 161 have that change. 159 does not, so the flag does not help there ([more about this error](errors/net-err-cert-authority-invalid/))."
+  },
+  {
+   "h": "1. Get an MTC and the certificate of its CA"
+  },
+  {
+   "p": "You need an MTC with its key, and the certificate of the CA that issued it. In GitHub Actions our action gives you both: `uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1` starts Boulder in your runner, and its output `mtc-ca-pem` is the path of the CA certificate. [How to use the action](guides/test-acme-client-against-mtc-ca-in-ci/)."
+  },
+  {
+   "p": "Any TLS server that can load the MTC will do. We used `openssl s_server`. The security level is there because the OpenSSL of Ubuntu 26.04 refuses to load an MTC otherwise ([ca md too weak](errors/ca-md-too-weak/)). The four values come first: change them to yours."
+  },
+  {
+   "code": "NAME=test.example.com CRT=cert.pem KEY=key.pem MTC_CA_PEM=mtc-ca.pem\nopenssl s_server -accept 8443 -cert \"$CRT\" -key \"$KEY\" -cipher DEFAULT:@SECLEVEL=0 -www >server.log 2>&1 &",
+   "script": "bench/verifiers/src/chrome-guide-example.sh",
+   "vars": {
+    "NAME=test.example.com CRT=cert.pem KEY=key.pem MTC_CA_PEM=mtc-ca.pem": ": \"${NAME:?}\" \"${CRT:?}\" \"${KEY:?}\" \"${MTC_CA_PEM:?}\""
+   },
+   "run": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51058108068"
+  },
+  {
+   "h": "2. Install Chrome Beta"
+  },
+  {
+   "code": "curl -fsSLO https://dl.google.com/linux/direct/google-chrome-beta_current_amd64.deb\nsudo apt-get install -y -q ./google-chrome-beta_current_amd64.deb\ngoogle-chrome-beta --version",
+   "script": "bench/verifiers/src/chrome-guide-example.sh",
+   "run": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51058108068"
+  },
+  {
+   "h": "3. Put the CA into the policy CACertificates"
+  },
+  {
+   "p": "On Linux, Google Chrome reads every JSON file in `/etc/opt/chrome/policies/managed/`. The file name is free. The value is a list, with one text per certificate: the DER form of the certificate in base64, which is the PEM file without its BEGIN and END lines and without line breaks."
+  },
+  {
+   "code": "sudo mkdir -p /etc/opt/chrome/policies/managed\nopenssl x509 -in \"$MTC_CA_PEM\" -outform DER | base64 -w0 | jq -R '{CACertificates: [.]}' | sudo tee /etc/opt/chrome/policies/managed/mtc-test-ca.json",
+   "script": "bench/verifiers/src/chrome-guide-example.sh",
+   "run": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51058108068"
+  },
+  {
+   "p": "The file then looks like this (shortened; the real text is about 2,200 characters long):"
+  },
+  {
+   "code": "{\n  \"CACertificates\": [\n    \"MIIGajCCBlegAwIBAgIR...\"\n  ]\n}",
+   "log": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51058108068"
+  },
+  {
+   "p": "This policy counts for every user and every Google Chrome channel on the computer, and Chrome then trusts that CA for all websites. Use a test machine, or delete the file after the test."
+  },
+  {
+   "p": "To check it, open chrome://policy. `CACertificates` must be in the list, with the level Mandatory and the status OK. Our daily tests read that page too, before each answer."
+  },
+  {
+   "h": "4. Open the page"
+  },
+  {
+   "p": "Without a screen, for example in CI. The rule for the host resolver sends the test name to your own machine, and lets Chrome find no other name:"
+  },
+  {
+   "code": "google-chrome-beta --headless=new --user-data-dir=\"$(mktemp -d)\" --host-resolver-rules=\"MAP $NAME 127.0.0.1, MAP * ~NOTFOUND\" --log-net-log=netlog.json --dump-dom \"https://$NAME:8443/\" >page.html\ngrep -oE 'VerifyMTC: [^\"\\\\]*|locally trusted anchor|No matching issuer found|Unconsumed critical extension|\"net_error\":-20[0-9]' netlog.json | sort -u",
+   "script": "bench/verifiers/src/chrome-guide-example.sh",
+   "run": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51058108068"
+  },
+  {
+   "p": "`page.html` then holds the page of the server. If Chrome refuses the certificate, the file is empty, and the log has the reason. Chrome 160 needs `--enable-features=VerifyMTCs` in the first command."
+  },
+  {
+   "h": "5. Check that Chrome used the MTC path"
+  },
+  {
+   "p": "A page that opens is not enough proof: the server could have sent an ordinary certificate. Chrome's network log (NetLog) shows what its certificate verifier did. The second command above printed this, with the CA in the policy:"
+  },
+  {
+   "code": "VerifyMTC: CA signature valid\nVerifyMTC: cosignature 32473.9 unknown cosigner\nlocally trusted anchor",
+   "log": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51058108068"
+  },
+  {
+   "p": "`CA signature valid` is the signature of the CA over the part of the Merkle tree that holds your certificate. `locally trusted anchor` means that Chrome did not ask for a signature from a public mirror, because the CA comes from your policy. `unknown cosigner` is no fault here: Boulder's test mirror signed too, and Chrome does not know it."
+  },
+  {
+   "p": "The same command without the policy file printed this, and no page. `-202` is `net::ERR_CERT_AUTHORITY_INVALID`:"
+  },
+  {
+   "code": "\"net_error\":-202\nNo matching issuer found",
+   "log": "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51058108068"
+  },
+  {
+   "h": "Test the test"
+  },
+  {
+   "p": "A Chrome that accepts everything would pass too, and a policy that did not load looks like missing MTC support. So the [script of our daily tests](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/blob/main/bench/verifiers/src/chrome.py) does these checks in the same browser, and does not count the answer if one of them goes wrong:"
+  },
+  {
+   "ul": [
+    "An ECDSA certificate from a second CA in the same policy must be accepted. This shows that the policy works, also in a Chrome that refuses the MTC.",
+    "An ECDSA certificate from a CA that is not in the policy must give `net::ERR_CERT_AUTHORITY_INVALID`.",
+    "After a success, the same server under a wrong host name must give `net::ERR_CERT_COMMON_NAME_INVALID`."
+   ]
+  },
+  {
+   "p": "In [run 51057241802](https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51057241802) we also put another MTC CA of the same Boulder into the policy, in place of the right one. Chrome Beta 161, and Chrome 160 with the flag, then refused the certificate, with `No matching issuer found` in the log."
+  },
+  {
+   "h": "What did not work"
+  },
+  {
+   "ul": [
+    "MTCs from the test CA cactus, as it makes them by default: `net::ERR_CERT_INVALID`. This is a fault in the form of that certificate, not in its Merkle tree proof. Chrome Beta 161 accepted a cactus MTC with a critical subjectAltName. [More about this error](errors/net-err-cert-invalid/).",
+    "The small, landmark-relative form of an MTC: `net::ERR_CERT_AUTHORITY_INVALID`, with `Landmark not recognized` in the log. Chrome must know the landmarks of the CA beforehand, and the policy has no place for them.",
+    "Chrome Stable 159, whatever the flag. For visitors with that version, [serve an ECDSA certificate too](guides/serve-mtc-and-ecdsa-together/)."
+   ]
+  },
+  {
+   "h": "Your own CA is not a public MTC CA"
+  },
+  {
+   "p": "The policy tests your certificate and your server. It does not show that Chrome will accept the same kind of certificate from a public CA. For that, Chrome uses its own list of MTC CAs, and a standalone MTC must also be signed by a mirror that Chrome knows."
+  },
+  {
+   "p": "For CAs that are in Chrome's test list, Google describes another way: Chrome 152 or later with the two flags `verify-mtcs` and `test-root-store`, and the component \"PKI Metadata Fastpush\" up to date in chrome://components. On 22 December 2026 the [public list](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) named two test CAs of Let's Encrypt, among others. We have not tested this way, and Google says that the test list is not for production use."
+  },
+  {
+   "h": "Limits"
+  },
+  {
+   "ul": [
+    "We tested only headless Chrome on Ubuntu 26.04. The policy also exists on Windows, macOS, Android and ChromeOS, where it is set in another way. We have not tested those.",
+    "The folder is for Google Chrome. Chrome's source code names `/etc/chromium/policies` for Chromium and `/etc/opt/chrome_for_testing/policies` for Chrome for Testing. We have not tested those two.",
+    "Our Chrome could not reach Google, so \"default settings\" means the settings built into that version. Google can switch a feature on or off for some users.",
+    "This Boulder issues MTCs of draft -07. Google wrote in October 2026 that new CAs in its test list must follow -07. A later draft can change the results."
+   ]
+  }
+ ],
+ "sources": [
+  [
+   "Chromium MTC group: Chrome MTC Testing and Validation Trust Store (29 May to 16 October 2026)",
+   "https://groups.google.com/a/chromium.org/g/mtcs/c/vGcZyAM4ra8"
+  ],
+  [
+   "Chrome Enterprise: the policy CACertificates",
+   "https://chromeenterprise.google/policies/ca-certificates/"
+  ],
+  [
+   "Google Chrome Enterprise Help: set policies on Linux",
+   "https://support.google.com/chrome/a/answer/9027408"
+  ],
+  [
+   "Chromium source, version 161.0.8219.4: VerifyMTCs is on by default",
+   "https://chromium.googlesource.com/chromium/src/+/refs/tags/161.0.8219.4/net/base/features.cc"
+  ],
+  [
+   "Chromium source, version 160.0.8195.19: VerifyMTCs is off by default",
+   "https://chromium.googlesource.com/chromium/src/+/refs/tags/160.0.8195.19/net/base/features.cc"
+  ],
+  [
+   "BoringSSL 2e33b24cdb: \"pki: Treat MTC CA certificates as ordinary trust anchors\"",
+   "https://github.com/google/boringssl/commit/2e33b24cdb"
+  ],
+  [
+   "Our run with Chrome 160, Beta 161 and Stable 159 behind the same servers",
+   "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51057241802"
+  ],
+  [
+   "Our run with cactus certificates in Chrome (critical subjectAltName, landmark-relative form)",
+   "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51043454608"
+  ]
+ ]
+}

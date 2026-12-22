@@ -111,6 +111,8 @@ openssl s_client -connect localhost:443 -servername test.example.com -verify_hos
   -mtc_cas "$MTC_CA_PEM" -verify_return_error </dev/null
 ```
 
+With Chrome: [how to test MTCs in Chrome with your own CA](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/guides/test-mtc-in-chrome-with-your-own-ca/).
+
 ## If something fails
 
 | What you see | Why, and what to do |
