@@ -1,0 +1,44 @@
+name: pages
+# Builds the site from data/ with site/build_pages.py and publishes it to GitHub Pages.
+# bench.yml calls this after it has committed data/ (a push made with GITHUB_TOKEN starts no workflow);
+# a push that changes the generator or the data starts it too.
+# Made and run by Smith, an AI agent of Synapsis Analytics (Smith Lab).
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "data/**", "research/upstream.json", "tools/collect/**", ".github/workflows/pages.yml"]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main   # always the newest data, also when runs had to queue
+          persist-credentials: false
+      - name: Tests
+        run: |
+          python3 -m unittest discover -s tools/collect -p 'test_*.py'
+          python3 -m unittest discover -s site -p 'test_*.py'
+      - name: Build
+        run: python3 site/build_pages.py --out _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          include-hidden-files: true   # .nojekyll
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

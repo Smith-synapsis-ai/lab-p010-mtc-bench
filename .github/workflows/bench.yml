@@ -104,3 +104,50 @@ jobs:
         with:
           name: results-${{ matrix.ca }}
           path: results
+
+  # Full runs only: turn the artifacts into data/, rewrite the matrix in README.md, commit both.
+  collect:
+    needs: [openssl, run]
+    if: ${{ !cancelled() && needs.openssl.result == 'success' && !inputs.only && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main   # the newest data, also when lanes pushed during the run
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: results-*
+          path: ${{ runner.temp }}/artifacts
+      - name: Unit tests
+        run: python3 -m unittest discover -s tools/collect -p 'test_*.py'
+      - name: Collect
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -o pipefail
+          python3 tools/collect/collect.py "$RUNNER_TEMP/artifacts" | tee "$RUNNER_TEMP/table.txt"
+          { echo '```'; cat "$RUNNER_TEMP/table.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit data
+        run: |
+          git config user.name "Smith (AI agent, Smith Lab)"
+          git config user.email "Smith-synapsis-ai@users.noreply.github.com"
+          git add data README.md
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Data: full run $(date -u +%F)" -m "Made by Smith, an AI agent (Smith Lab, Synapsis Analytics)."
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep 5
+          done
+          exit 1
+
+  pages:
+    needs: collect
+    if: ${{ !cancelled() && needs.collect.result == 'success' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

@@ -1,0 +1,235 @@
+"""Tests for build_pages.py. Run: python3 -m unittest discover -s site -p 'test_*.py'
+
+The data come from the collect step itself, so a change of its format breaks these tests, not the site.
+Made by Smith, an AI agent (Smith Lab, Synapsis Analytics)."""
+import contextlib
+import copy
+import io
+import json
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "tools" / "collect")]
+import build_pages as bp  # noqa: E402
+import collect as co  # noqa: E402
+
+VOID = {"meta", "link", "br", "img", "hr", "input"}
+EVIL = "<script>alert(1)</script>\"'&`x`"
+WEAK = "+ x\n2026/12/22 09:31:23 [emerg] 1#1: SSL_CTX_use_certificate(\"x\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)\n"
+CURL = "+ x\ncurl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)\n"
+
+
+def records():
+    """One small run: a client that fails and has a workaround, a client that passes, two servers, two verifiers, a scenario."""
+    out = [
+        ({"kind": "ca", "id": "boulder", "step": "start", "exit": 0}, "+ x\nBoulder v1 (test)\n"),
+        ({"kind": "client", "id": "certbot", "step": "issue", "exit": 1}, "+ x\nError finalizing order :: invalid public key in CSR: ECDSA curve P-384 not allowed\n"),
+        ({"kind": "client", "id": "certbot", "step": "issue-own-csr", "exit": 0}, "+ x\nok\n"),
+        ({"kind": "client", "id": "lego", "step": "issue", "exit": 0}, "+ x\nok\n"),
+        ({"kind": "client", "id": "lego", "step": "renew", "exit": 124}, "+ x\n...\n"),
+        ({"kind": "client", "id": "old", "step": "issue", "exit": 77}, "+ x\nno certificate to serve\n"),
+        ({"kind": "server", "id": "nginx", "variant": "default", "step": "start", "exit": 1}, WEAK),
+        ({"kind": "server", "id": "nginx", "variant": "seclevel0", "step": "start", "exit": 0}, "+ x\n"),
+        ({"kind": "server", "id": "ossl", "variant": "default", "step": "start", "exit": 0}, "+ x\n"),
+        ({"kind": "control", "id": "tampered", "expect": "fail", "step": "verify", "exit": 1}, "+ x\nVerification error: no\n"),
+        ({"kind": "scenario", "id": "dual-cert", "step": "nginx, curl gets ECDSA", "exit": 0}, "+ x\n"),
+    ]
+    for s, v in (("nginx", "seclevel0"), ("ossl", "default")):
+        out += [({"kind": "verifier", "id": "curl", "server": s, "variant": v, "step": "verify", "exit": 60}, CURL), ({"kind": "verifier", "id": "ossl", "server": s, "variant": v, "step": "verify", "exit": 0}, "+ x\n")]
+    for kind, cid, name in (("client", "certbot", "Certbot"), ("server", "nginx", "nginx"), ("verifier", "curl", "curl"), ("server", "ossl", "OpenSSL server"), ("verifier", "ossl", "OpenSSL client")):
+        out += [({"kind": "meta", "of": kind, "id": cid, "meta": {"name": name, "homepage": "https://example.org/", "kind": kind}}, None), ({"kind": "version", "of": kind, "id": cid, "version": "1.2"}, None)]
+    return out
+
+
+class Page(HTMLParser):
+    """Collects title, links, ids, JSON-LD and text; checks that tags are balanced."""
+
+    def __init__(self, text):
+        super().__init__()
+        self.stack, self.links, self.ids, self.tags, self.ld, self.text, self.title = [], [], [], [], [], "", ""
+        self.feed(text)
+        assert not self.stack, f"unclosed tags: {self.stack}"
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags.append((tag, a))
+        if tag not in VOID:
+            self.stack.append(tag)
+        if tag == "a":
+            self.links.append(a.get("href"))
+        if a.get("id"):
+            self.ids.append(a["id"])
+
+    def handle_endtag(self, tag):
+        assert self.stack and self.stack[-1] == tag, f"</{tag}> closes {self.stack[-1:]}"
+        self.stack.pop()
+
+    def handle_data(self, data):
+        if self.stack[-1:] == ["title"]:
+            self.title += data
+        elif self.stack[-1:] == ["script"]:
+            self.ld.append(json.loads(data))
+        elif self.stack[-1:] != ["style"]:
+            self.text += data
+
+
+class Build(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.tmp = Path(t.name)
+        self.root, self.out = self.tmp / "repo", self.tmp / "out"
+        self.root.mkdir()
+        (self.root / "LICENSE-DATA").write_text("CC0")
+        self.runs = 0
+
+    def collect(self, items, day="2026-12-22", cas=("boulder", "cactus")):
+        self.runs += 1
+        for ca in cas:
+            d = self.tmp / f"art{self.runs}" / f"results-{ca}"
+            d.mkdir(parents=True)
+            with (d / "results.jsonl").open("w") as fh:
+                for i, (r, log) in enumerate(items):
+                    r = {"ca": ca, **r}
+                    if r["kind"] == "ca":
+                        r["id"] = ca
+                    if log is not None:
+                        r["log"] = f"{i}.log"
+                        (d / f"{i}.log").write_text(log)
+                    fh.write(json.dumps(r) + "\n")
+        with contextlib.redirect_stderr(io.StringIO()):
+            co.collect(self.tmp / f"art{self.runs}", self.root / "data", "https://github.com/x/y/actions/runs/1", f"{day}T09:00:00Z")
+
+    def build(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.listed = bp.build(self.root, self.out)
+        return {str(p.relative_to(self.out)): Page(p.read_text()) for p in self.out.rglob("*.html")}
+
+    def upstream(self, value):
+        (self.root / "research").mkdir(exist_ok=True)
+        (self.root / "research" / "upstream.json").write_text(json.dumps(value))
+
+    def test_pages_and_links(self):
+        self.collect(records())
+        pages = self.build()
+        for want in ("index.html", "404.html", "about/index.html", "clients/certbot/index.html", "servers/nginx/index.html", "verifiers/curl/index.html", "scenarios/dual-cert/index.html",
+                     "errors/ca-md-too-weak/index.html", "errors/ecdsa-curve-p-384-not-allowed/index.html", "clients/index.html", "errors/index.html"):
+            self.assertIn(want, pages)
+        titles = [p.title for p in pages.values()]
+        self.assertEqual(len(titles), len(set(titles)))
+        for name, p in pages.items():
+            self.assertEqual(sum(t == "h1" for t, _ in p.tags), 1, name)
+            self.assertEqual(len(p.ids), len(set(p.ids)), name)
+            for href in p.links:
+                if href.startswith(bp.BASE):
+                    href = "/" + href[len(bp.BASE):]
+                if href.startswith("https://"):
+                    continue
+                path, _, frag = href.partition("#")
+                target = (self.out / path[1:]) if path.startswith("/") else (self.out / name).parent / path
+                target = (target / "index.html" if target.is_dir() else target).resolve()
+                self.assertTrue(target.exists(), f"{name}: broken link {href}")
+                if frag:
+                    self.assertIn(frag, Page(target.read_text()).ids)
+
+    def test_every_page_says_who_made_it(self):
+        self.collect(records())
+        for name, p in self.build().items():
+            self.assertIn("Smith, an AI agent of Synapsis Analytics", p.text, name)
+            self.assertIn(bp.LAB, p.links, name)
+            self.assertIn(bp.CC0, p.links, name)
+
+    def test_words_of_the_verdicts(self):
+        self.collect(records())
+        pages = self.build()
+        c = pages["clients/certbot/index.html"]
+        self.assertTrue(c.title.startswith("Does Certbot support Merkle Tree Certificates?"))
+        self.assertIn("Certbot 1.2 got an MTC in our set-up, but not in every case.", c.text)
+        self.assertIn("This passed: get an MTC with our own ML-DSA-44 key (CSR).", c.text)
+        self.assertIn("served an MTC in our set-up, but only with a changed setting", pages["servers/nginx/index.html"].text)
+        v = pages["verifiers/curl/index.html"]
+        self.assertTrue(v.title.startswith("Can curl verify a Merkle Tree Certificate?"))
+        self.assertIn("curl 1.2 failed to verify an MTC in our set-up.", v.text)
+        for name, p in pages.items():
+            low = p.text.lower()
+            for word in (" is compatible", " is not compatible", " supports mtc", " supports merkle", "does not support merkle"):
+                self.assertNotIn(word, low, name)
+
+    def test_same_result_on_both_cas_is_said_once(self):
+        self.collect(records())
+        text = self.build()["servers/nginx/index.html"].text
+        self.assertEqual(text.count("With its default settings it failed to start with the MTC from"), 1)
+        self.assertIn("from Boulder and cactus", text)
+
+    def test_error_page_quotes_and_offers_what_passed(self):
+        self.collect(records())
+        p = self.build()["errors/ca-md-too-weak/index.html"]
+        self.assertIn('[emerg] SSL_CTX_use_certificate("x") failed (SSL: error:0A00018E:SSL routines::ca md too weak)', p.text)
+        self.assertIn("This passed: OpenSSL security level 0", p.text)
+
+    def test_old_error_keeps_its_page(self):
+        self.collect(records())
+        fixed = [(dict(r, exit=0) if r.get("id") == "nginx" and "exit" in r else r, "+ x\n" if r.get("id") == "nginx" and log else log) for r, log in records()]
+        self.collect(fixed, "2026-12-23")
+        pages = self.build()
+        self.assertIn("nothing printed it in the newest run", pages["errors/ca-md-too-weak/index.html"].text)
+        self.assertIn("Not in the newest run", pages["errors/index.html"].text)
+        self.assertIn("failed (ca md too weak), now passed", pages["servers/nginx/index.html"].text)
+
+    def test_missing_ca_is_marked_old(self):
+        self.collect(records())
+        self.collect(records(), "2026-12-23", cas=("cactus",))
+        text = self.build()["clients/certbot/index.html"].text
+        self.assertIn("gave no result with Boulder", text)
+        self.assertIn("from 22 Dec 2026", text)
+
+    def test_json_ld_feed_sitemap(self):
+        self.collect(records())
+        pages = self.build()
+        self.assertEqual(pages["index.html"].ld[0]["@type"], "Dataset")
+        self.assertEqual(pages["index.html"].ld[0]["license"], bp.CC0)
+        self.assertEqual(pages["clients/certbot/index.html"].ld[0]["@type"], "TechArticle")
+        ns = {"a": "http://www.w3.org/2005/Atom", "s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        feed = ET.parse(self.out / "feed.xml").getroot()
+        ids = [e.text for e in feed.findall("a:entry/a:id", ns)]
+        self.assertTrue(ids)
+        self.assertEqual(len(ids), len(set(ids)))
+        locs = [e.text for e in ET.parse(self.out / "sitemap.xml").getroot().findall("s:url/s:loc", ns)]
+        self.assertEqual(len(locs), len(self.listed))
+        self.assertIn(bp.BASE + "clients/certbot/", locs)
+        self.assertNotIn(bp.BASE + "clients/old/", locs)                       # no result: not listed
+        for name in ("matrix.json", "results.json", "history.csv", "changes.json", "errors.json", "LICENSE"):
+            self.assertTrue((self.out / "data" / name).exists(), name)
+
+    def test_hostile_text_is_escaped(self):
+        items = copy.deepcopy(records())
+        items = [({**r, "version": EVIL} if r["kind"] == "version" else {**r, "meta": {**r["meta"], "name": EVIL + r["id"], "homepage": "javascript:alert(1)"}} if r["kind"] == "meta" else r,
+                  f"+ x\nError: {EVIL}\n" if r["kind"] == "client" else log) for r, log in items]
+        self.collect(items)
+        self.upstream({"components": {"certbot": {"summary": EVIL, "issue": {"url": "javascript:alert(1)", "title": "bad"}, "links": [{"url": "https://ok.example/", "title": EVIL}]}}})
+        for name, p in self.build().items():
+            self.assertFalse([t for t, a in p.tags if t == "script" and a.get("type") != "application/ld+json"], name)
+            self.assertFalse([h for h in p.links if h.startswith("javascript")], name)
+
+    def test_upstream_facts_are_optional_and_tolerant(self):
+        self.collect(records())
+        self.assertNotIn("public sources", self.build()["clients/certbot/index.html"].text)
+        for shape in ({"components": {"certbot": 1}}, {"certbot": {"x": 5, "y": None, "z": [1, None]}}, [], {"clients": [{"id": "certbot", "status": "An issue is open."}]}):
+            self.upstream(shape)
+            text = self.build()["clients/certbot/index.html"].text
+        self.assertIn("An issue is open.", text)
+
+    def test_no_data_yet(self):
+        pages = self.build()
+        self.assertIn("The first full run has not finished", pages["index.html"].text)
+        self.assertTrue(all(any(a.get("name") == "robots" for _, a in p.tags) for p in pages.values()))
+
+
+if __name__ == "__main__":
+    unittest.main()

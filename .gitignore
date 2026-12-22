@@ -1,2 +1,4 @@
 work/
 results/
+_site/
+__pycache__/

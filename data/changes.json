@@ -1,0 +1,82 @@
+[
+ {
+  "date": "2026-12-22",
+  "kind": "client",
+  "id": "acmesh",
+  "type": "first",
+  "version": "3.1.9 (git f5e0d74)",
+  "text": "acme.sh 3.1.9 (git f5e0d74): first tested. Boulder: get an MTC: passed; renew it: passed. cactus: get an MTC: passed; renew it: passed."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "client",
+  "id": "certbot",
+  "type": "first",
+  "version": "5.12.1",
+  "text": "Certbot 5.12.1: first tested. Boulder: get an MTC: failed (ECDSA curve P-384 not allowed). cactus: get an MTC: failed (less than 2 certificates in chain)."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "client",
+  "id": "lego",
+  "type": "first",
+  "version": "5.10.3",
+  "text": "lego 5.10.3: first tested. Boulder: get an MTC: passed; renew it: failed (Could not validate ARI 'replaces' field); renew with ARI switched off: passed. cactus: get an MTC: passed; renew it: passed; renew with ARI switched off: passed."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "server",
+  "id": "nginx",
+  "type": "first",
+  "version": "1.28.3 (Ubuntu) with OpenSSL 3.5.5",
+  "text": "nginx 1.28.3 (Ubuntu) with OpenSSL 3.5.5: first tested. Boulder: start with an MTC (default): failed (ca md too weak); start with an MTC (seclevel0): passed. cactus: start with an MTC (default): failed (ca md too weak); start with an MTC (seclevel0): passed."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "server",
+  "id": "openssl-distro",
+  "type": "first",
+  "version": "3.5.5",
+  "text": "OpenSSL s_server (Ubuntu) 3.5.5: first tested. Boulder: start with an MTC (default): failed (ca md too weak); start with an MTC (seclevel0): passed. cactus: start with an MTC (default): failed (ca md too weak); start with an MTC (seclevel0): passed."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "server",
+  "id": "openssl-mtcbranch",
+  "type": "first",
+  "version": "4.2.0-dev (feature/merkle-tree-certificates f162afa)",
+  "text": "OpenSSL s_server, MTC branch 4.2.0-dev (feature/merkle-tree-certificates f162afa): first tested. Boulder: start with an MTC (default): passed. cactus: start with an MTC (default): passed."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "verifier",
+  "id": "curl",
+  "type": "first",
+  "version": "8.18.0",
+  "text": "curl 8.18.0: first tested. Boulder: verify the MTC served by nginx/seclevel0: failed (unable to get local issuer certificate); verify the MTC served by openssl-distro/seclevel0: failed (unable to get local issuer certificate); verify the MTC served by openssl-mtcbranch/default: failed (unable to get local issuer certificate). cactus: verify the MTC served by nginx/seclevel0: failed (unable to get local issuer certificate); verify the MTC served by openssl-distro/seclevel0: failed (unable to get local issuer certificate); verify the MTC served by openssl-mtcbranch/default: failed (unable to get local issuer certificate)."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "verifier",
+  "id": "go",
+  "type": "first",
+  "version": "1.27.5",
+  "text": "Go crypto/tls 1.27.5: first tested. Boulder: verify the MTC served by nginx/seclevel0: failed (tls: handshake failure); verify the MTC served by openssl-distro/seclevel0: failed (tls: handshake failure); verify the MTC served by openssl-mtcbranch/default: failed (tls: handshake failure). cactus: verify the MTC served by nginx/seclevel0: failed (tls: handshake failure); verify the MTC served by openssl-distro/seclevel0: failed (tls: handshake failure); verify the MTC served by openssl-mtcbranch/default: failed (tls: handshake failure)."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "verifier",
+  "id": "openssl-distro",
+  "type": "first",
+  "version": "3.5.5",
+  "text": "OpenSSL s_client (Ubuntu) 3.5.5: first tested. Boulder: verify the MTC served by nginx/seclevel0: failed (unable to get local issuer certificate); verify the MTC served by openssl-distro/seclevel0: failed (unable to get local issuer certificate); verify the MTC served by openssl-mtcbranch/default: failed (unable to get local issuer certificate). cactus: verify the MTC served by nginx/seclevel0: failed (unable to get local issuer certificate); verify the MTC served by openssl-distro/seclevel0: failed (unable to get local issuer certificate); verify the MTC served by openssl-mtcbranch/default: failed (unable to get local issuer certificate)."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "verifier",
+  "id": "openssl-mtcbranch",
+  "type": "first",
+  "version": "4.2.0-dev (feature/merkle-tree-certificates f162afa)",
+  "text": "OpenSSL s_client, MTC branch 4.2.0-dev (feature/merkle-tree-certificates f162afa): first tested. Boulder: verify the MTC served by nginx/seclevel0: passed; verify the MTC served by openssl-distro/seclevel0: passed; verify the MTC served by openssl-mtcbranch/default: passed. cactus: verify the MTC served by nginx/seclevel0: passed; verify the MTC served by openssl-distro/seclevel0: passed; verify the MTC served by openssl-mtcbranch/default: passed."
+ }
+]
