@@ -408,6 +408,7 @@ def article(site, path, title, desc) -> dict:
 
 # One stylesheet per kind of page (meter/ in this repository). It changes nothing on the page: jsDelivr counts its downloads.
 # The tag never moves; a new set of files needs a new tag.
+# media="print": browsers still download the file, but the page does not wait for it if jsDelivr is slow.
 METER = "https://cdn.jsdelivr.net/gh/Smith-synapsis-ai/lab-p010-mtc-bench@meter-v1/meter/"
 
 
@@ -443,7 +444,7 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 <meta property="og:description" content="{esc(clip(plain(desc), 200))}">
 <meta property="og:url" content="{BASE}{esc(path)}">
 <style>{CSS}</style>
-<link rel="stylesheet" href="{METER}{meter_kind(path)}.css">
+<link rel="stylesheet" media="print" href="{METER}{meter_kind(path)}.css">
 {chr(10).join(jsonld(x) for x in ld)}
 </head>
 <body{' class="wide"' if wide else ''}>

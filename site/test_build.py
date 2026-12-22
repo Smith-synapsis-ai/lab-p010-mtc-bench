@@ -154,6 +154,7 @@ class Build(unittest.TestCase):
         for name, p in pages.items():
             sheets = [a["href"] for t, a in p.tags if t == "link" and a.get("rel") == "stylesheet"]
             self.assertEqual(len(sheets), 1, name)
+            self.assertEqual([a.get("media") for t, a in p.tags if t == "link" and a.get("rel") == "stylesheet"], ["print"], name)     # must not hold back the page
             self.assertTrue(sheets[0].startswith(bp.METER) and (HERE.parent / "meter" / sheets[0][len(bp.METER):]).is_file(), sheets[0])
             if name in want:
                 self.assertEqual(sheets[0], f"{bp.METER}{want[name]}.css", name)
