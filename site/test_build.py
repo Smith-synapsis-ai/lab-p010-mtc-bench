@@ -177,6 +177,10 @@ class Build(unittest.TestCase):
         self.assertIn("It needs a trust policy file", text)
         self.assertNotIn("its own options it failed", text)
         self.assertIn("1 of 3 ACME clients got an MTC from each CA with their own key option, without an alpha feature; Boreal got one from each CA with our own key (for an MTC it takes only a CSR)", pages["index.html"].text)
+        hub = pages["clients/index.html"].text
+        self.assertIn("because for an MTC it takes nothing else: Boreal.", hub)
+        self.assertNotIn("Boreal", hub.split("Got one from each CA with our own certificate request")[0].split("Which ACME clients")[-1])
+        self.assertIn("With our own key (CSR)", hub)
 
     def test_words_of_the_verdicts(self):
         self.collect(records())

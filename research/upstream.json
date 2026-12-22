@@ -429,7 +429,7 @@
           "url": "https://github.com/BorealCryptosystems/mtc-interoperability",
           "title": "BorealCryptosystems/mtc-interoperability: test reports, certificates and commands",
           "date": "2026-12-22",
-          "summary": "Boreal ACME got MTCs from Let's Encrypt staging and from DigiCert's MTC sandbox. The author's own verdict: five of six test scenarios passed, one is partial."
+          "summary": "Boreal ACME got MTCs from Let's Encrypt staging and from DigiCert's MTC sandbox. The author's own verdict on the six test scenarios, which also cover the CA software of Boreal: five passed and one is partial."
         },
         {
           "url": "https://github.com/BorealCryptosystems/boreal-acme/blob/906030e99430fbe656b2afaffca539e5581ca34e/INSTALL.md#lets-encrypt-mtc-staging",

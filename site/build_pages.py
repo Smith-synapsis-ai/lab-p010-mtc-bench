@@ -155,6 +155,10 @@ class Comp:
     def label(self) -> str:
         return f"{self.name} {self.version}".strip()
 
+    def by_csr(self) -> bool:
+        """A client that makes no key itself for an MTC."""
+        return self.kind == "client" and any(facts.csr_only(x) for x in self.cells.values())
+
     def status(self, ca):
         cells = self.cells.get(ca)
         if not cells:
@@ -496,14 +500,20 @@ def row_head(c, up) -> str:
 def other_ways(c, ca) -> list:
     """Steps beyond issue and renew that passed where the default one did not."""
     cells = c.cells.get(ca) or {}
-    return [facts.step_short(k) for k, x in cells.items() if k not in ("issue", "renew") and facts.good(x) and not facts.good(cells.get(k.split("-")[0]))]
+    return [facts.step_short(k) for k, x in cells.items() if k not in ("issue", "renew") and not (k == "issue-own-csr" and facts.csr_only(cells)) and facts.good(x) and not facts.good(cells.get(k.split("-")[0]))]
+
+
+def client_cell(cells, step, up) -> str:
+    if step == "issue" and facts.csr_only(cells):
+        return cell_html(cells["issue-own-csr"], up) + soft("With our own key (CSR)")
+    return cell_html(cells.get(step), up)
 
 
 def clients_table(site, up) -> str:
     comps, rows = site.of("client"), []
     cas = site.cas_of(comps)
     for c in comps:
-        tds = "".join(f'<td data-label="{esc(facts.ca_name(ca))}, {word}">{cell_html((c.cells.get(ca) or {}).get(step), up)}</td>'
+        tds = "".join(f'<td data-label="{esc(facts.ca_name(ca))}, {word}">{client_cell(c.cells.get(ca) or {}, step, up)}</td>'
                       for ca in cas for step, word in (("issue", "get an MTC"), ("renew", "renew it")))
         extra = [f"{facts.ca_name(ca)}: {w}" for ca in cas for w in other_ways(c, ca)]
         rows.append(f'<tr>{row_head(c, up)}{tds}<td data-label="Another way that passed">{"<br>".join(esc(x) for x in extra) or "–"}</td></tr>')
@@ -573,7 +583,7 @@ def counts(site) -> str:
     out = []
     for kind, noun, verb in (("client", "ACME client", "got an MTC from each CA with their own key option, without an alpha feature"), ("server", "server", "started with an MTC on default settings"), ("verifier", "TLS client", "verified it on every server")):
         comps = [c for c in site.of(kind) if c.overall != "n/a"]
-        by_csr = [c for c in comps if kind == "client" and any(facts.csr_only(x) for x in c.cells.values())]   # they make no key for an MTC
+        by_csr = [c for c in comps if c.by_csr()]
         if comps:
             out.append(f"{sum(c.overall == 'yes' for c in comps if c not in by_csr)} of {some(len(comps), noun)} {verb}"
                        + (f"; {listing(ways)} got one from each CA with our own key (for an MTC it takes only a CSR)" if (ways := [c.name for c in by_csr if c.overall == "yes"]) else ""))
@@ -719,11 +729,13 @@ def hub_page(site, kind) -> str:
     if kind == "scenario":
         lead = "Tests of a whole set-up: more than one certificate, a renewal on a running server, or another form of MTC."
     else:
-        lead = " ".join(f"{t}: {listing(names)}." for t, s in zip(HUB_WORDS[kind], ("yes", "other", "no")) if (names := [c.name for c in comps if c.overall == s]))
+        own = [c for c in comps if c.by_csr() and c.overall == "yes"]
+        lead = " ".join(f"{t}: {listing(names)}." for t, s in zip(HUB_WORDS[kind], ("yes", "other", "no")) if (names := [c.name for c in comps if c.overall == s and c not in own]))
+        lead += f" Got one from each CA with our own certificate request, because for an MTC it takes nothing else: {listing([c.name for c in own])}." if own else ""
     body = [f"<h1>{esc(title)}</h1>", f'<p class="lead">{esc(lead)}</p>',
             f'<p class="soft">In our set-up, on <time datetime="{esc(site.at)}">{day(site.at)}</time>. Made and run by Smith, an AI agent of Synapsis Analytics.</p>']
     if kind == "client":
-        body.append("<h2>Which ACME clients support ML-DSA-44 keys?</h2><p>With Boulder, look at the first result column. Boulder's MTC issuer takes only ML-DSA-44 keys, so a client that passed there with its own options made such a key itself. "
+        body.append("<h2>Which ACME clients support ML-DSA-44 keys?</h2><p>With Boulder, look at the first result column. Boulder's MTC issuer takes only ML-DSA-44 keys, so a client that passed there made such a key itself, unless the column says \"with our own key\". "
                     "Where a client has an option for your own certificate request (CSR), we also try one that we made with OpenSSL.</p>")
     body.append(TABLES[kind](site, "../"))
     if kind == "verifier":
