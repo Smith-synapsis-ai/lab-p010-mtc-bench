@@ -102,5 +102,18 @@
     "https://github.com/srvrco/getssl/blob/v2.53/getssl#L1306"
    ]
   ]
+ },
+ "empty-subject-and-subjectaltname-is-not-critical": {
+  "why": "This comes from the test CA cactus, not from the server or the client being tested. When a certificate's subject is empty, RFC 5280 requires its subjectAltName extension to be marked critical. lego 5.10.3 sends a request with an empty subject; cactus (commit e07fde7) copies the extension without marking it critical, and BoringSSL's libpki refuses the certificate before it looks at the MTC proof. Boulder marks the same extension critical, and libpki accepted the MTCs from Boulder in the same run. In our landmark-relative set-up, where our own request already marks the extension critical, libpki accepted the cactus certificate too. cactus means to force the flag; in its source the check for an empty subject (`len(csr.RawSubject) == 0`, ca/validator.go line 172) never matches, because an empty subject is two bytes long in DER.",
+  "sources": [
+   [
+    "RFC 5280, section 4.2.1.6",
+    "https://www.rfc-editor.org/rfc/rfc5280#section-4.2.1.6"
+   ],
+   [
+    "cactus ca/validator.go at e07fde7",
+    "https://github.com/mcpherrinm/cactus/blob/e07fde7955072eb0e80eede0948da583eaa95466/ca/validator.go#L172"
+   ]
+  ]
  }
 }
