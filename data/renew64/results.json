@@ -1433,7 +1433,7 @@
    "control": false,
    "lifetime_days": 90,
    "command": "/srv/renew64/work/certbot/bin/certbot renew -n --no-random-sleep-on-renew --config-dir /srv/renew64/work/c/certbot-latest-60/c --work-dir /srv/renew64/work/c/certbot-latest-60/w --logs-dir /srv/renew64/work/c/certbot-latest-60/l",
-   "verdict": "too often",
+   "verdict": "early",
    "renew_day": 30,
    "days_left": 59.83,
    "renewal_days": [
@@ -1584,7 +1584,7 @@
    "control": false,
    "lifetime_days": 90,
    "command": "certbot renew -n --no-random-sleep-on-renew --config-dir /srv/renew64/work/c/certbot-ubuntu2404-60/c --work-dir /srv/renew64/work/c/certbot-ubuntu2404-60/w --logs-dir /srv/renew64/work/c/certbot-ubuntu2404-60/l",
-   "verdict": "too often",
+   "verdict": "early",
    "renew_day": 30,
    "days_left": 59.83,
    "renewal_days": [
@@ -1910,7 +1910,7 @@
    "control": false,
    "lifetime_days": 90,
    "command": "/srv/renew64/work/lego5 run --server https://localhost:14443/directory --accept-tos --email renew64@r64-lego5-60-boulder-bench.com --path /srv/renew64/work/c/lego5-60 --http --http.webroot /srv/renew64/work/webroot --domains r64-lego5-60-boulder-bench.com --no-random-sleep --renew-days 60",
-   "verdict": "too often",
+   "verdict": "early",
    "renew_day": 30,
    "days_left": 59.83,
    "renewal_days": [
@@ -1961,7 +1961,7 @@
    "control": false,
    "lifetime_days": 90,
    "command": "/srv/renew64/work/lego4 --server https://localhost:14443/directory --accept-tos --email renew64@r64-lego4-80-boulder-bench.com --path /srv/renew64/work/c/lego4-80 --http --http.webroot /srv/renew64/work/webroot --domains r64-lego4-80-boulder-bench.com renew --no-random-sleep --days 80",
-   "verdict": "too often",
+   "verdict": "early",
    "renew_day": 9,
    "days_left": 80.83,
    "renewal_days": [
@@ -2044,7 +2044,7 @@
    "control": false,
    "lifetime_days": 90,
    "command": "/srv/renew64/work/dehydrated/dehydrated --cron -f /srv/renew64/work/c/dehydrated-83/config",
-   "verdict": "too often",
+   "verdict": "early",
    "renew_day": 7,
    "days_left": 82.83,
    "renewal_days": [

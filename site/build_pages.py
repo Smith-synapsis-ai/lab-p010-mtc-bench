@@ -1126,8 +1126,9 @@ def build(root: Path, out: Path) -> list[str]:
         shutil.copy(site.data / name, out / "data" / name)
     shutil.copy(root / "LICENSE-DATA", out / "data" / "LICENSE")
     print(f"build_pages: {len(pages)} pages ({len(site.comps)} components, {len(site.errors)} errors, {len(site.guides)} guides), {len(listed)} URLs in sitemap.xml" + (" (NO DATA YET)" if site.empty else ""))
-    import renew64  # the page /renew-64-days/ (data/renew64/)
-    return renew64.add(sys.modules[__name__], site, out, listed)
+    import renew45  # the pages /renew-64-days/ and /renew-45-days/ (data/renew64/)
+    import renew64
+    return renew45.add(sys.modules[__name__], site, out, renew64.add(sys.modules[__name__], site, out, listed))
 
 
 def main(argv=None) -> int:

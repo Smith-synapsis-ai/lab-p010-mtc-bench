@@ -13,7 +13,7 @@ POST = "https://letsencrypt.org/2026/10/07/64-day-certs"
 LIMITS = "https://letsencrypt.org/docs/rate-limits/"
 EARLIER = "https://github.com/The-DevOps-Daily/le-64-day-renewal-check"
 GUIDES_MARK = '<h2 id="guides">Guides</h2><ul class="links">'
-LOOK = {"in time": ("yes", "In time"), "late": ("no", "Too late"), "too often": ("other", "Too often"), "n/a": ("n/a", "Not tested")}
+LOOK = {"in time": ("yes", "In time"), "early": ("yes", "In time, but early"), "late": ("no", "Too late"), "too often": ("other", "Too often"), "n/a": ("n/a", "Not tested")}
 
 
 def load(root):
@@ -53,11 +53,11 @@ def result(bp, r):
     return bp.badge("scenario", look, label)
 
 
-def results_table(bp, rows, other, last=None):
-    """`last`: add a column with the number of renewals up to that day"""
+def results_table(bp, rows, other, last=None, other_days=90):
+    """`other`: the rows for another lifetime, to compare; `last`: add a column with the number of renewals up to that day"""
     heads = ["Client", "First renewal", "Days left then", "Asked the CA when (ARI)", "Result"]
     if other:
-        heads.insert(3, "First renewal, 90-day certificate")
+        heads.insert(3, f"First renewal, {other_days}-day certificate")
     if last:
         heads.insert(-1, f"Renewals in {last} days")
     out = []
@@ -121,6 +121,7 @@ def build_page(bp, site, data):
         "<h2>What changes, and when</h2>",
         f'<p>From 10 February 2027 Let\'s Encrypt\'s default certificates are valid for 64 days instead of 90. {link(POST, "Its announcement")} says: “any certificate we issue or renew on and after that date will have a 64 day validity period”. Certificates that you already have keep their 90 days.</p>',
         "<p>So the risk is in the first certificate you get after that date. If your client waits a fixed number of days, the number was chosen for 90 days.</p>",
+        '<p>In February 2028 the default goes down again, to 45 days. <a href="../renew-45-days/">We tested that too</a>.</p>' if any(r["lifetime_days"] == 45 for r in data["runs"]) else "",
         '<h2 id="default">Clients with their default settings</h2>',
         "<p>We gave each client a 64-day certificate, moved the clock forward one day at a time, and ran the client's normal renew command every day. “Day 42” means 42 days after the certificate was issued.</p>",
         results_table(bp, default, other)]

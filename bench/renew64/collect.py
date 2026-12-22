@@ -1,10 +1,12 @@
-"""Turn the artifact(s) of a renew64 run into data/renew64/results.json (the input of site/renew64.py).
+"""Turn the artifact(s) of a renew64 run into data/renew64/results.json (the input of site/renew64.py and site/renew45.py).
 
-usage: collect.py <folder with one renew64-<lifetime>/ per lifetime> <run url> [--out data/renew64/results.json]
-Refuses a lifetime whose controls did not all pass. Verdicts:
+usage: collect.py <folder with one renew64-<lifetime>/ per lifetime> <run url> [--only 45,64] [--out data/renew64/results.json]
+Replaces the lifetimes that it finds and keeps the others in the file. Refuses a lifetime whose controls did not all pass.
+Verdicts:
   in time    the first renewal comes before the certificate expires, with half of its lifetime or less left
   late       the first renewal comes after the certificate expired, or never in the days we walked
-  too often  the first renewal comes with more than half of the lifetime left
+  early      the first renewal comes with more than half of the lifetime left, but at most one renewal per 7 days
+  too often  the same, with more than one renewal per 7 days
   n/a        the client got no certificate in our set-up
 """
 import argparse
@@ -37,7 +39,7 @@ def day_logs(text):
 def excerpt(text, keep=6):
     """The lines about renewing, or else the last lines. Our folder and host names are shortened."""
     text = re.sub(r"\x1b\[[0-9;]*m", "", text)
-    lines = [x.rstrip() for x in text.splitlines() if x.strip(" -")]
+    lines = [x.rstrip() for x in text.splitlines() if x.strip(" -") and not re.fullmatch(r"[\w+/=]{40,}", x.strip())]   # no base64
     about = [x for x in lines if re.search(r"renew|skip|expir|valid|suggested|ARI\b|due", x, re.I)]
     chosen = (about or lines)[:keep]
     chosen = [re.sub(r"/srv/renew64/work", "/work", x) for x in chosen]
@@ -50,7 +52,9 @@ def verdict(life, issued, renewals, days):
     if not renewals:
         return "late" if days and max(days) > life else "n/a"
     left = renewals[0]["days_left"]
-    return "late" if left < 0 else "too often" if left > life / 2 else "in time"
+    if left < 0 or left <= life / 2:
+        return "late" if left < 0 else "in time"
+    return "early" if (renewals[-1]["day"] / len(renewals)) >= 7 else "too often"   # day 0 is the first certificate
 
 
 def collect(folder, run_url):
@@ -83,16 +87,26 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", type=Path)
     ap.add_argument("run_url")
+    ap.add_argument("--only", type=lambda s: {int(x) for x in s.split(",")}, help="use only these lifetimes of the folder")
     ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[2] / "data" / "renew64" / "results.json")
     a = ap.parse_args()
-    runs, rows = [], []
-    for f in sorted(a.folder.glob("renew64-*"), key=lambda p: int(p.name.split("-")[1])):
-        run, more = collect(f, a.run_url)
+    folders = {int(f.name.split("-")[1]): f for f in a.folder.glob("renew64-*")}
+    folders = {n: f for n, f in folders.items() if not a.only or n in a.only}
+    if not folders or (a.only and a.only - set(folders)):
+        sys.exit(f"collect: no results for the wanted lifetimes in {a.folder}")
+    old = json.loads(a.out.read_text(encoding="utf-8")) if a.out.exists() else {"runs": [], "rows": []}
+    runs = [r for r in old["runs"] if r["lifetime_days"] not in folders]
+    rows = [r for r in old["rows"] if r["lifetime_days"] not in folders]
+    for n in sorted(folders):
+        run, more = collect(folders[n], a.run_url)
         runs.append(run)
         rows += more
+    order = [64, 90, 45]   # the first two were published first; a fixed order keeps the diffs small
+    runs.sort(key=lambda r: (order.index(r["lifetime_days"]) if r["lifetime_days"] in order else 9, r["lifetime_days"]))
+    rows.sort(key=lambda r: (order.index(r["lifetime_days"]) if r["lifetime_days"] in order else 9, r["lifetime_days"]))
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps({"schema": 1, "runs": runs, "rows": rows}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    for r in rows:
+    for r in (r for r in rows if r["lifetime_days"] in folders):
         print(f"{r['lifetime_days']:>3} {r['client']:<11}{r['version'][:18]:<19}{r['from']:<13}{r['setting']:<30}{r['verdict']:<10}"
               f"day {r['renew_day']}, {r['days_left']} left, ARI {'yes' if r['ari'] else 'no'}, renewals {r['renewal_days'][:6]}")
 
