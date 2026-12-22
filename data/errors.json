@@ -178,7 +178,7 @@
     "name": "Go crypto/tls",
     "ca": "boulder",
     "cell": "caddy/default",
-    "line": "verified: no: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: algorithm unimplemented\" while trying to verify candidate authority certificate \"serial:595940309229593964746930767627410124463\")",
+    "line": "verified: no: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: algorithm unimplemented\" while trying to verify candidate authority certificate \"serial:430905008924413067274845228936891381633\")",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
@@ -258,7 +258,7 @@
     "name": "Caddy",
     "ca": "boulder",
     "cell": "issue",
-    "line": "{\"level\":\"error\",\"ts\":1797935609.4842253,\"logger\":\"tls.obtain\",\"msg\":\"will retry\",\"error\":\"[caddy-boulder-bench.com] Obtain: [caddy-boulder-bench.com] finalizing order https://localhost:14443/acme/order/5/7: attempt 1: https://localhost:14443/acme/finalize/5/7: HTTP 400 urn:ietf:params:acme:error:badCSR - Error finalizing order :: invalid public key in CSR: ECDSA curve P-256 not allowed (ca=htt...",
+    "line": "{\"level\":\"error\",\"ts\":1797940641.2229583,\"logger\":\"tls.obtain\",\"msg\":\"will retry\",\"error\":\"[caddy-boulder-bench.com] Obtain: [caddy-boulder-bench.com] finalizing order https://localhost:14443/acme/order/5/7: attempt 1: https://localhost:14443/acme/finalize/5/7: HTTP 400 urn:ietf:params:acme:error:badCSR - Error finalizing order :: invalid public key in CSR: ECDSA curve P-256 not allowed (ca=htt...",
     "version": "2.11.9",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
@@ -422,7 +422,7 @@
     "name": "getssl",
     "ca": "cactus",
     "cell": "issue",
-    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/e436b4fe1375235ff9808a9787902ebe\" failed with 3 and returned \"\"",
+    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/c7b59b14ee946754c9af42ee85ef69a2\" failed with 3 and returned \"\"",
     "version": "2.53",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
@@ -433,7 +433,7 @@
     "name": "getssl",
     "ca": "cactus",
     "cell": "issue-own-csr",
-    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/22f77c922fa3e7f2ce87a4ab8f784ab2\" failed with 3 and returned \"\"",
+    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/6afaaf25dae1a2d0a8540e56975b3ae4\" failed with 3 and returned \"\"",
     "version": "2.53",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
@@ -745,6 +745,515 @@
     "cell": "issue-own-csr",
     "line": "failed to parse fullchain into cert and chain: less than 2 certificates in chain",
     "version": "5.12.1",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   }
+  }
+ },
+ "net-err-cert-authority-invalid": {
+  "text": "net::ERR_CERT_AUTHORITY_INVALID",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22",
+  "seen": {
+   "verifier/chrome-stable/boulder/apache/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "boulder",
+    "cell": "apache/seclevel0",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/boulder/caddy/default": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "boulder",
+    "cell": "caddy/default",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/boulder/haproxy/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "boulder",
+    "cell": "haproxy/seclevel0",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/boulder/nginx/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "boulder",
+    "cell": "nginx/seclevel0",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/boulder/nginx/docker-image": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "boulder",
+    "cell": "nginx/docker-image",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/boulder/nodejs/default": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "boulder",
+    "cell": "nodejs/default",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/boulder/nodejs/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "boulder",
+    "cell": "nodejs/seclevel0",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/boulder/openssl-distro/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "boulder",
+    "cell": "openssl-distro/seclevel0",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/boulder/openssl-mtcbranch/default": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "boulder",
+    "cell": "openssl-mtcbranch/default",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/boulder/apache/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "boulder",
+    "cell": "apache/seclevel0",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/boulder/caddy/default": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "boulder",
+    "cell": "caddy/default",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/boulder/haproxy/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "boulder",
+    "cell": "haproxy/seclevel0",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/boulder/nginx/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "boulder",
+    "cell": "nginx/seclevel0",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/boulder/nginx/docker-image": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "boulder",
+    "cell": "nginx/docker-image",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/boulder/nodejs/default": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "boulder",
+    "cell": "nodejs/default",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/boulder/nodejs/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "boulder",
+    "cell": "nodejs/seclevel0",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/boulder/openssl-distro/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "boulder",
+    "cell": "openssl-distro/seclevel0",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/boulder/openssl-mtcbranch/default": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "boulder",
+    "cell": "openssl-mtcbranch/default",
+    "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   }
+  }
+ },
+ "net-err-cert-invalid": {
+  "text": "net::ERR_CERT_INVALID",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22",
+  "seen": {
+   "verifier/chrome-beta/cactus/apache/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-beta",
+    "name": "Google Chrome Beta",
+    "ca": "cactus",
+    "cell": "apache/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "161.0.8219.4",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-beta/cactus/caddy/default": {
+    "kind": "verifier",
+    "id": "chrome-beta",
+    "name": "Google Chrome Beta",
+    "ca": "cactus",
+    "cell": "caddy/default",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "161.0.8219.4",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-beta/cactus/haproxy/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-beta",
+    "name": "Google Chrome Beta",
+    "ca": "cactus",
+    "cell": "haproxy/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "161.0.8219.4",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-beta/cactus/nginx/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-beta",
+    "name": "Google Chrome Beta",
+    "ca": "cactus",
+    "cell": "nginx/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "161.0.8219.4",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-beta/cactus/nginx/docker-image": {
+    "kind": "verifier",
+    "id": "chrome-beta",
+    "name": "Google Chrome Beta",
+    "ca": "cactus",
+    "cell": "nginx/docker-image",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "161.0.8219.4",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-beta/cactus/nodejs/default": {
+    "kind": "verifier",
+    "id": "chrome-beta",
+    "name": "Google Chrome Beta",
+    "ca": "cactus",
+    "cell": "nodejs/default",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "161.0.8219.4",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-beta/cactus/nodejs/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-beta",
+    "name": "Google Chrome Beta",
+    "ca": "cactus",
+    "cell": "nodejs/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "161.0.8219.4",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-beta/cactus/openssl-distro/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-beta",
+    "name": "Google Chrome Beta",
+    "ca": "cactus",
+    "cell": "openssl-distro/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "161.0.8219.4",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-beta/cactus/openssl-mtcbranch/default": {
+    "kind": "verifier",
+    "id": "chrome-beta",
+    "name": "Google Chrome Beta",
+    "ca": "cactus",
+    "cell": "openssl-mtcbranch/default",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "161.0.8219.4",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/cactus/apache/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "cactus",
+    "cell": "apache/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/cactus/caddy/default": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "cactus",
+    "cell": "caddy/default",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/cactus/haproxy/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "cactus",
+    "cell": "haproxy/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/cactus/nginx/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "cactus",
+    "cell": "nginx/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/cactus/nginx/docker-image": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "cactus",
+    "cell": "nginx/docker-image",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/cactus/nodejs/default": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "cactus",
+    "cell": "nodejs/default",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/cactus/nodejs/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "cactus",
+    "cell": "nodejs/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/cactus/openssl-distro/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "cactus",
+    "cell": "openssl-distro/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable/cactus/openssl-mtcbranch/default": {
+    "kind": "verifier",
+    "id": "chrome-stable",
+    "name": "Google Chrome Stable",
+    "ca": "cactus",
+    "cell": "openssl-mtcbranch/default",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/cactus/apache/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "cactus",
+    "cell": "apache/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/cactus/caddy/default": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "cactus",
+    "cell": "caddy/default",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/cactus/haproxy/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "cactus",
+    "cell": "haproxy/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/cactus/nginx/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "cactus",
+    "cell": "nginx/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/cactus/nginx/docker-image": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "cactus",
+    "cell": "nginx/docker-image",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/cactus/nodejs/default": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "cactus",
+    "cell": "nodejs/default",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/cactus/nodejs/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "cactus",
+    "cell": "nodejs/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/cactus/openssl-distro/seclevel0": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "cactus",
+    "cell": "openssl-distro/seclevel0",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-22"
+   },
+   "verifier/chrome-stable-flag/cactus/openssl-mtcbranch/default": {
+    "kind": "verifier",
+    "id": "chrome-stable-flag",
+    "name": "Google Chrome Stable with --enable-features=VerifyMTCs",
+    "ca": "cactus",
+    "cell": "openssl-mtcbranch/default",
+    "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
+    "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    }
@@ -1142,7 +1651,7 @@
     "name": "Renewal while the site is serving",
     "ca": "boulder",
     "cell": "acmesh-redirect: renew behind an http to https redirect with only the mtc",
-    "line": "rws-acmesh-redirect-boulder-bench.com: Invalid status. Verification error details: 64.112.117.1: Fetching https://rws-acmesh-redirect-boulder-bench.com/.well-known/acme-challenge/x-z5dYUtVilg-PWrMV7rEDaRiomUFyDu519FVu37NCg: remote error: tls: handshake failure",
+    "line": "rws-acmesh-redirect-boulder-bench.com: Invalid status. Verification error details: 64.112.117.1: Fetching https://rws-acmesh-redirect-boulder-bench.com/.well-known/acme-challenge/ly2UJ3sVqv_mTjl9V-udFBOmDeJcryjfsDVFnNBkJZ0: remote error: tls: handshake failure",
     "version": "nginx 1.28.3 (Ubuntu)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
@@ -2164,7 +2673,7 @@
     "name": "Caddy",
     "ca": "boulder",
     "cell": "issue-mldsa44",
-    "line": "{\"level\":\"error\",\"ts\":1797935613.2962515,\"msg\":\"loading http app module: provision http: getting tls app: loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
+    "line": "{\"level\":\"error\",\"ts\":1797940644.9788659,\"msg\":\"loading http app module: provision http: getting tls app: loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
     "version": "2.11.9",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
@@ -2175,7 +2684,7 @@
     "name": "Caddy",
     "ca": "cactus",
     "cell": "issue-mldsa44",
-    "line": "{\"level\":\"error\",\"ts\":1797935395.526809,\"msg\":\"loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
+    "line": "{\"level\":\"error\",\"ts\":1797940473.8659258,\"msg\":\"loading http app module: provision http: getting tls app: loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
     "version": "2.11.9",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"

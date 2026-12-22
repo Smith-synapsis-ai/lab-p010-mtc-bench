@@ -586,3 +586,497 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,scenario,renewal-while-serving,acmesh: new certificate served after reload,pass,nginx 1.28.3 (Ubuntu),,51033696620
 2026-12-22,cactus,scenario,renewal-while-serving,acmesh-redirect: renew behind an http to https redirect,n/a,nginx 1.28.3 (Ubuntu),,51033696620
 2026-12-22,cactus,scenario,renewal-while-serving,nginx: switch from ecdsa to an mtc at the default security level,fail,nginx 1.28.3 (Ubuntu),ca-md-too-weak,51033696620
+2026-12-22,boulder,client,lego,issue,pass,5.10.3,,51050075769
+2026-12-22,boulder,client,lego,renew,fail,5.10.3,could-not-validate-ari-replaces-field,51050075769
+2026-12-22,boulder,client,lego,renew-ari-disabled,pass,5.10.3,,51050075769
+2026-12-22,boulder,client,acmesh,issue,pass,3.1.9 (git f5e0d74),,51050075769
+2026-12-22,boulder,client,acmesh,renew,pass,3.1.9 (git f5e0d74),,51050075769
+2026-12-22,boulder,client,acme-client-js,issue,not-mtc,5.4.0,,51050075769
+2026-12-22,boulder,client,acme-client-js,issue-own-csr,pass,5.4.0,,51050075769
+2026-12-22,boulder,client,caddy,issue,fail,2.11.9,ecdsa-curve-p-256-not-allowed,51050075769
+2026-12-22,boulder,client,caddy,issue-mldsa44,fail,2.11.9,unrecognized-key-type-mldsa44,51050075769
+2026-12-22,boulder,client,cert-manager,issue,fail,1.22.0,key-size-not-supported-2048,51050075769
+2026-12-22,boulder,client,cert-manager,issue-own-csr,pass,1.22.0,,51050075769
+2026-12-22,boulder,client,cert-manager,issue-mldsa44,pass,1.22.0,,51050075769
+2026-12-22,boulder,client,cert-manager,renew,pass,1.22.0,,51050075769
+2026-12-22,boulder,client,certbot,issue,fail,5.12.1,ecdsa-curve-p-384-not-allowed,51050075769
+2026-12-22,boulder,client,certbot,issue-own-csr,fail,5.12.1,less-than-2-certificates-in-chain,51050075769
+2026-12-22,boulder,client,dehydrated,issue,fail,0.7.2,ecdsa-curve-p-384-not-allowed,51050075769
+2026-12-22,boulder,client,dehydrated,issue-own-csr,pass,0.7.2,,51050075769
+2026-12-22,boulder,client,getssl,issue,fail,2.53,ecdsa-curve-p-384-not-allowed,51050075769
+2026-12-22,boulder,client,getssl,issue-own-csr,pass,2.53,,51050075769
+2026-12-22,boulder,client,posh-acme-beta,issue,pass,4.38.0-beta2,,51050075769
+2026-12-22,boulder,client,posh-acme-beta,renew,pass,4.38.0-beta2,,51050075769
+2026-12-22,boulder,client,posh-acme,issue,fail,4.37.1,key-size-not-supported-3072,51050075769
+2026-12-22,boulder,client,posh-acme,issue-own-csr,fail,4.37.1,algorithm-identifier-in-public-key-not-recognised-2-16-840-1-101,51050075769
+2026-12-22,boulder,client,uacme-git,issue,pass,1.8.1+git (1876c4a),,51050075769
+2026-12-22,boulder,client,uacme-git,renew,pass,1.8.1+git (1876c4a),,51050075769
+2026-12-22,boulder,client,uacme,issue,fail,1.8.1,key-size-not-supported-2048,51050075769
+2026-12-22,boulder,client,uacme,issue-own-csr,pass,1.8.1,,51050075769
+2026-12-22,boulder,server,apache,default,fail,2.4.66 with OpenSSL 3.5.5,ca-md-too-weak,51050075769
+2026-12-22,boulder,server,apache,seclevel0,pass,2.4.66 with OpenSSL 3.5.5,,51050075769
+2026-12-22,boulder,server,caddy,default,pass,2.11.9 with go1.27.3,,51050075769
+2026-12-22,boulder,server,haproxy,default,fail,3.2.25 with OpenSSL 3.5.5,ca-md-too-weak,51050075769
+2026-12-22,boulder,server,haproxy,seclevel0,pass,3.2.25 with OpenSSL 3.5.5,,51050075769
+2026-12-22,boulder,server,haproxy,ciphers-seclevel0,fail,3.2.25 with OpenSSL 3.5.5,ca-md-too-weak,51050075769
+2026-12-22,boulder,server,nginx,default,fail,1.28.3 (Ubuntu) with OpenSSL 3.5.5,ca-md-too-weak,51050075769
+2026-12-22,boulder,server,nginx,seclevel0,pass,1.28.3 (Ubuntu) with OpenSSL 3.5.5,,51050075769
+2026-12-22,boulder,server,nginx,docker-image,pass,1.28.3 (Ubuntu) with OpenSSL 3.5.5,,51050075769
+2026-12-22,boulder,server,nodejs,default,pass,24.24.0 with OpenSSL 3.5.10,,51050075769
+2026-12-22,boulder,server,nodejs,seclevel0,pass,24.24.0 with OpenSSL 3.5.10,,51050075769
+2026-12-22,boulder,server,openssl-distro,default,fail,3.5.5,ca-md-too-weak,51050075769
+2026-12-22,boulder,server,openssl-distro,seclevel0,pass,3.5.5,,51050075769
+2026-12-22,boulder,server,openssl-mtcbranch,default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,boulder,verifier,boringssl-libpki,apache/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,boringssl,apache/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,chrome-beta,apache/seclevel0,pass,161.0.8219.4,,51050075769
+2026-12-22,boulder,verifier,chrome-stable-flag,apache/seclevel0,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,chrome-stable,apache/seclevel0,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,curl,apache/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,gnutls,apache/seclevel0,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,boulder,verifier,go,apache/seclevel0,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,boulder,verifier,nodejs,apache/seclevel0,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-distro,apache/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-mtcbranch,apache/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,boulder,verifier,python,apache/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,rustls,apache/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,boringssl-libpki,caddy/default,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,boringssl,caddy/default,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,chrome-beta,caddy/default,n/a,161.0.8219.4,,51050075769
+2026-12-22,boulder,verifier,chrome-stable-flag,caddy/default,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,chrome-stable,caddy/default,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,curl,caddy/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,gnutls,caddy/default,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,boulder,verifier,go,caddy/default,fail,1.27.5,certificate-signed-by-unknown-authority,51050075769
+2026-12-22,boulder,verifier,nodejs,caddy/default,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-distro,caddy/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-mtcbranch,caddy/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,boulder,verifier,python,caddy/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,rustls,caddy/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,boringssl-libpki,haproxy/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,boringssl,haproxy/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,chrome-beta,haproxy/seclevel0,pass,161.0.8219.4,,51050075769
+2026-12-22,boulder,verifier,chrome-stable-flag,haproxy/seclevel0,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,chrome-stable,haproxy/seclevel0,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,curl,haproxy/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,gnutls,haproxy/seclevel0,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,boulder,verifier,go,haproxy/seclevel0,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,boulder,verifier,nodejs,haproxy/seclevel0,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-distro,haproxy/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-mtcbranch,haproxy/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,boulder,verifier,python,haproxy/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,rustls,haproxy/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,boringssl-libpki,nginx/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,boringssl,nginx/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,chrome-beta,nginx/seclevel0,pass,161.0.8219.4,,51050075769
+2026-12-22,boulder,verifier,chrome-stable-flag,nginx/seclevel0,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,chrome-stable,nginx/seclevel0,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,curl,nginx/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,gnutls,nginx/seclevel0,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,boulder,verifier,go,nginx/seclevel0,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,boulder,verifier,nodejs,nginx/seclevel0,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-distro,nginx/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-mtcbranch,nginx/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,boulder,verifier,python,nginx/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,rustls,nginx/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,boringssl-libpki,nginx/docker-image,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,boringssl,nginx/docker-image,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,chrome-beta,nginx/docker-image,pass,161.0.8219.4,,51050075769
+2026-12-22,boulder,verifier,chrome-stable-flag,nginx/docker-image,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,chrome-stable,nginx/docker-image,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,curl,nginx/docker-image,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,gnutls,nginx/docker-image,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,boulder,verifier,go,nginx/docker-image,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,boulder,verifier,nodejs,nginx/docker-image,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-distro,nginx/docker-image,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-mtcbranch,nginx/docker-image,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,boulder,verifier,python,nginx/docker-image,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,rustls,nginx/docker-image,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,boringssl-libpki,nodejs/default,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,boringssl,nodejs/default,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,chrome-beta,nodejs/default,pass,161.0.8219.4,,51050075769
+2026-12-22,boulder,verifier,chrome-stable-flag,nodejs/default,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,chrome-stable,nodejs/default,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,curl,nodejs/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,gnutls,nodejs/default,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,boulder,verifier,go,nodejs/default,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,boulder,verifier,nodejs,nodejs/default,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-distro,nodejs/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-mtcbranch,nodejs/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,boulder,verifier,python,nodejs/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,rustls,nodejs/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,boringssl-libpki,nodejs/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,boringssl,nodejs/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,chrome-beta,nodejs/seclevel0,pass,161.0.8219.4,,51050075769
+2026-12-22,boulder,verifier,chrome-stable-flag,nodejs/seclevel0,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,chrome-stable,nodejs/seclevel0,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,curl,nodejs/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,gnutls,nodejs/seclevel0,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,boulder,verifier,go,nodejs/seclevel0,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,boulder,verifier,nodejs,nodejs/seclevel0,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-distro,nodejs/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-mtcbranch,nodejs/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,boulder,verifier,python,nodejs/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,rustls,nodejs/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,boringssl-libpki,openssl-distro/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,boringssl,openssl-distro/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,chrome-beta,openssl-distro/seclevel0,pass,161.0.8219.4,,51050075769
+2026-12-22,boulder,verifier,chrome-stable-flag,openssl-distro/seclevel0,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,chrome-stable,openssl-distro/seclevel0,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,curl,openssl-distro/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,gnutls,openssl-distro/seclevel0,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,boulder,verifier,go,openssl-distro/seclevel0,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,boulder,verifier,nodejs,openssl-distro/seclevel0,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-distro,openssl-distro/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-mtcbranch,openssl-distro/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,boulder,verifier,python,openssl-distro/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,rustls,openssl-distro/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,boringssl-libpki,openssl-mtcbranch/default,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,boringssl,openssl-mtcbranch/default,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,boulder,verifier,chrome-beta,openssl-mtcbranch/default,pass,161.0.8219.4,,51050075769
+2026-12-22,boulder,verifier,chrome-stable-flag,openssl-mtcbranch/default,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,chrome-stable,openssl-mtcbranch/default,fail,159.0.8154.112,net-err-cert-authority-invalid,51050075769
+2026-12-22,boulder,verifier,curl,openssl-mtcbranch/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,gnutls,openssl-mtcbranch/default,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,boulder,verifier,go,openssl-mtcbranch/default,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,boulder,verifier,nodejs,openssl-mtcbranch/default,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-distro,openssl-mtcbranch/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,openssl-mtcbranch,openssl-mtcbranch/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,boulder,verifier,python,openssl-mtcbranch/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,verifier,rustls,openssl-mtcbranch/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,control,tampered,verify,fail,,merkle-tree-certificate-subtree-is-not-trusted,51050075769
+2026-12-22,boulder,control,wrong-ca,verify,fail,,no-trusted-merkle-tree-certificate-ca-for-the-issuer,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx: openssl-distro,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx: curl,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx-ecdsa-first: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx-ecdsa-first: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx-ecdsa-first: openssl-distro,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx-ecdsa-first: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx-ecdsa-first: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx-ecdsa-first: curl,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,nginx-ecdsa-first: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache: openssl-distro,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache: curl,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache-ecdsa-first: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache-ecdsa-first: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache-ecdsa-first: openssl-distro,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache-ecdsa-first: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache-ecdsa-first: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache-ecdsa-first: curl,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,apache-ecdsa-first: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy: openssl-distro,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy: curl,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy-ecdsa-listed-first: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy-ecdsa-listed-first: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy-ecdsa-listed-first: openssl-distro,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy-ecdsa-listed-first: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy-ecdsa-listed-first: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy-ecdsa-listed-first: curl,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,haproxy-ecdsa-listed-first: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy: openssl-distro,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy: curl,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy: go,fail,OpenSSL 3.5.5 on the servers,certificate-signed-by-unknown-authority,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy-ecdsa-listed-first: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy-ecdsa-listed-first: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy-ecdsa-listed-first: openssl-distro,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy-ecdsa-listed-first: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy-ecdsa-listed-first: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy-ecdsa-listed-first: curl,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,caddy-ecdsa-listed-first: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,openssl-mtcbranch: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,openssl-mtcbranch: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,openssl-mtcbranch: openssl-distro,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,scenario,dual-cert,openssl-mtcbranch: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,openssl-mtcbranch: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,dual-cert,openssl-mtcbranch: curl,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,boulder,scenario,dual-cert,openssl-mtcbranch: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,lego: issue,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,lego: site serves the first certificate,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,lego: renew,fail,nginx 1.28.3 (Ubuntu),could-not-validate-ari-replaces-field,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,lego: renew with ari disabled,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,lego: new certificate served after reload,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh: issue,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh: site serves the first certificate,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh: renew,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh: new certificate served after reload,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh-redirect: issue,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh-redirect: renew behind an http to https redirect with only the mtc,fail,nginx 1.28.3 (Ubuntu),tls-handshake-failure,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh-redirect: renew behind an http to https redirect with mtc and ecdsa,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh-redirect: new certificate served after reload,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh-exempt: issue,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh-exempt: renew with only the mtc and the challenge path not redirected,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,acmesh-exempt: new certificate served after reload,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,boulder,scenario,renewal-while-serving,nginx: switch from ecdsa to an mtc at the default security level,fail,nginx 1.28.3 (Ubuntu),ca-md-too-weak,51050075769
+2026-12-22,cactus,client,lego,issue,pass,5.10.3,,51050075769
+2026-12-22,cactus,client,lego,renew,pass,5.10.3,,51050075769
+2026-12-22,cactus,client,lego,renew-ari-disabled,pass,5.10.3,,51050075769
+2026-12-22,cactus,client,acmesh,issue,pass,3.1.9 (git f5e0d74),,51050075769
+2026-12-22,cactus,client,acmesh,renew,pass,3.1.9 (git f5e0d74),,51050075769
+2026-12-22,cactus,client,acme-client-js,issue,pass,5.4.0,,51050075769
+2026-12-22,cactus,client,acme-client-js,issue-own-csr,pass,5.4.0,,51050075769
+2026-12-22,cactus,client,caddy,issue,pass,2.11.9,,51050075769
+2026-12-22,cactus,client,caddy,renew,pass,2.11.9,,51050075769
+2026-12-22,cactus,client,caddy,issue-mldsa44,fail,2.11.9,unrecognized-key-type-mldsa44,51050075769
+2026-12-22,cactus,client,cert-manager,issue,pass,1.22.0,,51050075769
+2026-12-22,cactus,client,cert-manager,issue-own-csr,pass,1.22.0,,51050075769
+2026-12-22,cactus,client,cert-manager,issue-mldsa44,pass,1.22.0,,51050075769
+2026-12-22,cactus,client,cert-manager,renew,pass,1.22.0,,51050075769
+2026-12-22,cactus,client,certbot,issue,fail,5.12.1,less-than-2-certificates-in-chain,51050075769
+2026-12-22,cactus,client,certbot,issue-own-csr,fail,5.12.1,less-than-2-certificates-in-chain,51050075769
+2026-12-22,cactus,client,dehydrated,issue,pass,0.7.2,,51050075769
+2026-12-22,cactus,client,dehydrated,renew,pass,0.7.2,,51050075769
+2026-12-22,cactus,client,dehydrated,issue-own-csr,pass,0.7.2,,51050075769
+2026-12-22,cactus,client,getssl,issue,fail,2.53,error-curl-link-failed-with-3-and-returned,51050075769
+2026-12-22,cactus,client,getssl,renew,n/a,2.53,,51050075769
+2026-12-22,cactus,client,getssl,issue-own-csr,fail,2.53,error-curl-link-failed-with-3-and-returned,51050075769
+2026-12-22,cactus,client,posh-acme-beta,issue,pass,4.38.0-beta2,,51050075769
+2026-12-22,cactus,client,posh-acme-beta,renew,pass,4.38.0-beta2,,51050075769
+2026-12-22,cactus,client,posh-acme,issue,fail,4.37.1,failed-to-read-certificate,51050075769
+2026-12-22,cactus,client,posh-acme,renew,n/a,4.37.1,,51050075769
+2026-12-22,cactus,client,posh-acme,issue-own-csr,fail,4.37.1,algorithm-identifier-in-public-key-not-recognised-2-16-840-1-101,51050075769
+2026-12-22,cactus,client,uacme-git,issue,pass,1.8.1+git (1876c4a),,51050075769
+2026-12-22,cactus,client,uacme-git,renew,pass,1.8.1+git (1876c4a),,51050075769
+2026-12-22,cactus,client,uacme,issue,pass,1.8.1,,51050075769
+2026-12-22,cactus,client,uacme,renew,pass,1.8.1,,51050075769
+2026-12-22,cactus,client,uacme,issue-own-csr,pass,1.8.1,,51050075769
+2026-12-22,cactus,server,apache,default,fail,2.4.66 with OpenSSL 3.5.5,ca-md-too-weak,51050075769
+2026-12-22,cactus,server,apache,seclevel0,pass,2.4.66 with OpenSSL 3.5.5,,51050075769
+2026-12-22,cactus,server,caddy,default,pass,2.11.9 with go1.27.3,,51050075769
+2026-12-22,cactus,server,haproxy,default,fail,3.2.25 with OpenSSL 3.5.5,ca-md-too-weak,51050075769
+2026-12-22,cactus,server,haproxy,seclevel0,pass,3.2.25 with OpenSSL 3.5.5,,51050075769
+2026-12-22,cactus,server,haproxy,ciphers-seclevel0,fail,3.2.25 with OpenSSL 3.5.5,ca-md-too-weak,51050075769
+2026-12-22,cactus,server,nginx,default,fail,1.28.3 (Ubuntu) with OpenSSL 3.5.5,ca-md-too-weak,51050075769
+2026-12-22,cactus,server,nginx,seclevel0,pass,1.28.3 (Ubuntu) with OpenSSL 3.5.5,,51050075769
+2026-12-22,cactus,server,nginx,docker-image,pass,1.28.3 (Ubuntu) with OpenSSL 3.5.5,,51050075769
+2026-12-22,cactus,server,nodejs,default,pass,24.24.0 with OpenSSL 3.5.10,,51050075769
+2026-12-22,cactus,server,nodejs,seclevel0,pass,24.24.0 with OpenSSL 3.5.10,,51050075769
+2026-12-22,cactus,server,openssl-distro,default,fail,3.5.5,ca-md-too-weak,51050075769
+2026-12-22,cactus,server,openssl-distro,seclevel0,pass,3.5.5,,51050075769
+2026-12-22,cactus,server,openssl-mtcbranch,default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,cactus,verifier,boringssl-libpki,apache/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
+2026-12-22,cactus,verifier,boringssl,apache/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,cactus,verifier,chrome-beta,apache/seclevel0,fail,161.0.8219.4,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable-flag,apache/seclevel0,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable,apache/seclevel0,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,curl,apache/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,gnutls,apache/seclevel0,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,cactus,verifier,go,apache/seclevel0,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,cactus,verifier,nodejs,apache/seclevel0,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-distro,apache/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-mtcbranch,apache/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,cactus,verifier,python,apache/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,rustls,apache/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,boringssl-libpki,caddy/default,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
+2026-12-22,cactus,verifier,boringssl,caddy/default,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,cactus,verifier,chrome-beta,caddy/default,fail,161.0.8219.4,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable-flag,caddy/default,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable,caddy/default,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,curl,caddy/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,gnutls,caddy/default,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,cactus,verifier,go,caddy/default,fail,1.27.5,certificate-signed-by-unknown-authority,51050075769
+2026-12-22,cactus,verifier,nodejs,caddy/default,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-distro,caddy/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-mtcbranch,caddy/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,cactus,verifier,python,caddy/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,rustls,caddy/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,boringssl-libpki,haproxy/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
+2026-12-22,cactus,verifier,boringssl,haproxy/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,cactus,verifier,chrome-beta,haproxy/seclevel0,fail,161.0.8219.4,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable-flag,haproxy/seclevel0,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable,haproxy/seclevel0,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,curl,haproxy/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,gnutls,haproxy/seclevel0,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,cactus,verifier,go,haproxy/seclevel0,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,cactus,verifier,nodejs,haproxy/seclevel0,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-distro,haproxy/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-mtcbranch,haproxy/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,cactus,verifier,python,haproxy/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,rustls,haproxy/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,boringssl-libpki,nginx/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
+2026-12-22,cactus,verifier,boringssl,nginx/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,cactus,verifier,chrome-beta,nginx/seclevel0,fail,161.0.8219.4,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable-flag,nginx/seclevel0,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable,nginx/seclevel0,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,curl,nginx/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,gnutls,nginx/seclevel0,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,cactus,verifier,go,nginx/seclevel0,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,cactus,verifier,nodejs,nginx/seclevel0,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-distro,nginx/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-mtcbranch,nginx/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,cactus,verifier,python,nginx/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,rustls,nginx/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,boringssl-libpki,nginx/docker-image,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
+2026-12-22,cactus,verifier,boringssl,nginx/docker-image,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,cactus,verifier,chrome-beta,nginx/docker-image,fail,161.0.8219.4,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable-flag,nginx/docker-image,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable,nginx/docker-image,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,curl,nginx/docker-image,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,gnutls,nginx/docker-image,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,cactus,verifier,go,nginx/docker-image,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,cactus,verifier,nodejs,nginx/docker-image,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-distro,nginx/docker-image,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-mtcbranch,nginx/docker-image,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,cactus,verifier,python,nginx/docker-image,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,rustls,nginx/docker-image,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,boringssl-libpki,nodejs/default,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
+2026-12-22,cactus,verifier,boringssl,nodejs/default,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,cactus,verifier,chrome-beta,nodejs/default,fail,161.0.8219.4,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable-flag,nodejs/default,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable,nodejs/default,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,curl,nodejs/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,gnutls,nodejs/default,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,cactus,verifier,go,nodejs/default,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,cactus,verifier,nodejs,nodejs/default,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-distro,nodejs/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-mtcbranch,nodejs/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,cactus,verifier,python,nodejs/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,rustls,nodejs/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,boringssl-libpki,nodejs/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
+2026-12-22,cactus,verifier,boringssl,nodejs/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,cactus,verifier,chrome-beta,nodejs/seclevel0,fail,161.0.8219.4,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable-flag,nodejs/seclevel0,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable,nodejs/seclevel0,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,curl,nodejs/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,gnutls,nodejs/seclevel0,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,cactus,verifier,go,nodejs/seclevel0,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,cactus,verifier,nodejs,nodejs/seclevel0,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-distro,nodejs/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-mtcbranch,nodejs/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,cactus,verifier,python,nodejs/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,rustls,nodejs/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,boringssl-libpki,openssl-distro/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
+2026-12-22,cactus,verifier,boringssl,openssl-distro/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,cactus,verifier,chrome-beta,openssl-distro/seclevel0,fail,161.0.8219.4,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable-flag,openssl-distro/seclevel0,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable,openssl-distro/seclevel0,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,curl,openssl-distro/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,gnutls,openssl-distro/seclevel0,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,cactus,verifier,go,openssl-distro/seclevel0,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,cactus,verifier,nodejs,openssl-distro/seclevel0,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-distro,openssl-distro/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-mtcbranch,openssl-distro/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,cactus,verifier,python,openssl-distro/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,rustls,openssl-distro/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,boringssl-libpki,openssl-mtcbranch/default,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
+2026-12-22,cactus,verifier,boringssl,openssl-mtcbranch/default,pass,main 44fd761 (2026-12-21),,51050075769
+2026-12-22,cactus,verifier,chrome-beta,openssl-mtcbranch/default,fail,161.0.8219.4,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable-flag,openssl-mtcbranch/default,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,chrome-stable,openssl-mtcbranch/default,fail,159.0.8154.112,net-err-cert-invalid,51050075769
+2026-12-22,cactus,verifier,curl,openssl-mtcbranch/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,gnutls,openssl-mtcbranch/default,fail,3.8.12,public-key-signature-verification-has-failed,51050075769
+2026-12-22,cactus,verifier,go,openssl-mtcbranch/default,fail,1.27.5,tls-handshake-failure,51050075769
+2026-12-22,cactus,verifier,nodejs,openssl-mtcbranch/default,fail,26.15.1 (OpenSSL 3.5.10),unable-to-verify-the-first-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-distro,openssl-mtcbranch/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,openssl-mtcbranch,openssl-mtcbranch/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
+2026-12-22,cactus,verifier,python,openssl-mtcbranch/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,verifier,rustls,openssl-mtcbranch/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,control,tampered,verify,fail,,merkle-tree-certificate-subtree-is-not-trusted,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx: openssl-distro,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx: curl,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx-ecdsa-first: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx-ecdsa-first: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx-ecdsa-first: openssl-distro,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx-ecdsa-first: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx-ecdsa-first: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx-ecdsa-first: curl,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,nginx-ecdsa-first: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache: openssl-distro,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache: curl,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache-ecdsa-first: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache-ecdsa-first: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache-ecdsa-first: openssl-distro,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache-ecdsa-first: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache-ecdsa-first: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache-ecdsa-first: curl,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,apache-ecdsa-first: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy: openssl-distro,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy: curl,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy-ecdsa-listed-first: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy-ecdsa-listed-first: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy-ecdsa-listed-first: openssl-distro,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy-ecdsa-listed-first: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy-ecdsa-listed-first: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy-ecdsa-listed-first: curl,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,haproxy-ecdsa-listed-first: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy: openssl-distro,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy: curl,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy: go,fail,OpenSSL 3.5.5 on the servers,certificate-signed-by-unknown-authority,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy-ecdsa-listed-first: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy-ecdsa-listed-first: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy-ecdsa-listed-first: openssl-distro,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy-ecdsa-listed-first: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy-ecdsa-listed-first: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy-ecdsa-listed-first: curl,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,caddy-ecdsa-listed-first: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,openssl-mtcbranch: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,openssl-mtcbranch: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,openssl-mtcbranch: openssl-distro,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,scenario,dual-cert,openssl-mtcbranch: openssl-no-mldsa,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,openssl-mtcbranch: openssl-tls12,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,dual-cert,openssl-mtcbranch: curl,fail,OpenSSL 3.5.5 on the servers,unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,scenario,dual-cert,openssl-mtcbranch: go,pass,OpenSSL 3.5.5 on the servers,,51050075769
+2026-12-22,cactus,scenario,landmark-relative,issue,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,obtain,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,landmark-data,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,serve,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,openssl-mtcbranch,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,openssl-mtcbranch-without-landmarks,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,openssl-mtcbranch-wrong-hash,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,openssl-stock,fail,"cactus e07fde7, OpenSSL MTC branch f162afa",unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,scenario,landmark-relative,curl-stock,fail,"cactus e07fde7, OpenSSL MTC branch f162afa",unable-to-get-local-issuer-certificate,51050075769
+2026-12-22,cactus,scenario,landmark-relative,boringssl-libpki,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,boringssl-libpki-without-landmarks,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,boringssl-libpki-wrong-hash,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,boringssl-libssl-without-landmarks,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,decorate,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,serve-both,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,both-client-with-landmarks,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,landmark-relative,both-client-no-landmarks-gets-standalone,pass,"cactus e07fde7, OpenSSL MTC branch f162afa",,51050075769
+2026-12-22,cactus,scenario,renewal-while-serving,lego: issue,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,cactus,scenario,renewal-while-serving,lego: site serves the first certificate,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,cactus,scenario,renewal-while-serving,lego: renew,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,cactus,scenario,renewal-while-serving,lego: new certificate served after reload,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,cactus,scenario,renewal-while-serving,acmesh: issue,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,cactus,scenario,renewal-while-serving,acmesh: site serves the first certificate,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,cactus,scenario,renewal-while-serving,acmesh: renew,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,cactus,scenario,renewal-while-serving,acmesh: new certificate served after reload,pass,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,cactus,scenario,renewal-while-serving,acmesh-redirect: renew behind an http to https redirect,n/a,nginx 1.28.3 (Ubuntu),,51050075769
+2026-12-22,cactus,scenario,renewal-while-serving,nginx: switch from ecdsa to an mtc at the default security level,fail,nginx 1.28.3 (Ubuntu),ca-md-too-weak,51050075769

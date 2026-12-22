@@ -1,6 +1,30 @@
 [
  {
   "date": "2026-12-22",
+  "kind": "verifier",
+  "id": "chrome-beta",
+  "type": "first",
+  "version": "161.0.8219.4",
+  "text": "Google Chrome Beta 161.0.8219.4: first tested. Boulder: 8 of 8 checks passed. cactus: 0 of 9 checks passed."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "verifier",
+  "id": "chrome-stable",
+  "type": "first",
+  "version": "159.0.8154.112",
+  "text": "Google Chrome Stable 159.0.8154.112: first tested. Boulder: 0 of 9 checks passed. cactus: 0 of 9 checks passed."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "verifier",
+  "id": "chrome-stable-flag",
+  "type": "first",
+  "version": "159.0.8154.112",
+  "text": "Google Chrome Stable with --enable-features=VerifyMTCs 159.0.8154.112: first tested. Boulder: 0 of 9 checks passed. cactus: 0 of 9 checks passed."
+ },
+ {
+  "date": "2026-12-22",
   "kind": "client",
   "id": "acme-client-js",
   "type": "first",
