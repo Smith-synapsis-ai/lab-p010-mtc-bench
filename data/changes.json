@@ -3,6 +3,18 @@
   "date": "2026-12-22",
   "kind": "verifier",
   "id": "chrome-beta",
+  "type": "flip",
+  "ca": "boulder",
+  "cell": "caddy/default",
+  "from": "n/a",
+  "to": "pass",
+  "version": "161.0.8219.4",
+  "text": "Google Chrome Beta 161.0.8219.4 on Boulder, verify the MTC served by caddy/default: was not applicable, now passed."
+ },
+ {
+  "date": "2026-12-22",
+  "kind": "verifier",
+  "id": "chrome-beta",
   "type": "first",
   "version": "161.0.8219.4",
   "text": "Google Chrome Beta 161.0.8219.4: first tested. Boulder: 8 of 8 checks passed. cactus: 0 of 9 checks passed."
