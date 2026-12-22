@@ -53,12 +53,13 @@ A fixed number of days in your configuration changes the result. [The full page]
 Every full run rewrites this part.
 
 <!-- matrix:start -->
-**Last full run: 22 Dec 2026.** 12 ACME clients, 7 servers, 13 TLS clients. "Failed" means failed in our set-up, with these versions.
+**Last full run: 22 Dec 2026.** 13 ACME clients, 7 servers, 13 TLS clients. "Failed" means failed in our set-up, with these versions.
 
 | ACME client | Version | Boulder: get an MTC | Boulder: renew | cactus: get an MTC | cactus: renew | Another way that worked |
 |---|---|---|---|---|---|---|
 | [acme-client (Node.js)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/acme-client-js/) | 5.4.0 | ⚠️ got a certificate, but not an MTC | not tested | ✅ yes | not tested | Boulder: get an MTC with our own ML-DSA-44 key (CSR) |
 | [acme.sh](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/acmesh/) | 3.1.9 (git f5e0d74) | ✅ yes | ✅ yes | ✅ yes | ✅ yes | – |
+| [Boreal ACME](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/boreal-acme/) | 0.1.2 | ✅ yes, with our own key (CSR) | – n/a | ✅ yes, with our own key (CSR) | – n/a | – |
 | [Caddy](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/caddy/) | 2.11.9 | ❌ failed: `ECDSA curve P-256 not allowed` | not tested | ✅ yes | ✅ yes | – |
 | [cert-manager](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/cert-manager/) | 1.22.0 | ❌ failed: `key size not supported: 2048` | ✅ yes | ✅ yes | ✅ yes | Boulder: get an MTC with our own ML-DSA-44 key (CSR); Boulder: get an MTC with the key type set to ML-DSA-44 |
 | [Certbot](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/clients/certbot/) | 5.12.1 | ❌ failed: `ECDSA curve P-384 not allowed` | not tested | ❌ failed: `less than 2 certificates in chain` | not tested | – |
