@@ -13,7 +13,7 @@ component id. It sources `../lib.sh` and answers these subcommands (unknown subc
 | Kind | Subcommand | What it must do |
 |---|---|---|
 | all | `meta` | print one line of JSON: `{"name": "…", "homepage": "…", "kind": "client"}` (no network) |
-| all | `install` | install it (pinned version, checksum or commit); print the exact version on the LAST line |
+| all | `install` | install it (pinned version, checksum or commit; the Chrome verifiers are the exception: they install Google's current Stable or Beta package, because that is what people run, and the exact version is recorded per run); print the exact version on the LAST line |
 | client | `steps` | print the ordered steps, e.g. `issue renew` |
 | client | `<step>` | run that step against `$DIR_URL` for `$DOMAIN` (HTTP-01, port 80, standalone). On success write the PEM it would serve to `$CERTS/<id>.crt` and the key to `$CERTS/<id>.key` (`save_cert`). Exit 0 = success |
 | server | `variants` | print the variant names, e.g. `default seclevel0` |
