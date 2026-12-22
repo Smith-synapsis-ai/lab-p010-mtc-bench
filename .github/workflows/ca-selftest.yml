@@ -221,6 +221,26 @@ jobs:
         if: always() && steps.mtc.outputs.logs-command
         run: ${{ steps.mtc.outputs.logs-command }} | tail -n 40
 
+  readme-example:
+    name: The lego example of ca/README.md with the released v1
+    if: github.event_name == 'workflow_dispatch'   # after moving the tag v1, start this workflow by hand
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1
+        id: mtc
+      - name: Get a Merkle Tree Certificate, then renew it
+        env:
+          DIRECTORY_URL: ${{ steps.mtc.outputs.directory-url }}
+          PROFILE: ${{ steps.mtc.outputs.profile }}
+          DOMAIN: lego.${{ steps.mtc.outputs.domain-suffix }}
+        run: |
+          curl -sSfL https://github.com/go-acme/lego/releases/download/v5.10.3/lego_v5.10.3_linux_amd64.tar.gz | tar -xz lego
+          sudo ./lego run --server "$DIRECTORY_URL" --accept-tos --http --key-type MLDSA44 --profile "$PROFILE" --domains "$DOMAIN" --path "$PWD/lego-data"
+          sudo ./lego run --server "$DIRECTORY_URL" --accept-tos --http --key-type MLDSA44 --profile "$PROFILE" --domains "$DOMAIN" --path "$PWD/lego-data" \
+            --renew-force --no-random-sleep --ari-disable
+      - run: sudo cat "lego-data/certificates/lego.${{ steps.mtc.outputs.domain-suffix }}.crt" | openssl x509 -noout -text | grep -m1 'Signature Algorithm: 1.3.6.1.5.5.7.6.67'
+
   unsupported-runner:
     name: Clear error on Windows
     runs-on: windows-latest

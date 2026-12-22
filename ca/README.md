@@ -104,7 +104,7 @@ Is the certificate an MTC? Its signature algorithm must be `1.3.6.1.5.5.7.6.67`.
 openssl x509 -in cert.pem -noout -text | grep -m1 'Signature Algorithm: 1.3.6.1.5.5.7.6.67'
 ```
 
-Is it valid? Most TLS software cannot check an MTC yet. In our daily tests, OpenSSL's `feature/merkle-tree-certificates` branch and BoringSSL's main branch verify the MTCs from Boulder ([current results](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/)). With the OpenSSL branch:
+Is it valid? Most TLS software cannot check an MTC yet. In our tests, OpenSSL's `feature/merkle-tree-certificates` branch and BoringSSL's main branch verify the MTCs from Boulder, and so did Chrome Beta 161 with the MTC CA in its enterprise policy `CACertificates` ([current results](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/)). With the OpenSSL branch:
 
 ```sh
 openssl s_client -connect localhost:443 -servername test.example.com -verify_hostname test.example.com \
@@ -129,7 +129,7 @@ openssl s_client -connect localhost:443 -servername test.example.com -verify_hos
 - One CA per job. Self-hosted runners and jobs with `container:` are not tested. There is no clean-up step, because GitHub throws the runner away.
 - MTCs are an IETF draft. This Boulder and cactus implement draft -07. Let's Encrypt's staging service can run a newer or different Boulder.
 - Boulder issues only standalone MTCs, no landmark-relative ones. cactus offers both.
-- An MTC from this Boulder carries two cosignatures: one of the CA and one of a test mirror that runs beside it. No public mirror signs it. An MTC from cactus carries only the cosignature of the CA. So a verifier with a policy about public mirrors, as browsers have, does not accept either.
+- An MTC from this Boulder carries two cosignatures: one of the CA and one of a test mirror that runs beside it. No public mirror signs it. An MTC from cactus carries only the cosignature of the CA. So a TLS client that asks for cosignatures from public mirrors refuses both, unless you add the CA to it as a local trust anchor and it then skips that rule.
 
 ## Other ways to test
 
