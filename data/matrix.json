@@ -3767,8 +3767,8 @@
    "name": "rustls (through xh)",
    "homepage": "https://github.com/rustls/rustls",
    "versions": {
-    "boulder": "0.23.48 (xh 0.26.3)",
-    "cactus": "0.23.48 (xh 0.26.3)"
+    "boulder": "0.23.46 (xh 0.26.3)",
+    "cactus": "0.23.46 (xh 0.26.3)"
    },
    "cells": {
     "boulder": {

@@ -972,7 +972,7 @@
    "kind": "version",
    "of": "verifier",
    "id": "rustls",
-   "version": "0.23.48 (xh 0.26.3)"
+   "version": "0.23.46 (xh 0.26.3)"
   },
   {
    "ca": "boulder",
@@ -5781,7 +5781,7 @@
    "kind": "version",
    "of": "verifier",
    "id": "rustls",
-   "version": "0.23.48 (xh 0.26.3)"
+   "version": "0.23.46 (xh 0.26.3)"
   },
   {
    "ca": "cactus",

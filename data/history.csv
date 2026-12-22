@@ -196,7 +196,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,apache/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,boulder,verifier,openssl-mtcbranch,apache/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,boulder,verifier,python,apache/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,boulder,verifier,rustls,apache/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,boulder,verifier,rustls,apache/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,boulder,verifier,boringssl-libpki,caddy/default,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,boringssl,caddy/default,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,curl,caddy/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -206,7 +206,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,caddy/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,boulder,verifier,openssl-mtcbranch,caddy/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,boulder,verifier,python,caddy/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,boulder,verifier,rustls,caddy/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,boulder,verifier,rustls,caddy/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,boulder,verifier,boringssl-libpki,haproxy/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,boringssl,haproxy/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,curl,haproxy/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -216,7 +216,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,haproxy/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,boulder,verifier,openssl-mtcbranch,haproxy/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,boulder,verifier,python,haproxy/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,boulder,verifier,rustls,haproxy/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,boulder,verifier,rustls,haproxy/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,boulder,verifier,boringssl-libpki,nginx/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,boringssl,nginx/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,curl,nginx/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -226,7 +226,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,nginx/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,boulder,verifier,openssl-mtcbranch,nginx/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,boulder,verifier,python,nginx/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,boulder,verifier,rustls,nginx/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,boulder,verifier,rustls,nginx/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,boulder,verifier,boringssl-libpki,nginx/docker-image,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,boringssl,nginx/docker-image,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,curl,nginx/docker-image,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -236,7 +236,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,nginx/docker-image,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,boulder,verifier,openssl-mtcbranch,nginx/docker-image,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,boulder,verifier,python,nginx/docker-image,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,boulder,verifier,rustls,nginx/docker-image,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,boulder,verifier,rustls,nginx/docker-image,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,boulder,verifier,boringssl-libpki,nodejs/default,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,boringssl,nodejs/default,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,curl,nodejs/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -246,7 +246,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,nodejs/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,boulder,verifier,openssl-mtcbranch,nodejs/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,boulder,verifier,python,nodejs/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,boulder,verifier,rustls,nodejs/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,boulder,verifier,rustls,nodejs/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,boulder,verifier,boringssl-libpki,nodejs/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,boringssl,nodejs/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,curl,nodejs/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -256,7 +256,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,nodejs/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,boulder,verifier,openssl-mtcbranch,nodejs/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,boulder,verifier,python,nodejs/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,boulder,verifier,rustls,nodejs/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,boulder,verifier,rustls,nodejs/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,boulder,verifier,boringssl-libpki,openssl-distro/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,boringssl,openssl-distro/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,curl,openssl-distro/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -266,7 +266,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,openssl-distro/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,boulder,verifier,openssl-mtcbranch,openssl-distro/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,boulder,verifier,python,openssl-distro/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,boulder,verifier,rustls,openssl-distro/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,boulder,verifier,rustls,openssl-distro/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,boulder,verifier,boringssl-libpki,openssl-mtcbranch/default,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,boringssl,openssl-mtcbranch/default,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,boulder,verifier,curl,openssl-mtcbranch/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -276,7 +276,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,openssl-mtcbranch/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,boulder,verifier,openssl-mtcbranch,openssl-mtcbranch/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,boulder,verifier,python,openssl-mtcbranch/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,boulder,verifier,rustls,openssl-mtcbranch/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,boulder,verifier,rustls,openssl-mtcbranch/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,boulder,control,tampered,verify,fail,,merkle-tree-certificate-subtree-is-not-trusted,51033696620
 2026-12-22,boulder,control,wrong-ca,verify,fail,,no-trusted-merkle-tree-certificate-ca-for-the-issuer,51033696620
 2026-12-22,boulder,scenario,dual-cert,nginx: start,pass,OpenSSL 3.5.5 on the servers,,51033696620
@@ -414,7 +414,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,apache/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,cactus,verifier,openssl-mtcbranch,apache/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,cactus,verifier,python,apache/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,cactus,verifier,rustls,apache/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,cactus,verifier,rustls,apache/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,cactus,verifier,boringssl-libpki,caddy/default,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51033696620
 2026-12-22,cactus,verifier,boringssl,caddy/default,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,cactus,verifier,curl,caddy/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -424,7 +424,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,caddy/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,cactus,verifier,openssl-mtcbranch,caddy/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,cactus,verifier,python,caddy/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,cactus,verifier,rustls,caddy/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,cactus,verifier,rustls,caddy/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,cactus,verifier,boringssl-libpki,haproxy/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51033696620
 2026-12-22,cactus,verifier,boringssl,haproxy/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,cactus,verifier,curl,haproxy/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -434,7 +434,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,haproxy/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,cactus,verifier,openssl-mtcbranch,haproxy/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,cactus,verifier,python,haproxy/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,cactus,verifier,rustls,haproxy/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,cactus,verifier,rustls,haproxy/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,cactus,verifier,boringssl-libpki,nginx/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51033696620
 2026-12-22,cactus,verifier,boringssl,nginx/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,cactus,verifier,curl,nginx/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -444,7 +444,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,nginx/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,cactus,verifier,openssl-mtcbranch,nginx/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,cactus,verifier,python,nginx/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,cactus,verifier,rustls,nginx/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,cactus,verifier,rustls,nginx/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,cactus,verifier,boringssl-libpki,nginx/docker-image,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51033696620
 2026-12-22,cactus,verifier,boringssl,nginx/docker-image,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,cactus,verifier,curl,nginx/docker-image,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -454,7 +454,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,nginx/docker-image,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,cactus,verifier,openssl-mtcbranch,nginx/docker-image,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,cactus,verifier,python,nginx/docker-image,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,cactus,verifier,rustls,nginx/docker-image,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,cactus,verifier,rustls,nginx/docker-image,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,cactus,verifier,boringssl-libpki,nodejs/default,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51033696620
 2026-12-22,cactus,verifier,boringssl,nodejs/default,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,cactus,verifier,curl,nodejs/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -464,7 +464,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,nodejs/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,cactus,verifier,openssl-mtcbranch,nodejs/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,cactus,verifier,python,nodejs/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,cactus,verifier,rustls,nodejs/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,cactus,verifier,rustls,nodejs/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,cactus,verifier,boringssl-libpki,nodejs/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51033696620
 2026-12-22,cactus,verifier,boringssl,nodejs/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,cactus,verifier,curl,nodejs/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -474,7 +474,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,nodejs/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,cactus,verifier,openssl-mtcbranch,nodejs/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,cactus,verifier,python,nodejs/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,cactus,verifier,rustls,nodejs/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,cactus,verifier,rustls,nodejs/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,cactus,verifier,boringssl-libpki,openssl-distro/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51033696620
 2026-12-22,cactus,verifier,boringssl,openssl-distro/seclevel0,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,cactus,verifier,curl,openssl-distro/seclevel0,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -484,7 +484,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,openssl-distro/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,cactus,verifier,openssl-mtcbranch,openssl-distro/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,cactus,verifier,python,openssl-distro/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,cactus,verifier,rustls,openssl-distro/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,cactus,verifier,rustls,openssl-distro/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,cactus,verifier,boringssl-libpki,openssl-mtcbranch/default,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51033696620
 2026-12-22,cactus,verifier,boringssl,openssl-mtcbranch/default,pass,main 44fd761 (2026-12-21),,51033696620
 2026-12-22,cactus,verifier,curl,openssl-mtcbranch/default,fail,8.18.0,unable-to-get-local-issuer-certificate,51033696620
@@ -494,7 +494,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,openssl-mtcbranch/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51033696620
 2026-12-22,cactus,verifier,openssl-mtcbranch,openssl-mtcbranch/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51033696620
 2026-12-22,cactus,verifier,python,openssl-mtcbranch/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51033696620
-2026-12-22,cactus,verifier,rustls,openssl-mtcbranch/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
+2026-12-22,cactus,verifier,rustls,openssl-mtcbranch/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51033696620
 2026-12-22,cactus,control,tampered,verify,fail,,merkle-tree-certificate-subtree-is-not-trusted,51033696620
 2026-12-22,cactus,scenario,dual-cert,nginx: start,pass,OpenSSL 3.5.5 on the servers,,51033696620
 2026-12-22,cactus,scenario,dual-cert,nginx: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51033696620
@@ -639,7 +639,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,apache/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,boulder,verifier,openssl-mtcbranch,apache/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,boulder,verifier,python,apache/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,boulder,verifier,rustls,apache/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,rustls,apache/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,boulder,verifier,boringssl-libpki,caddy/default,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,boringssl,caddy/default,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,chrome-beta,caddy/default,n/a,161.0.8219.4,,51050075769
@@ -652,7 +652,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,caddy/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,boulder,verifier,openssl-mtcbranch,caddy/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,boulder,verifier,python,caddy/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,boulder,verifier,rustls,caddy/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,rustls,caddy/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,boulder,verifier,boringssl-libpki,haproxy/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,boringssl,haproxy/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,chrome-beta,haproxy/seclevel0,pass,161.0.8219.4,,51050075769
@@ -665,7 +665,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,haproxy/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,boulder,verifier,openssl-mtcbranch,haproxy/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,boulder,verifier,python,haproxy/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,boulder,verifier,rustls,haproxy/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,rustls,haproxy/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,boulder,verifier,boringssl-libpki,nginx/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,boringssl,nginx/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,chrome-beta,nginx/seclevel0,pass,161.0.8219.4,,51050075769
@@ -678,7 +678,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,nginx/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,boulder,verifier,openssl-mtcbranch,nginx/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,boulder,verifier,python,nginx/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,boulder,verifier,rustls,nginx/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,rustls,nginx/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,boulder,verifier,boringssl-libpki,nginx/docker-image,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,boringssl,nginx/docker-image,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,chrome-beta,nginx/docker-image,pass,161.0.8219.4,,51050075769
@@ -691,7 +691,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,nginx/docker-image,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,boulder,verifier,openssl-mtcbranch,nginx/docker-image,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,boulder,verifier,python,nginx/docker-image,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,boulder,verifier,rustls,nginx/docker-image,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,rustls,nginx/docker-image,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,boulder,verifier,boringssl-libpki,nodejs/default,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,boringssl,nodejs/default,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,chrome-beta,nodejs/default,pass,161.0.8219.4,,51050075769
@@ -704,7 +704,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,nodejs/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,boulder,verifier,openssl-mtcbranch,nodejs/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,boulder,verifier,python,nodejs/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,boulder,verifier,rustls,nodejs/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,rustls,nodejs/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,boulder,verifier,boringssl-libpki,nodejs/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,boringssl,nodejs/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,chrome-beta,nodejs/seclevel0,pass,161.0.8219.4,,51050075769
@@ -717,7 +717,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,nodejs/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,boulder,verifier,openssl-mtcbranch,nodejs/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,boulder,verifier,python,nodejs/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,boulder,verifier,rustls,nodejs/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,rustls,nodejs/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,boulder,verifier,boringssl-libpki,openssl-distro/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,boringssl,openssl-distro/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,chrome-beta,openssl-distro/seclevel0,pass,161.0.8219.4,,51050075769
@@ -730,7 +730,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,openssl-distro/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,boulder,verifier,openssl-mtcbranch,openssl-distro/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,boulder,verifier,python,openssl-distro/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,boulder,verifier,rustls,openssl-distro/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,rustls,openssl-distro/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,boulder,verifier,boringssl-libpki,openssl-mtcbranch/default,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,boringssl,openssl-mtcbranch/default,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,boulder,verifier,chrome-beta,openssl-mtcbranch/default,pass,161.0.8219.4,,51050075769
@@ -743,7 +743,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,boulder,verifier,openssl-distro,openssl-mtcbranch/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,boulder,verifier,openssl-mtcbranch,openssl-mtcbranch/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,boulder,verifier,python,openssl-mtcbranch/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,boulder,verifier,rustls,openssl-mtcbranch/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,boulder,verifier,rustls,openssl-mtcbranch/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,boulder,control,tampered,verify,fail,,merkle-tree-certificate-subtree-is-not-trusted,51050075769
 2026-12-22,boulder,control,wrong-ca,verify,fail,,no-trusted-merkle-tree-certificate-ca-for-the-issuer,51050075769
 2026-12-22,boulder,scenario,dual-cert,nginx: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
@@ -884,7 +884,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,apache/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,cactus,verifier,openssl-mtcbranch,apache/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,cactus,verifier,python,apache/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,cactus,verifier,rustls,apache/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,rustls,apache/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,cactus,verifier,boringssl-libpki,caddy/default,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
 2026-12-22,cactus,verifier,boringssl,caddy/default,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,cactus,verifier,chrome-beta,caddy/default,fail,161.0.8219.4,net-err-cert-invalid,51050075769
@@ -897,7 +897,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,caddy/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,cactus,verifier,openssl-mtcbranch,caddy/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,cactus,verifier,python,caddy/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,cactus,verifier,rustls,caddy/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,rustls,caddy/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,cactus,verifier,boringssl-libpki,haproxy/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
 2026-12-22,cactus,verifier,boringssl,haproxy/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,cactus,verifier,chrome-beta,haproxy/seclevel0,fail,161.0.8219.4,net-err-cert-invalid,51050075769
@@ -910,7 +910,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,haproxy/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,cactus,verifier,openssl-mtcbranch,haproxy/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,cactus,verifier,python,haproxy/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,cactus,verifier,rustls,haproxy/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,rustls,haproxy/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,cactus,verifier,boringssl-libpki,nginx/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
 2026-12-22,cactus,verifier,boringssl,nginx/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,cactus,verifier,chrome-beta,nginx/seclevel0,fail,161.0.8219.4,net-err-cert-invalid,51050075769
@@ -923,7 +923,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,nginx/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,cactus,verifier,openssl-mtcbranch,nginx/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,cactus,verifier,python,nginx/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,cactus,verifier,rustls,nginx/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,rustls,nginx/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,cactus,verifier,boringssl-libpki,nginx/docker-image,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
 2026-12-22,cactus,verifier,boringssl,nginx/docker-image,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,cactus,verifier,chrome-beta,nginx/docker-image,fail,161.0.8219.4,net-err-cert-invalid,51050075769
@@ -936,7 +936,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,nginx/docker-image,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,cactus,verifier,openssl-mtcbranch,nginx/docker-image,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,cactus,verifier,python,nginx/docker-image,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,cactus,verifier,rustls,nginx/docker-image,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,rustls,nginx/docker-image,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,cactus,verifier,boringssl-libpki,nodejs/default,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
 2026-12-22,cactus,verifier,boringssl,nodejs/default,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,cactus,verifier,chrome-beta,nodejs/default,fail,161.0.8219.4,net-err-cert-invalid,51050075769
@@ -949,7 +949,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,nodejs/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,cactus,verifier,openssl-mtcbranch,nodejs/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,cactus,verifier,python,nodejs/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,cactus,verifier,rustls,nodejs/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,rustls,nodejs/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,cactus,verifier,boringssl-libpki,nodejs/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
 2026-12-22,cactus,verifier,boringssl,nodejs/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,cactus,verifier,chrome-beta,nodejs/seclevel0,fail,161.0.8219.4,net-err-cert-invalid,51050075769
@@ -962,7 +962,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,nodejs/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,cactus,verifier,openssl-mtcbranch,nodejs/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,cactus,verifier,python,nodejs/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,cactus,verifier,rustls,nodejs/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,rustls,nodejs/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,cactus,verifier,boringssl-libpki,openssl-distro/seclevel0,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
 2026-12-22,cactus,verifier,boringssl,openssl-distro/seclevel0,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,cactus,verifier,chrome-beta,openssl-distro/seclevel0,fail,161.0.8219.4,net-err-cert-invalid,51050075769
@@ -975,7 +975,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,openssl-distro/seclevel0,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,cactus,verifier,openssl-mtcbranch,openssl-distro/seclevel0,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,cactus,verifier,python,openssl-distro/seclevel0,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,cactus,verifier,rustls,openssl-distro/seclevel0,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,rustls,openssl-distro/seclevel0,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,cactus,verifier,boringssl-libpki,openssl-mtcbranch/default,fail,main 44fd761 (2026-12-21),empty-subject-and-subjectaltname-is-not-critical,51050075769
 2026-12-22,cactus,verifier,boringssl,openssl-mtcbranch/default,pass,main 44fd761 (2026-12-21),,51050075769
 2026-12-22,cactus,verifier,chrome-beta,openssl-mtcbranch/default,fail,161.0.8219.4,net-err-cert-invalid,51050075769
@@ -988,7 +988,7 @@ date,ca,kind,id,step,outcome,version,error_slug,run
 2026-12-22,cactus,verifier,openssl-distro,openssl-mtcbranch/default,fail,3.5.5,unable-to-get-local-issuer-certificate,51050075769
 2026-12-22,cactus,verifier,openssl-mtcbranch,openssl-mtcbranch/default,pass,4.2.0-dev (feature/merkle-tree-certificates f162afa),,51050075769
 2026-12-22,cactus,verifier,python,openssl-mtcbranch/default,fail,3.14.4 (OpenSSL 3.5.5 27 Jan 2026),unable-to-get-local-issuer-certificate,51050075769
-2026-12-22,cactus,verifier,rustls,openssl-mtcbranch/default,fail,0.23.48 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
+2026-12-22,cactus,verifier,rustls,openssl-mtcbranch/default,fail,0.23.46 (xh 0.26.3),invalid-peer-certificate-unsupportedsignaturealgorithmcontext,51050075769
 2026-12-22,cactus,control,tampered,verify,fail,,merkle-tree-certificate-subtree-is-not-trusted,51050075769
 2026-12-22,cactus,scenario,dual-cert,nginx: start,pass,OpenSSL 3.5.5 on the servers,,51050075769
 2026-12-22,cactus,scenario,dual-cert,nginx: openssl-mtcbranch,pass,OpenSSL 3.5.5 on the servers,,51050075769

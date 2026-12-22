@@ -54,7 +54,7 @@ The daily run rewrites this part.
 | [OpenSSL s\_client (Ubuntu)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/openssl-distro/) | 3.5.5 | ❌ 0 of 9 servers: `unable to get local issuer certificate` | ❌ 0 of 9 servers: `unable to get local issuer certificate` |
 | [OpenSSL s\_client, MTC branch](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/openssl-mtcbranch/) | 4.2.0-dev (feature/merkle-tree-certificates f162afa) | ✅ 9 of 9 servers | ✅ 9 of 9 servers |
 | [Python ssl module](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/python/) | 3.14.4 (OpenSSL 3.5.5 27 Jan 2026) | ❌ 0 of 9 servers: `unable to get local issuer certificate` | ❌ 0 of 9 servers: `unable to get local issuer certificate` |
-| [rustls (through xh)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/rustls/) | 0.23.48 (xh 0.26.3) | ❌ 0 of 9 servers: `invalid peer certificate: UnsupportedSignatureAlgorithmContext` | ❌ 0 of 9 servers: `invalid peer certificate: UnsupportedSignatureAlgorithmContext` |
+| [rustls (through xh)](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/verifiers/rustls/) | 0.23.46 (xh 0.26.3) | ❌ 0 of 9 servers: `invalid peer certificate: UnsupportedSignatureAlgorithmContext` | ❌ 0 of 9 servers: `invalid peer certificate: UnsupportedSignatureAlgorithmContext` |
 
 | Whole set-up | Checks passed with Boulder | Checks passed with cactus |
 |---|---|---|

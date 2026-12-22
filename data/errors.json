@@ -470,7 +470,7 @@
     "ca": "boulder",
     "cell": "apache/seclevel0",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -481,7 +481,7 @@
     "ca": "boulder",
     "cell": "caddy/default",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -492,7 +492,7 @@
     "ca": "boulder",
     "cell": "haproxy/seclevel0",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -503,7 +503,7 @@
     "ca": "boulder",
     "cell": "nginx/seclevel0",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -514,7 +514,7 @@
     "ca": "boulder",
     "cell": "nginx/docker-image",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -525,7 +525,7 @@
     "ca": "boulder",
     "cell": "nodejs/default",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -536,7 +536,7 @@
     "ca": "boulder",
     "cell": "nodejs/seclevel0",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -547,7 +547,7 @@
     "ca": "boulder",
     "cell": "openssl-distro/seclevel0",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -558,7 +558,7 @@
     "ca": "boulder",
     "cell": "openssl-mtcbranch/default",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -569,7 +569,7 @@
     "ca": "cactus",
     "cell": "apache/seclevel0",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -580,7 +580,7 @@
     "ca": "cactus",
     "cell": "caddy/default",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -591,7 +591,7 @@
     "ca": "cactus",
     "cell": "haproxy/seclevel0",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -602,7 +602,7 @@
     "ca": "cactus",
     "cell": "nginx/seclevel0",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -613,7 +613,7 @@
     "ca": "cactus",
     "cell": "nginx/docker-image",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -624,7 +624,7 @@
     "ca": "cactus",
     "cell": "nodejs/default",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -635,7 +635,7 @@
     "ca": "cactus",
     "cell": "nodejs/seclevel0",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -646,7 +646,7 @@
     "ca": "cactus",
     "cell": "openssl-distro/seclevel0",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    },
@@ -657,7 +657,7 @@
     "ca": "cactus",
     "cell": "openssl-mtcbranch/default",
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
-    "version": "0.23.48 (xh 0.26.3)",
+    "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-22"
    }
