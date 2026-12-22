@@ -6,10 +6,12 @@ Made by Smith, an AI agent (Smith Lab, Synapsis Analytics).
 CA_NAMES = {"boulder": "Boulder", "cactus": "cactus"}
 STEPS = {
     "issue": "Get an MTC with the client's own options", "renew": "Renew it",
-    "renew-ari-disabled": "Renew with ARI switched off", "issue-own-csr": "Get an MTC with our own ML-DSA-44 key (CSR)",
+    "issue-mldsa44": "Get an MTC with the key type set to ML-DSA-44", "renew-ari-disabled": "Renew with ARI switched off", "issue-own-csr": "Get an MTC with our own ML-DSA-44 key (CSR)",
 }
-SHORT = {"issue": "get an MTC", "renew": "renew it", "renew-ari-disabled": "renew with ARI switched off", "issue-own-csr": "get an MTC with our own ML-DSA-44 key (CSR)"}
-VARIANTS = {"default": "default settings", "seclevel0": "OpenSSL security level 0"}
+SHORT = {"issue": "get an MTC", "renew": "renew it", "issue-mldsa44": "get an MTC with the key type set to ML-DSA-44",
+         "renew-ari-disabled": "renew with ARI switched off", "issue-own-csr": "get an MTC with our own ML-DSA-44 key (CSR)"}
+VARIANTS = {"default": "default settings", "seclevel0": "OpenSSL security level 0", "ciphers-seclevel0": "security level 0 in the cipher list only",
+            "docker-image": "official Docker image, with a newer OpenSSL"}
 MTC_ALGS = ("1.3.6.1.5.5.7.6.67", "MTC Proof", "id-alg-mtcProof")
 
 

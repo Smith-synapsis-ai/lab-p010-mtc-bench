@@ -103,6 +103,19 @@ def load(root):
                     r["error_slug"] = errorline.slug(r["error_core"]) or None
                 elif r["outcome"] == "n/a":
                     r["reason"] = not_applicable(lines)
+                own = [x[7:].strip() for x in lines if x.startswith("bench: ")]      # our script's words, never shown as the program's error
+                if own and r["outcome"] == "fail":
+                    r["note"] = errorline.tidy(own[-1])
+                    if r["kind"] == "client" and "not a Merkle Tree Certificate" in own[-1]:
+                        r["got"], r["error"], r["error_core"], r["error_slug"] = "not-mtc", None, None, None
+                served = [x[7:].strip() for x in lines if x.startswith("served: ")]  # which certificate a two-certificate server sent
+                served = str(r.get("served") or (served[-1] if served else ""))
+                r["served"] = errorline.tidy(served) if r["kind"] == "scenario" and served != "unknown" else ""
+                if r["kind"] == "scenario" and r.get("expect") == "fail" and r["outcome"] in ("pass", "fail"):
+                    # a check inside a set-up that must fail: a refusal is the good result, and no error page is made of it
+                    r["note"] = "This check must fail" + (", and it did" if r["outcome"] == "fail" else ", but it did not")
+                    r["outcome"] = "pass" if r["outcome"] == "fail" else "fail"
+                    r["error"] = r["error_core"] = r["error_slug"] = None
                 r["command"], r["log_tail"] = errorline.tidy(command), log_tail(lines)
             out.setdefault(ca, []).append(r)
     return out
@@ -117,16 +130,16 @@ def controls_hold(records):
 
 def public(r):
     keys = ("ca", "kind", "of", "id", "server", "variant", "step", "cell", "expect", "exit", "secs", "outcome", "error", "error_core", "error_slug", "reason", "command", "log_tail", "version", "meta",
-            "name", "sha256", "sig_alg", "got", "new", "ref", "pem_blocks", "note")
+            "name", "sha256", "sig_alg", "got", "new", "ref", "pem_blocks", "note", "served")
     return {k: r[k] for k in keys if r.get(k) not in (None, "")}
 
 
 def cell_of(r, today, prev):
     c = {"outcome": r["outcome"], "exit": r["exit"], "tested": today}
-    for k in ("secs", "error", "error_core", "error_slug", "reason", "command", "got", "sig_alg", "note"):
+    for k in ("secs", "error", "error_core", "error_slug", "reason", "command", "got", "sig_alg", "note", "served"):
         if r.get(k) not in (None, ""):
             c[k] = r[k]
-    if r["outcome"] in ("fail", "timeout") or r["kind"] == "scenario":
+    if facts.result(r) != "pass" and r["outcome"] != "n/a":
         c["log_tail"] = r["log_tail"]
     same = prev and facts.result(prev) == facts.result(c) and prev.get("error_slug") == c.get("error_slug")
     c["since"] = prev.get("since", today) if same else today
@@ -292,7 +305,7 @@ def collect(artifacts, data_dir, run_url="", now=None, readme_file=None):
             elif r["kind"] == "meta" and isinstance(r.get("meta"), dict):
                 metas[(ca, str(r.get("of") or r["meta"].get("kind") or ""), r["id"])] = r["meta"]
                 metas.setdefault((ca, "", r["id"]), r["meta"])
-            elif r["kind"] == "install" and r.get("exit"):
+            elif r["kind"] == "install" and r.get("exit") not in (None, 0, 77):    # 77: does not apply with this CA
                 kind = str(r.get("of") or "")
                 if kind in KINDS:
                     warnings.append(f"{ca}: {kind} {r['id']}: could not be installed (exit {r['exit']}), no new result")

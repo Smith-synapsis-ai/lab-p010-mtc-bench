@@ -224,6 +224,10 @@ class Comp:
         did, failed = {"client": ("got an MTC", "failed"), "server": ("served an MTC", "failed"), "verifier": ("verified an MTC", "failed to verify an MTC"), "scenario": ("", "")}[self.kind]
         if self.overall == "n/a":
             return f"We have no result for {self.name} yet." if self.kind != "scenario" else "We have no result yet."
+        if self.kind == "scenario" and self.overall == "other" and len(self.groups()) > 1:
+            full = [g for g, ok in self.groups().items() if ok]
+            part = [g for g, ok in self.groups().items() if not ok]
+            return "In our set-up, " + (f"every check passed with: {', '.join(full)}. " if full else "") + (f"{'Some' if full else 'some'} checks failed with: {', '.join(part)}." if part else "")
         if self.kind == "scenario":
             return {"yes": "Every check passed in our set-up.", "no": "It failed in our set-up.", "other": "Some checks passed and some failed in our set-up."}[self.overall]
         if self.overall == "other":
@@ -231,11 +235,31 @@ class Comp:
             return f"{self.label} {did} in our set-up, but {'only with a changed setting' if changed else 'not in every case'}."
         return f"{self.label} {did if self.overall == 'yes' else failed} in our set-up."
 
+    def sent(self) -> list:
+        """With two certificates, a check can pass because the server sent the other one. Say where the MTC was used."""
+        got = {}
+        for cells in self.cells.values():
+            for k, c in cells.items():
+                if ": " in k and c.get("served"):
+                    got.setdefault(k.split(": ")[0].replace("-", " "), set()).add(c["served"] == "MTC")
+        mtc, never = [g for g, x in got.items() if True in x], [g for g, x in got.items() if True not in x]
+        return ([f"These sent the MTC to at least one client: {', '.join(mtc)}."] if mtc else []) + ([f"These sent the ECDSA certificate to every client and never the MTC: {', '.join(never)}."] if never else [])
+
+    def groups(self) -> dict:
+        """Checks named "nginx: curl" belong to the group nginx. {group: every check passed}, over all CAs."""
+        out = {}
+        for cells in self.cells.values():
+            for k, c in cells.items():
+                if ": " in k and c["outcome"] != "n/a":
+                    g = k.split(": ")[0].replace("-", " ")
+                    out[g] = out.get(g, True) and facts.good(c)
+        return out
+
     def answer(self) -> str:
         same = {}                                      # CAs with the same outcome share one sentence
         for ca in self.cas:
             same.setdefault(self.ca_sentence(ca, "\0"), []).append(facts.ca_name(ca))
-        return " ".join([self.verdict()] + [s.replace("\0", listing(names)) for s, names in same.items()])
+        return " ".join([self.verdict()] + self.sent() + [s.replace("\0", listing(names)) for s, names in same.items()])
 
 
 class Site:
@@ -340,7 +364,7 @@ def badge(kind, verdict, text=None) -> str:
 
 def outcome_badge(c) -> str:
     if c.get("got"):
-        return badge("client", "other", {"not-mtc": "Not an MTC", "no-cert": "No certificate", "same-cert": "Not renewed"}[c["got"]]) + soft(esc(facts.NOT_ENOUGH[c["got"]]))
+        return badge("client", "other", {"not-mtc": "Not an MTC", "no-cert": "No certificate", "same-cert": "Not renewed"}[c["got"]]) + ("" if c.get("note") else soft(esc(facts.NOT_ENOUGH[c["got"]])))
     v, t = {"pass": ("yes", "Passed"), "fail": ("no", "Failed"), "timeout": ("no", "Timed out"), "n/a": ("n/a", "Not applicable")}[c["outcome"]]
     return badge("scenario", v, t)
 
@@ -423,6 +447,10 @@ def cell_html(c, up) -> str:
         out += soft(quoted(c, up))
     elif c["outcome"] == "n/a" and c.get("reason"):
         out += soft(esc(clip(c["reason"], 160)))
+    if c.get("note"):
+        out += soft(esc(c["note"][:1].upper() + c["note"][1:]))
+    if c.get("served"):
+        out += soft(f"Certificate sent: {esc(c['served'])}")
     return out + (soft(f"from {day(c['tested'])}") if c.get("stale") else "")
 
 
@@ -540,6 +568,8 @@ def errors_section(c: Comp) -> str:
     for slug, items in seen.items():
         x = items[0][2]
         where = "Printed in: " + "; ".join(f"{facts.ca_name(ca)}, {c.cell_name(k)}" for ca, k, _ in items[:8]) + (f"; and {len(items) - 8} more" if len(items) > 8 else "") + "."
+        if x.get("got"):
+            continue
         if x.get("error_slug"):
             out.append(f"<h2>What it printed: <code>{esc(clip(x['error_core'], 140))}</code></h2>{pre(x['error'], True)}<p class=\"soft\">{esc(where)}</p>"
                        + note_html(note_for(c.site, slug)) + f'<p><a href="../../errors/{esc(slug)}/">More about this error</a></p>')

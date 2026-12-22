@@ -78,8 +78,29 @@ class ErrorLine(unittest.TestCase):
                                          "[Tue Dec 22 09:31:23.123456 2026] [ssl:emerg] [pid 11:tid 12] SSL Library Error: error:0A00018E:SSL routines::ca md too weak\n")), "ca md too weak")
         self.assertIn("ca md too weak", el.pick("[ALERT]    (1234) : config : parsing [/tmp/tmp.abc/h.cfg:9] : 'bind :9446' : unable to load certificate: ca md too weak.\n"))
         self.assertEqual(el.core(el.pick("Traceback (most recent call last):\n  File \"x.py\", line 3\nssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)\n")),
-                         "unable to get local issuer certificate (_ssl.c:1081)")
+                         "unable to get local issuer certificate")
         self.assertEqual(el.pick("Error: self-signed certificate\n    at TLSSocket.x (node:_tls_wrap:1)\n"), "Error: self-signed certificate")
+
+    def test_problem_document_over_several_lines(self):
+        log = '+ x\n  + ERROR: An error occurred while sending post-request to https://localhost:14443/acme/finalize/6/7 (Status 400)\n{\n  "type": "urn:ietf:params:acme:error:badCSR",\n  "detail": "Error finalizing order :: invalid public key in CSR: ECDSA curve P-384 not allowed",\n  "status": 400\n}\n'
+        self.assertEqual(el.core(el.pick(log)), "ECDSA curve P-384 not allowed")
+        self.assertEqual(el.core('"detail": "Error finalizing order :: invalid public key in CSR: key size not supported: 2048",'), "key size not supported: 2048")
+
+    def test_json_log_lines(self):
+        info = '{"level":"info","msg":"creating new account","error":"open x: no such file or directory"}\n'
+        retry = '{"level":"error","logger":"tls.obtain","msg":"will retry","error":"[a.com] Obtain: attempt 1: HTTP 400 urn:ietf:params:acme:error:badCSR - Error finalizing order :: invalid public key in CSR: ECDSA curve P-256 not allowed (ca=https://localhost:14443/directory)","attempt":1}\n'
+        self.assertEqual(el.core(el.pick(info + retry)), "ECDSA curve P-256 not allowed")
+        self.assertEqual(el.core(el.pick(info + '{"level":"error","msg":"loading: provisioning automation policy 0: unrecognized key type: mldsa44"}\n')), "unrecognized key type: mldsa44")
+
+    def test_go_rustls_node_powershell(self):
+        self.assertEqual(el.core('verified: no: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of "x509: cannot verify signature: algorithm unimplemented" while trying to verify candidate authority certificate "serial:58")'),
+                         "certificate signed by unknown authority")
+        self.assertEqual(el.core(el.pick("xh: error: error sending request for url (https://a:1/)\n\nCaused by:\n    0: client error (Connect)\n    1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8] }\n")),
+                         "invalid peer certificate: UnsupportedSignatureAlgorithmContext")
+        self.assertEqual(el.core("Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca"), "unable to verify the first certificate")
+        self.assertEqual(el.core('ERROR: Exception calling "GetPublicKey" with "0" argument(s): "algorithm identifier in public key not recognised: 2.16.840.1.101.3.4.3.17"'),
+                         "algorithm identifier in public key not recognised: 2.16.840.1.101.3.4.3.17")
+        self.assertEqual(el.slug("Fetching http://a.com/.well-known/acme-challenge/F2RW: Connection refused"), "fetching-connection-refused")
 
     def test_never_invents_text(self):
         for log in (NGINX, CERTBOT, LEGO, CURL, GO, SCLIENT, SSERVER, TAMPERED):
@@ -103,6 +124,10 @@ class ErrorLine(unittest.TestCase):
             self.assertNotIn("SECRET", text)
             self.assertTrue(text.startswith("a\n") and text.endswith("\nb"))
         self.assertNotIn("SECRET", el.clean("-----BEGIN PRIVATE KEY-----\nSECRET"))      # cut off in the middle
+
+    def test_session_secrets_are_removed(self):
+        text = el.clean("Protocol  : TLSv1.2\n    Master-Key: 617231EE\n    TLS session ticket:\n    0000 - b3 d7 83 9e 62 03 9d ff-cb ea b4 90 7c 16 b0 a9   ....b\n    Start Time: 1\n")
+        self.assertEqual(text, "Protocol  : TLSv1.2\n    Start Time: 1\n")
 
     def test_slug_ignores_what_changes_each_run(self):
         self.assertEqual(el.slug("no order for lego-boulder-bench.com 000000000000000000000003000000000001"), "no-order-for")
@@ -223,6 +248,10 @@ class Collect(unittest.TestCase):
         self.assertEqual(len(self.data("changes.json")), 2)
         self.assertEqual(self.data("errors.json")["ecdsa-curve-p-384-not-allowed"]["last_seen"], "2026-12-22")
 
+    def test_install_that_does_not_apply_is_no_warning(self):
+        m = self.run_once({"boulder": [({"kind": "install", "of": "scenario", "id": "landmark", "exit": 77}, "+ x\ncactus only\n"), self.server()]})
+        self.assertEqual((m["warnings"], [c["id"] for c in m["components"]]), ([], ["nginx"]))
+
     def test_missing_ca_keeps_old_cells(self):
         self.run_once({"boulder": [self.client()], "cactus": [self.client()]})
         m = self.run_once({"cactus": [self.client()], "boulder": [({"kind": "ca", "id": "boulder", "step": "start", "exit": 1}, "+ x\nboom\n")]}, "2026-12-23")
@@ -261,6 +290,20 @@ class Collect(unittest.TestCase):
         m = self.run_once({"boulder": [self.client("../../x<script>", 1, "+ x\nError: <script>alert(1)</script> | [a](b)\n"), ({"kind": "client", "id": "ok", "step": "issue", "exit": 0, }, None)]})
         self.assertEqual({c["id"] for c in m["components"]}, {"x-script", "ok"})
         self.assertNotIn("<script>", readme.block(m).replace("`", "").replace("<script>alert(1)</script>", ""))
+
+    def test_words_of_our_own_script_are_not_an_error_line(self):
+        m = self.run_once({"boulder": [self.client("a", 1, "+ x\nRESP 200\nbench: the client got a certificate, but not a Merkle Tree Certificate (signature algorithm: sha256WithRSAEncryption)\n")]})
+        c = m["components"][0]["cells"]["boulder"]["issue"]
+        self.assertEqual((c["got"], c.get("error"), facts.status(m["components"][0], "boulder")), ("not-mtc", None, "no"))
+        self.assertIn("sha256WithRSAEncryption", c["note"])
+
+    def test_a_check_that_must_fail(self):
+        s = lambda step, code: ({"kind": "scenario", "id": "landmark", "step": step, "expect": "fail", "exit": code}, CURL)
+        m = self.run_once({"cactus": [s("a", 1), s("b", 0)]})
+        cells = m["components"][0]["cells"]["cactus"]
+        self.assertEqual((cells["a"]["outcome"], cells["b"]["outcome"]), ("pass", "fail"))
+        self.assertIn("must fail, and it did", cells["a"]["note"])
+        self.assertEqual(self.data("errors.json"), {})
 
     def test_readme_block_is_replaced_and_repeatable(self):
         f = self.dir / "README.md"

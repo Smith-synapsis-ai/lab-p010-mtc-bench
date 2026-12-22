@@ -1,7 +1,7 @@
 {
  "ca-md-too-weak": {
   "why": "Before a server uses its own certificate, older OpenSSL releases ask how many security bits the certificate's signature gives, and compare that with the security level. An MTC is signed with a Merkle tree proof, a type these releases do not know. For a type it cannot rate, the code sets the strength to -1 bits, so the check fails with `ca md too weak`. That does not show that the certificate is weak: OpenSSL could not rate its signature. OpenSSL removed this check on a server's own certificate in 3.5.8, 3.6.4 and 4.0.2.",
-  "fix": "Update OpenSSL to 3.5.8, 3.6.4, 4.0.2 or later: the check is gone from the source of those releases (we read the source; we have not tested them here). If you cannot update, nginx started in our set-up with `ssl_ciphers DEFAULT:@SECLEVEL=0;`. That also switches the check off for weak keys and old ciphers, so treat it as a test setting.",
+  "fix": "Update OpenSSL to 3.5.8, 3.6.4, 4.0.2 or later. In our set-up, the official nginx image (nginx 1.30.9, running with OpenSSL 3.5.10) and Node.js 24.24.0 (OpenSSL 3.5.10) started with an MTC on default settings. If you cannot update, nginx also started with `ssl_ciphers DEFAULT:@SECLEVEL=0;`. That switches the check off for weak keys and old ciphers too, so treat it as a test setting. In HAProxy the cipher list did not help; `ssl-security-level 0` in the `global` section did.",
   "sources": [
    [
     "OpenSSL 3.5.5, ssl/t1_lib.c, with the check",
@@ -14,6 +14,10 @@
    [
     "openssl/openssl#31195, the report",
     "https://github.com/openssl/openssl/issues/31195"
+   ],
+   [
+    "our test run with OpenSSL 3.5.10 and HAProxy",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51023263203"
    ]
   ]
  },
@@ -51,7 +55,7 @@
   ]
  },
  "unable-to-get-local-issuer-certificate": {
-  "why": "The certificate arrived, but the client could not link it to an issuer that it trusts. In our set-up it had the MTC CA as its trusted certificate, and that did not help. OpenSSL's MTC branch, which knows this kind of certificate, verified the same one."
+  "why": "The certificate arrived, but the client could not link it to an issuer that it trusts. In our tests with one certificate, the client had the MTC CA as its trusted certificate, and that did not help. OpenSSL's MTC branch, which knows this kind of certificate, verified the same one."
  },
  "tls-handshake-failure": {
   "why": "The server ended the handshake. Our Go test client printed the same error with certificate checks switched off, so checking the certificate is not what failed. The Go project has an open report that fits: Go does not name ML-DSA in the part of its first message that lists certificate signatures (`signature_algorithms_cert`), and OpenSSL servers then refuse to use an ML-DSA certificate chain. We have not proved that this is the cause here.",
@@ -59,6 +63,34 @@
    [
     "golang/go#84037",
     "https://github.com/golang/go/issues/84037"
+   ]
+  ]
+ },
+ "key-size-not-supported-2048": {
+  "why": "The key type is the problem. In Boulder's test configuration, the MTC issuer accepts only ML-DSA-44 keys. The client sent a request with a 2048-bit RSA key.",
+  "fix": "The client has to make an ML-DSA-44 key, or accept a certificate request (CSR) that you made with one.",
+  "sources": [
+   [
+    "Boulder v0.20261214.0, test/config-next/ra.json, goodkeys.MTCA",
+    "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/test/config-next/ra.json#L46"
+   ],
+   [
+    "Boulder v0.20261214.0, goodkey/good_key.go",
+    "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/goodkey/good_key.go"
+   ]
+  ]
+ },
+ "ecdsa-curve-p-256-not-allowed": {
+  "why": "The key type is the problem. In Boulder's test configuration, the MTC issuer accepts only ML-DSA-44 keys. The client sent a request with an ECDSA key on the P-256 curve.",
+  "fix": "The client has to make an ML-DSA-44 key, or accept a certificate request (CSR) that you made with one.",
+  "sources": [
+   [
+    "Boulder v0.20261214.0, test/config-next/ra.json, goodkeys.MTCA",
+    "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/test/config-next/ra.json#L46"
+   ],
+   [
+    "Boulder v0.20261214.0, goodkey/good_key.go",
+    "https://github.com/letsencrypt/boulder/blob/v0.20261214.0/goodkey/good_key.go"
    ]
   ]
  }

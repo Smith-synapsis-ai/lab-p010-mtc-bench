@@ -76,6 +76,12 @@ def block(m):
                 ok, bad = sum(facts.good(x) for x in cells), facts.first_error(c, ca)
                 row.append(("✅" if ok == len(cells) else "❌" if not ok else "⚠️") + f" {ok} of {len(cells)} servers" + (f": {code(bad['error_core'][:90])}" if bad and bad.get("error_core") else "") if cells else "not tested")
             out.append(f"| {link(c)} | {cell(facts.version(c))} | " + " | ".join(row) + " |")
+    setups = facts.of_kind(m, "scenario")
+    if setups:
+        out += ["", "| Whole set-up | " + " | ".join(f"Checks passed with {facts.ca_name(ca)}" for ca in cas) + " |", "|---|" + "---|" * len(cas)]
+        for c in setups:
+            row = [[x for x in (c["cells"].get(ca) or {}).values() if x["outcome"] != "n/a"] for ca in cas]
+            out.append(f"| {link(c)} | " + " | ".join(f"{sum(facts.good(x) for x in r)} of {len(r)}" if r else "not tested" for r in row) + " |")
     return "\n".join(out)
 
 

@@ -38,7 +38,8 @@ def records():
         ({"kind": "server", "id": "nginx", "variant": "seclevel0", "step": "start", "exit": 0}, "+ x\n"),
         ({"kind": "server", "id": "ossl", "variant": "default", "step": "start", "exit": 0}, "+ x\n"),
         ({"kind": "control", "id": "tampered", "expect": "fail", "step": "verify", "exit": 1}, "+ x\nVerification error: no\n"),
-        ({"kind": "scenario", "id": "dual-cert", "step": "nginx, curl gets ECDSA", "exit": 0}, "+ x\n"),
+        ({"kind": "scenario", "id": "dual-cert", "step": "nginx: curl", "exit": 60}, CURL + "served: MTC\n"),
+        ({"kind": "scenario", "id": "dual-cert", "step": "haproxy: curl", "exit": 0}, "+ x\nserved: ECDSA\n"),
     ]
     for s, v in (("nginx", "seclevel0"), ("ossl", "default")):
         out += [({"kind": "verifier", "id": "curl", "server": s, "variant": v, "step": "verify", "exit": 60}, CURL), ({"kind": "verifier", "id": "ossl", "server": s, "variant": v, "step": "verify", "exit": 0}, "+ x\n")]
@@ -160,6 +161,13 @@ class Build(unittest.TestCase):
             low = p.text.lower()
             for word in (" is compatible", " is not compatible", " supports mtc", " supports merkle", "does not support merkle"):
                 self.assertNotIn(word, low, name)
+
+    def test_set_up_page_names_what_passed(self):
+        self.collect(records())
+        text = self.build()["scenarios/dual-cert/index.html"].text
+        self.assertIn("every check passed with: haproxy. Some checks failed with: nginx.", text)
+        self.assertIn("Certificate sent: ECDSA", text)
+        self.assertIn("never the MTC: haproxy.", text)
 
     def test_same_result_on_both_cas_is_said_once(self):
         self.collect(records())
