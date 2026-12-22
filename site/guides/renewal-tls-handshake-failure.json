@@ -46,7 +46,7 @@
   {"h": "lego stops earlier, with \"Could not validate ARI 'replaces' field\""},
   {"p": "That is another problem, and a redirect has nothing to do with it. lego tells the CA which certificate the new one replaces, and Boulder cannot look up an MTC for that yet (letsencrypt/boulder#9226). In our set-up lego renewed with `--ari-disable`. acme.sh tries again without that field by itself."},
   {"checks": [
-   {"label": "lego, renewal with its default options", "cell": "scenario/renewal-while-serving/boulder/lego: renew", "expect": "fail"},
+   {"label": "lego, renewal with ARI on (lego's default)", "cell": "scenario/renewal-while-serving/boulder/lego: renew", "expect": "fail"},
    {"label": "lego, renewal with `--ari-disable`", "cell": "scenario/renewal-while-serving/boulder/lego: renew with ari disabled", "expect": "pass"}
   ]},
   {"code": "lego run --server https://your-acme-server/directory --accept-tos --email you@example.com --path /etc/lego \\\n  --http --http.webroot /var/www/html --key-type MLDSA44 --domains example.com \\\n  --profile mtcshortlived \\\n  --renew-force --no-random-sleep \\\n  --ari-disable",

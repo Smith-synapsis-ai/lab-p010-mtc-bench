@@ -117,7 +117,7 @@
      "expect": "pass"
     },
     {
-     "label": "lego, renew with its default options",
+     "label": "lego, renew with ARI on (lego's default)",
      "cell": "client/lego/boulder/renew",
      "expect": "fail"
     },

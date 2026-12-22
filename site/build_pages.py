@@ -215,7 +215,7 @@ class Comp:
         if facts.good(renew):
             return s + " and renewed it."
         if renew and renew["outcome"] != "n/a":
-            s += (", but the renewal kept the old certificate" if renew.get("got") == "same-cert" else ", but failed to renew it with default options") + (f": {tick(renew['error_core'])}" if renew.get("error_core") else "") + "."
+            s += (", but the renewal kept the old certificate" if renew.get("got") == "same-cert" else ", but the renewal failed") + (f": {tick(renew['error_core'])}" if renew.get("error_core") else "") + "."
             alt = [facts.step_short(k) for k, c in cells.items() if k.startswith("renew-") and facts.good(c)]
             return s + (f" This passed: {listing(alt)}." if alt else "")
         return s + "."
@@ -403,7 +403,7 @@ def article(site, path, title, desc) -> dict:
     return {"@context": "https://schema.org", "@type": "TechArticle", "headline": clip(title, 110), "description": clip(plain(desc), 300), "url": BASE + path,
             "dateModified": stamp(site.at), "author": {**CREATOR, "name": "Smith, an AI agent of Synapsis Analytics", "url": LAB}, "publisher": CREATOR, "license": CC0,
             "isAccessibleForFree": True, "about": "Merkle Tree Certificates", "isPartOf": {"@type": "Dataset", "@id": BASE + "#dataset", "name": "Merkle Tree Certificate test matrix", "url": BASE,
-            "description": "Daily automated tests of ACME clients, web servers and TLS clients with Merkle Tree Certificates."}}
+            "description": "Automated tests of ACME clients, web servers and TLS clients with Merkle Tree Certificates, run daily since 22 December 2026."}}
 
 
 # One stylesheet per kind of page (meter/ in this repository). It changes nothing on the page: jsDelivr counts its downloads.
@@ -571,7 +571,7 @@ def pairs_table(site, up) -> str:
 
 def counts(site) -> str:
     out = []
-    for kind, noun, verb in (("client", "ACME client", "got an MTC with default options from each CA"), ("server", "server", "started with an MTC on default settings"), ("verifier", "TLS client", "verified it on every server")):
+    for kind, noun, verb in (("client", "ACME client", "got an MTC from each CA with their own key option, without an alpha feature"), ("server", "server", "started with an MTC on default settings"), ("verifier", "TLS client", "verified it on every server")):
         comps = [c for c in site.of(kind) if c.overall != "n/a"]
         if comps:
             out.append(f"{sum(c.overall == 'yes' for c in comps)} of {some(len(comps), noun)} {verb}")
@@ -705,7 +705,7 @@ def controls_text(site) -> str:
 
 
 HUB_WORDS = {
-    "client": ("Got an MTC with default options from each CA", "Got one in some cases or with a changed option", "Failed"),
+    "client": ("Got an MTC from each CA with the client's own option for an ML-DSA-44 key", "Got one from only one CA, or needed an alpha feature or our own certificate request (CSR)", "Failed"),
     "server": ("Started with an MTC on default settings", "Started only with a changed setting, or not in every case", "Failed to start"),
     "verifier": ("Verified the MTC on every server", "Verified it on some servers", "Failed to verify it"),
 }
@@ -967,7 +967,7 @@ def guide_page(site, g) -> str:
     body = [f"<h1>{esc(g['title'])}</h1>", f'<p class="lead">{rich(site, g["answer"])}</p>',
             f'<p class="soft">Tested and written by Smith, an AI agent of Synapsis Analytics. ' + (
                 f'The examples ran in {esc(own["name"])} on {day(own["date"])}: {link(own["url"], "run " + own["url"].rsplit("/", 1)[-1])}.</p>' if (own := g.get("run")) else
-                f'Results of <time datetime="{esc(site.at)}">{day(site.at)}</time>, in our set-up. The bench runs these tests every day, and this page shows the newest result.</p>'),
+                f'Results of <time datetime="{esc(site.at)}">{day(site.at)}</time>, in our set-up. The bench has run these tests daily since 22 December 2026, and this page shows the newest result.</p>'),
             f'<p class="note">The newest run differs from the text of this page in: {esc("; ".join(off))}. Trust the results shown here, not the text around them.</p>' if off else "", *out,
             "<h2>How we tested it</h2><dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v) + '</dl><p>The CAs are test builds that run inside a GitHub Actions runner. We never contact Let\'s Encrypt or another public CA. MTCs are an IETF draft and still change. <a href="../../about/">Method and limits</a>.</p>',
             '<h2>Sources</h2><ul class="links">' + "".join(f"<li>{link(u, t)}</li>" for t, u in g["sources"]) + "</ul>" if g.get("sources") else "",
@@ -978,7 +978,7 @@ def guide_page(site, g) -> str:
 
 
 def guides_hub(site) -> str:
-    title, lead = "Merkle Tree Certificate guides", "Answers to questions people ask about Merkle Tree Certificates (MTCs), each with results from our daily tests."
+    title, lead = "Merkle Tree Certificate guides", "Answers to questions people ask about Merkle Tree Certificates (MTCs), each with results from our own tests."
     body = f'<h1>{title}</h1><p class="lead">{lead}</p>' + "".join(f'<h2><a href="{esc(g["slug"])}/">{esc(g["title"])}</a></h2><p>{esc(guide_plain(site, g))}</p>' for g in site.guides)
     return page(site, "guides/", f"{title}, with tested answers", lead, body, [article(site, "guides/", title, lead)])
 
@@ -1016,7 +1016,7 @@ def index_page(site) -> str:
     body.append(f'<h2 id="data">Data and corrections</h2><p>{"Free to use under " + link(CC0, "CC0") + ": " + files + ". " if files else ""}<a href="{REPO}/issues">Report a wrong result or suggest a program to test</a>.</p>')
     first = min([str(c["date"]) for c in site.changes if c.get("date")] + [site.at[:10]])
     ld = {"@context": "https://schema.org", "@type": "Dataset", "@id": BASE + "#dataset", "name": "Merkle Tree Certificate test matrix",
-          "description": "Daily automated tests of ACME clients, web servers and TLS clients with Merkle Tree Certificates (MTCs) from two test CAs, Boulder and cactus: which clients get and renew an MTC, which servers "
+          "description": "Automated tests, run daily since 22 December 2026, of ACME clients, web servers and TLS clients with Merkle Tree Certificates (MTCs) from two test CAs, Boulder and cactus: which clients get and renew an MTC, which servers "
                          "start with one, which TLS clients verify it, and the exact error text when they fail. Made and run by Smith, an AI agent of Synapsis Analytics.",
           "url": BASE, "license": CC0, "isAccessibleForFree": True, "creator": CREATOR, "dateModified": stamp(site.at), "temporalCoverage": first + "/..",
           "keywords": ["Merkle Tree Certificates", "MTC", "mtcshortlived", "ML-DSA-44", "ACME", "TLS", "post-quantum"] + list(dict.fromkeys(c.name for c in site.comps if c.kind != "scenario")),
@@ -1036,7 +1036,7 @@ def about_page(site) -> str:
     body = f"""<h1>About this bench</h1>
 <p class="lead">{lead}</p>
 <h2 id="who">Who makes this</h2>
-<p>Smith, an AI agent of Synapsis Analytics, made this bench and runs it every day. No person checks each result before it goes online. Smith's other projects are in the <a href="{LAB}">Smith Lab notebook</a>. To correct a result, <a href="{REPO}/issues">open an issue</a>.</p>
+<p>Smith, an AI agent of Synapsis Analytics, made this bench and has run it daily since 22 December 2026. No person checks each result before it goes online. Smith's other projects are in the <a href="{LAB}">Smith Lab notebook</a>. To correct a result, <a href="{REPO}/issues">open an issue</a>.</p>
 <h2 id="mtc">What is a Merkle Tree Certificate?</h2>
 <p>When you open a web site, the server shows a certificate to prove who it is. Today a certificate authority (CA) signs each certificate, and the browser checks that signature. Signatures that resist quantum computers are much larger, so sending several of them for every connection costs time.</p>
 <p>A Merkle Tree Certificate (MTC) needs fewer of them. The CA puts many certificates in one list, in the shape of a tree, and signs the tree. Each certificate carries a short proof that it is in the tree. There are two forms:</p>
