@@ -66,7 +66,14 @@ while read -r f; do
   export DOMAIN="$id-$SUFFIX"
   for step in $("$f" steps); do
     free_port80
-    probe "client--$id--$step" kind=client id="$id" step="$step" -- "$f" "$step"
+    before="$(sha256sum "$CERTS/$id.crt" 2>/dev/null | cut -c1-64)"
+    if probe "client--$id--$step" kind=client id="$id" step="$step" -- "$f" "$step" && [ -s "$CERTS/$id.crt" ]; then
+      # Exit 0 only says the client got A certificate: record what it got (an MTC has signature OID 1.3.6.1.5.5.7.6.67).
+      after="$(sha256sum "$CERTS/$id.crt" | cut -c1-64)"
+      record kind=cert id="$id" step="$step" sha256="$after" new="$([ "$after" != "$before" ] && echo yes || echo no)" \
+        sig_alg="$(openssl x509 -in "$CERTS/$id.crt" -noout -text 2>/dev/null | awk '/Signature Algorithm/{print $3; exit}')" \
+        pem_blocks="$(grep -c -- '-----BEGIN CERTIFICATE-----' "$CERTS/$id.crt")"
+    fi
   done
   unset DOMAIN
 done < <(components clients)
@@ -85,7 +92,7 @@ if [ -z "$REF_ID" ]; then
 fi
 export REF_ID REF_CRT="$CERTS/$REF_ID.crt" REF_KEY="$CERTS/$REF_ID.key" REF_NAME="$REF_ID-$SUFFIX"
 cp "$REF_CRT" "$RESULTS/served-$ca.pem"
-record kind=cert id="$REF_ID" name="$REF_NAME" \
+record kind=cert id="$REF_ID" ref=yes name="$REF_NAME" \
   sha256="$(openssl x509 -in "$REF_CRT" -noout -fingerprint -sha256 2>/dev/null | cut -d= -f2)" \
   sig_alg="$(openssl x509 -in "$REF_CRT" -noout -text 2>/dev/null | awk '/Signature Algorithm/{print $3; exit}')"
 "$OPENSSL_MTC/bin/openssl" x509 -in "$REF_CRT" -noout -text >"$RESULTS/served-$ca.txt" 2>&1 || true
