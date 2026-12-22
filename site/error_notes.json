@@ -130,5 +130,26 @@
     "https://github.com/mcpherrinm/cactus/blob/e07fde7955072eb0e80eede0948da583eaa95466/ca/validator.go#L172"
    ]
   ]
+ },
+ "net-err-cert-authority-invalid": {
+  "why": "Chrome shows this error for any certificate whose CA it does not trust; on this site it is about Merkle Tree Certificates (MTCs). In our set-up the MTC CA was in Chrome's enterprise policy `CACertificates`, and the same Chrome accepted an ordinary ECDSA certificate from another CA in that policy. Chrome Stable 159 still refused the MTC, with and without `--enable-features=VerifyMTCs`. Its NetLog says `Unconsumed critical extension` about the extension that marks an MTC CA. The BoringSSL inside Chrome 159 (9 November 2026) is older than the late-November change that lets a locally trusted CA certificate verify MTCs (BoringSSL 2e33b24cdb, \"pki: Treat MTC CA certificates as ordinary trust anchors\").",
+  "fix": [
+   "To test MTCs from your own CA in Chrome: use Chrome Beta 161 or later and put the CA certificate into the policy `CACertificates`. In our set-up Chrome Beta 161.0.8219.4 verified a Boulder MTC with default settings (its NetLog says `locally trusted anchor`).",
+   "For visitors on Chrome Stable 159, serve an ECDSA certificate next to the MTC (see the guide on serving both).",
+   "Check chrome://policy: `CACertificates` must show status OK. If an ordinary certificate from the same CA also fails, the problem is the policy, not MTCs."
+  ],
+  "sources": [
+   "https://github.com/google/boringssl/commit/2e33b24cdb",
+   "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51044656624"
+  ]
+ },
+ "net-err-cert-invalid": {
+  "why": "Chrome refused the form of the certificate before it looked at the Merkle tree proof. Its NetLog says `Empty subject and subjectAltName is not critical`. The certificate comes from the test CA cactus, which does not mark the subjectAltName as critical when the subject is empty (an X.509 rule for certificates without a subject). Boulder marks it critical, and Chrome Beta 161 accepted a cactus MTC whose subjectAltName was critical.",
+  "fix": [
+   "This is a fault of the test certificate, not of Chrome's MTC support. With cactus, send your own CSR with `subjectAltName=critical,DNS:<name>`."
+  ],
+  "sources": [
+   "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51043454608"
+  ]
  }
 }
