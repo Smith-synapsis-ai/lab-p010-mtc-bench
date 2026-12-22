@@ -150,14 +150,19 @@
   ]
  },
  "net-err-cert-invalid": {
-  "why": "Chrome refused the form of the certificate before it looked at the Merkle tree proof. Its NetLog says `Empty subject and subjectAltName is not critical`. The certificate comes from the test CA cactus, which does not mark the subjectAltName as critical when the subject is empty (an X.509 rule for certificates without a subject). Boulder marks it critical, and Chrome Beta 161 accepted a cactus MTC whose subjectAltName was critical.",
+  "why": "We have seen two causes; Chrome's NetLog tells them apart. (1) `Empty subject and subjectAltName is not critical`: Chrome refused the form of the certificate before it looked at the Merkle tree proof. The certificate comes from the test CA cactus, which does not mark the subjectAltName as critical when the subject is empty (an X.509 rule for certificates without a subject). Boulder marks it critical, and Chrome Beta 161 accepted a cactus MTC whose subjectAltName was critical. (2) `Unacceptable signature algorithm`: Chrome 160 with default settings showed the same error for a correct MTC from Boulder, because its MTC verification is off by default. With `--enable-features=VerifyMTCs` the same Chrome 160 verified that kind of certificate.",
   "fix": [
-   "This is a fault of the test certificate, not of Chrome's MTC support. With cactus, send your own CSR with `subjectAltName=critical,DNS:<name>`."
+   "Cause 1 is a fault of the test certificate, not of Chrome's MTC support. With cactus, send your own CSR with `subjectAltName=critical,DNS:<name>`.",
+   "Cause 2: use Chrome Beta 161 or later, or start Chrome 160 with `--enable-features=VerifyMTCs`. Both verified a Boulder MTC in our set-up, with the CA certificate in the policy `CACertificates`."
   ],
   "sources": [
    [
     "our test run: Chrome Beta 161 and cactus certificates, with and without a critical subjectAltName",
     "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51043454608"
+   ],
+   [
+    "our test run: Chrome 160 with a Boulder MTC, refused with default settings and verified with the flag",
+    "https://github.com/Smith-synapsis-ai/lab-p010-mtc-bench/actions/runs/51057241802"
    ]
   ]
  },
