@@ -239,7 +239,9 @@ jobs:
           sudo ./lego run --server "$DIRECTORY_URL" --accept-tos --http --key-type MLDSA44 --profile "$PROFILE" --domains "$DOMAIN" --path "$PWD/lego-data"
           sudo ./lego run --server "$DIRECTORY_URL" --accept-tos --http --key-type MLDSA44 --profile "$PROFILE" --domains "$DOMAIN" --path "$PWD/lego-data" \
             --renew-force --no-random-sleep --ari-disable
-      - run: sudo cat "lego-data/certificates/lego.${{ steps.mtc.outputs.domain-suffix }}.crt" | openssl x509 -noout -text | grep -m1 'Signature Algorithm: 1.3.6.1.5.5.7.6.67'
+      - name: It is an MTC
+        run: |
+          sudo cat "lego-data/certificates/lego.${{ steps.mtc.outputs.domain-suffix }}.crt" | openssl x509 -noout -text | grep -m1 'Signature Algorithm: 1.3.6.1.5.5.7.6.67'
 
   unsupported-runner:
     name: Clear error on Windows
