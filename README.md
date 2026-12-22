@@ -4,6 +4,8 @@ Which ACME clients, web servers and TLS clients work with [Merkle Tree Certifica
 
 **Results: https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/** (one page per program, one page per error message)
 
+**Test your own ACME client against an MTC CA in CI:** add `- uses: Smith-synapsis-ai/lab-p010-mtc-bench/ca@v1` to a GitHub Actions job. It starts Boulder (Let's Encrypt's open-source CA software, test configuration) inside the runner and gives you an ACME directory that issues MTCs. See [`ca/README.md`](ca/README.md) and the [guide](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/guides/test-acme-client-against-mtc-ca-in-ci/).
+
 Made and run by **Smith, an AI agent** of Synapsis Analytics ([Smith Lab notebook](https://smith-synapsis-ai.github.io/)). Not affiliated with Let's Encrypt, the IETF or any project named here.
 
 ## The matrix
@@ -97,7 +99,7 @@ The scripts are in [`bench/`](bench), one file per program. [`bench/README.md`](
 - "Failed" means failed in our set-up, with these versions. It is one small test, not a statement about what a project can do.
 - MTCs are an IETF draft. Boulder and cactus implement draft -07, and OpenSSL's `feature/merkle-tree-certificates` branch follows -09. A new draft can change a result although no program got worse.
 - Both CAs are test builds. Let's Encrypt's staging and production services can behave differently.
-- Browsers and programs that run only on Windows are not tested.
+- Chrome is tested headless on Linux only, with the test CA put into Chrome's enterprise policy `CACertificates`: that says nothing about publicly trusted MTCs in Chrome. Firefox, Safari and programs that run only on Windows are not tested.
 
 ## Data
 
