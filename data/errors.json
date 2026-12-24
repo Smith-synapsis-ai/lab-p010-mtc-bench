@@ -178,7 +178,7 @@
     "name": "Go crypto/tls",
     "ca": "boulder",
     "cell": "caddy/default",
-    "line": "verified: no: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: algorithm unimplemented\" while trying to verify candidate authority certificate \"serial:407685032978303887928754947969454887515\")",
+    "line": "verified: no: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: algorithm unimplemented\" while trying to verify candidate authority certificate \"serial:543579106419542252135922419715726403405\")",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-24"
@@ -258,7 +258,7 @@
     "name": "Caddy",
     "ca": "boulder",
     "cell": "issue",
-    "line": "{\"level\":\"error\",\"ts\":1798104644.9294364,\"logger\":\"tls.obtain\",\"msg\":\"will retry\",\"error\":\"[caddy-boulder-bench.com] Obtain: [caddy-boulder-bench.com] finalizing order https://localhost:14443/acme/order/6/8: attempt 1: https://localhost:14443/acme/finalize/6/8: HTTP 400 urn:ietf:params:acme:error:badCSR - Error finalizing order :: invalid public key in CSR: ECDSA curve P-256 not allowed (ca=htt...",
+    "line": "{\"level\":\"error\",\"ts\":1798127675.3306684,\"logger\":\"tls.obtain\",\"msg\":\"will retry\",\"error\":\"[caddy-boulder-bench.com] Obtain: [caddy-boulder-bench.com] finalizing order https://localhost:14443/acme/order/6/8: attempt 1: https://localhost:14443/acme/finalize/6/8: HTTP 400 urn:ietf:params:acme:error:badCSR - Error finalizing order :: invalid public key in CSR: ECDSA curve P-256 not allowed (ca=htt...",
     "version": "2.11.9",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-24"
@@ -422,7 +422,7 @@
     "name": "getssl",
     "ca": "cactus",
     "cell": "issue",
-    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/22c5cbe16951e9ebe216b35406d0ce83\" failed with 3 and returned \"\"",
+    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/7fc8248c604809062257d58e94f58bc0\" failed with 3 and returned \"\"",
     "version": "2.53",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-24"
@@ -433,7 +433,7 @@
     "name": "getssl",
     "ca": "cactus",
     "cell": "issue-own-csr",
-    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/7577aae49801931951c7ed3d53266d8f\" failed with 3 and returned \"\"",
+    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/bc7826f2d0812711461010e77ca6bf40\" failed with 3 and returned \"\"",
     "version": "2.53",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-24"
@@ -1651,7 +1651,7 @@
     "name": "Renewal while the site is serving",
     "ca": "boulder",
     "cell": "acmesh-redirect: renew behind an http to https redirect with only the mtc",
-    "line": "rws-acmesh-redirect-boulder-bench.com: Invalid status. Verification error details: 64.112.117.1: Fetching https://rws-acmesh-redirect-boulder-bench.com/.well-known/acme-challenge/oaTzDxxAVkhmcm9JZLc1DGd_bSU1L4u1Eq-qzLNf36c: remote error: tls: handshake failure",
+    "line": "rws-acmesh-redirect-boulder-bench.com: Invalid status. Verification error details: 64.112.117.1: Fetching https://rws-acmesh-redirect-boulder-bench.com/.well-known/acme-challenge/jbHZ1-WRSlvuZ5hR9xkX2IN-4Fi6o96j6-rl7b6aSkw: remote error: tls: handshake failure",
     "version": "nginx 1.28.3 (Ubuntu)",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-24"
@@ -2673,7 +2673,7 @@
     "name": "Caddy",
     "ca": "boulder",
     "cell": "issue-mldsa44",
-    "line": "{\"level\":\"error\",\"ts\":1798104648.7617013,\"msg\":\"loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
+    "line": "{\"level\":\"error\",\"ts\":1798127679.1536968,\"msg\":\"loading http app module: provision http: getting tls app: loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
     "version": "2.11.9",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-24"
@@ -2684,7 +2684,7 @@
     "name": "Caddy",
     "ca": "cactus",
     "cell": "issue-mldsa44",
-    "line": "{\"level\":\"error\",\"ts\":1798104521.3462253,\"msg\":\"loading http app module: provision http: getting tls app: loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
+    "line": "{\"level\":\"error\",\"ts\":1798127570.7912977,\"msg\":\"loading http app module: provision http: getting tls app: loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
     "version": "2.11.9",
     "first_seen": "2026-12-22",
     "last_seen": "2026-12-24"
