@@ -1,5 +1,53 @@
 [
  {
+  "date": "2026-12-25",
+  "kind": "scenario",
+  "id": "renewal-while-serving",
+  "type": "flip",
+  "ca": "boulder",
+  "cell": "acmesh-redirect: renew behind an http to https redirect with only the mtc",
+  "from": "fail",
+  "to": "pass",
+  "version": "nginx 1.28.3 (Ubuntu)",
+  "text": "Renewal while the site is serving nginx 1.28.3 (Ubuntu) on Boulder, acmesh-redirect: renew behind an http to https redirect with only the mtc: was failed (tls: handshake failure), now passed."
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "scenario",
+  "id": "renewal-while-serving",
+  "type": "flip",
+  "ca": "boulder",
+  "cell": "acmesh-redirect: renew behind an http to https redirect with mtc and ecdsa",
+  "from": "pass",
+  "to": "fail",
+  "version": "nginx 1.28.3 (Ubuntu)",
+  "text": "Renewal while the site is serving nginx 1.28.3 (Ubuntu) on Boulder, acmesh-redirect: renew behind an http to https redirect with mtc and ecdsa: was passed, now failed (see https://letsencrypt.org/docs/rate-limits/#new-certificates-per-registered-domain)."
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "scenario",
+  "id": "renewal-while-serving",
+  "type": "flip",
+  "ca": "boulder",
+  "cell": "acmesh-redirect: new certificate served after reload",
+  "from": "pass",
+  "to": "fail",
+  "version": "nginx 1.28.3 (Ubuntu)",
+  "text": "Renewal while the site is serving nginx 1.28.3 (Ubuntu) on Boulder, acmesh-redirect: new certificate served after reload: was passed, now failed."
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "scenario",
+  "id": "renewal-while-serving",
+  "type": "flip",
+  "ca": "boulder",
+  "cell": "acmesh-exempt: new certificate served after reload",
+  "from": "pass",
+  "to": "fail",
+  "version": "nginx 1.28.3 (Ubuntu)",
+  "text": "Renewal while the site is serving nginx 1.28.3 (Ubuntu) on Boulder, acmesh-exempt: new certificate served after reload: was passed, now failed."
+ },
+ {
   "date": "2026-12-22",
   "kind": "client",
   "id": "boreal-acme",
