@@ -2,7 +2,7 @@
  "algorithm-identifier-in-public-key-not-recognised-2-16-840-1-101": {
   "text": "algorithm identifier in public key not recognised: 2.16.840.1.101.3.4.3.17",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "client/posh-acme/boulder/issue-own-csr": {
     "kind": "client",
@@ -13,7 +13,7 @@
     "line": "ERROR: Exception calling \"GetPublicKey\" with \"0\" argument(s): \"algorithm identifier in public key not recognised: 2.16.840.1.101.3.4.3.17\"",
     "version": "4.37.1",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "client/posh-acme/cactus/issue-own-csr": {
     "kind": "client",
@@ -24,14 +24,14 @@
     "line": "ERROR: Exception calling \"GetPublicKey\" with \"0\" argument(s): \"algorithm identifier in public key not recognised: 2.16.840.1.101.3.4.3.17\"",
     "version": "4.37.1",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "ca-md-too-weak": {
   "text": "ca md too weak",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "server/nginx/boulder/default": {
     "kind": "server",
@@ -42,7 +42,7 @@
     "line": "[emerg] SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)",
     "version": "1.28.3 (Ubuntu) with OpenSSL 3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "server/nginx/cactus/default": {
     "kind": "server",
@@ -53,7 +53,7 @@
     "line": "[emerg] SSL_CTX_use_certificate(\"work/certs/lego.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)",
     "version": "1.28.3 (Ubuntu) with OpenSSL 3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "server/openssl-distro/boulder/default": {
     "kind": "server",
@@ -64,7 +64,7 @@
     "line": "error:0A00018E:SSL routines:SSL_CTX_use_certificate:ca md too weak:../ssl/ssl_rsa.c:252:",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "server/openssl-distro/cactus/default": {
     "kind": "server",
@@ -75,7 +75,7 @@
     "line": "error:0A00018E:SSL routines:SSL_CTX_use_certificate:ca md too weak:../ssl/ssl_rsa.c:252:",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "server/apache/boulder/default": {
     "kind": "server",
@@ -86,7 +86,7 @@
     "line": "[ssl:emerg] SSL Library Error: error:0A00018E:SSL routines::ca md too weak",
     "version": "2.4.66 with OpenSSL 3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "server/apache/cactus/default": {
     "kind": "server",
@@ -97,7 +97,7 @@
     "line": "[ssl:emerg] SSL Library Error: error:0A00018E:SSL routines::ca md too weak",
     "version": "2.4.66 with OpenSSL 3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "server/haproxy/boulder/default": {
     "kind": "server",
@@ -108,7 +108,7 @@
     "line": "[ALERT] config : parsing [work/haproxy-default-9444.cfg:9] : 'bind :9444' in section 'frontend' : unable to load SSL certificate into SSL Context 'work/haproxy-default-9444.pem': ca md too weak.",
     "version": "3.2.25 with OpenSSL 3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "server/haproxy/boulder/ciphers-seclevel0": {
     "kind": "server",
@@ -119,7 +119,7 @@
     "line": "[ALERT] config : parsing [work/haproxy-ciphers-seclevel0-9446.cfg:9] : 'bind :9446' in section 'frontend' : unable to load SSL certificate into SSL Context 'work/haproxy-ciphers-seclevel0-9446.pem': ca md too weak.",
     "version": "3.2.25 with OpenSSL 3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "server/haproxy/cactus/default": {
     "kind": "server",
@@ -130,7 +130,7 @@
     "line": "[ALERT] config : parsing [work/haproxy-default-9444.cfg:9] : 'bind :9444' in section 'frontend' : unable to load SSL certificate into SSL Context 'work/haproxy-default-9444.pem': ca md too weak.",
     "version": "3.2.25 with OpenSSL 3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "server/haproxy/cactus/ciphers-seclevel0": {
     "kind": "server",
@@ -141,7 +141,7 @@
     "line": "[ALERT] config : parsing [work/haproxy-ciphers-seclevel0-9446.cfg:9] : 'bind :9446' in section 'frontend' : unable to load SSL certificate into SSL Context 'work/haproxy-ciphers-seclevel0-9446.pem': ca md too weak.",
     "version": "3.2.25 with OpenSSL 3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/renewal-while-serving/boulder/nginx: switch from ecdsa to an mtc at the default security level": {
     "kind": "scenario",
@@ -152,7 +152,7 @@
     "line": "[emerg] SSL_CTX_use_certificate(\"work/rws/switch.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)",
     "version": "nginx 1.28.3 (Ubuntu)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/renewal-while-serving/cactus/nginx: switch from ecdsa to an mtc at the default security level": {
     "kind": "scenario",
@@ -163,14 +163,14 @@
     "line": "[emerg] SSL_CTX_use_certificate(\"work/rws/switch.crt\") failed (SSL: error:0A00018E:SSL routines::ca md too weak)",
     "version": "nginx 1.28.3 (Ubuntu)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "certificate-signed-by-unknown-authority": {
   "text": "certificate signed by unknown authority",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "verifier/go/boulder/caddy/default": {
     "kind": "verifier",
@@ -178,10 +178,10 @@
     "name": "Go crypto/tls",
     "ca": "boulder",
     "cell": "caddy/default",
-    "line": "verified: no: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: algorithm unimplemented\" while trying to verify candidate authority certificate \"serial:543579106419542252135922419715726403405\")",
+    "line": "verified: no: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: algorithm unimplemented\" while trying to verify candidate authority certificate \"serial:458620389990516775959142372314755385032\")",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/cactus/caddy/default": {
     "kind": "verifier",
@@ -192,7 +192,7 @@
     "line": "verified: no: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: algorithm unimplemented\" while trying to verify candidate authority certificate \"serial:1\")",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/boulder/caddy: go": {
     "kind": "scenario",
@@ -203,7 +203,7 @@
     "line": "verified: no: tls: failed to verify certificate: x509: certificate signed by unknown authority",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/cactus/caddy: go": {
     "kind": "scenario",
@@ -214,14 +214,14 @@
     "line": "verified: no: tls: failed to verify certificate: x509: certificate signed by unknown authority",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "could-not-validate-ari-replaces-field": {
   "text": "Could not validate ARI 'replaces' field",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "client/lego/boulder/renew": {
     "kind": "client",
@@ -232,7 +232,7 @@
     "line": "ERROR Error error=\"renew certificate: could not obtain the certificate for \\\"lego-boulder-bench.com\\\": acme: error: 404 :: POST :: https://localhost:14443/acme/new-order :: urn:ietf:params:acme:error:malformed :: Could not validate ARI 'replaces' field :: request included `replaces` field, but no current certificate with serial \\\"000000000000000000000003000000000001\\\" exists\"",
     "version": "5.10.3",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/renewal-while-serving/boulder/lego: renew": {
     "kind": "scenario",
@@ -243,14 +243,14 @@
     "line": "ERROR Error error=\"renew certificate: could not obtain the certificate for \\\"rws-lego-boulder-bench.com\\\": acme: error: 404 :: POST :: https://localhost:14443/acme/new-order :: urn:ietf:params:acme:error:malformed :: Could not validate ARI 'replaces' field :: request included `replaces` field, but no current certificate with serial \\\"000000000000000000000003000000000012\\\" exists\"",
     "version": "nginx 1.28.3 (Ubuntu)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "ecdsa-curve-p-256-not-allowed": {
   "text": "ECDSA curve P-256 not allowed",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "client/caddy/boulder/issue": {
     "kind": "client",
@@ -258,17 +258,17 @@
     "name": "Caddy",
     "ca": "boulder",
     "cell": "issue",
-    "line": "{\"level\":\"error\",\"ts\":1798127675.3306684,\"logger\":\"tls.obtain\",\"msg\":\"will retry\",\"error\":\"[caddy-boulder-bench.com] Obtain: [caddy-boulder-bench.com] finalizing order https://localhost:14443/acme/order/6/8: attempt 1: https://localhost:14443/acme/finalize/6/8: HTTP 400 urn:ietf:params:acme:error:badCSR - Error finalizing order :: invalid public key in CSR: ECDSA curve P-256 not allowed (ca=htt...",
+    "line": "{\"level\":\"error\",\"ts\":1798191654.9707587,\"logger\":\"tls.obtain\",\"msg\":\"will retry\",\"error\":\"[caddy-boulder-bench.com] Obtain: [caddy-boulder-bench.com] finalizing order https://localhost:14443/acme/order/6/8: attempt 1: https://localhost:14443/acme/finalize/6/8: HTTP 400 urn:ietf:params:acme:error:badCSR - Error finalizing order :: invalid public key in CSR: ECDSA curve P-256 not allowed (ca=htt...",
     "version": "2.11.9",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "ecdsa-curve-p-384-not-allowed": {
   "text": "ECDSA curve P-384 not allowed",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "client/certbot/boulder/issue": {
     "kind": "client",
@@ -279,7 +279,7 @@
     "line": "Error finalizing order :: invalid public key in CSR: ECDSA curve P-384 not allowed",
     "version": "5.12.1",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "client/dehydrated/boulder/issue": {
     "kind": "client",
@@ -290,7 +290,7 @@
     "line": "\"detail\": \"Error finalizing order :: invalid public key in CSR: ECDSA curve P-384 not allowed\",",
     "version": "0.7.2",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "client/getssl/boulder/issue": {
     "kind": "client",
@@ -301,14 +301,14 @@
     "line": "getssl: ACME server returned error: 400: \"detail\": \"Error finalizing order :: invalid public key in CSR: ECDSA curve P-384 not allowed\",",
     "version": "2.53",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "empty-subject-and-subjectaltname-is-not-critical": {
   "text": "Empty subject and subjectAltName is not critical",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "verifier/boringssl-libpki/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -319,7 +319,7 @@
     "line": "error: libpki: cannot parse the server certificate: ERROR: Empty subject and subjectAltName is not critical",
     "version": "main 44fd761 (2026-12-21)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/boringssl-libpki/cactus/caddy/default": {
     "kind": "verifier",
@@ -330,7 +330,7 @@
     "line": "error: libpki: cannot parse the server certificate: ERROR: Empty subject and subjectAltName is not critical",
     "version": "main 44fd761 (2026-12-21)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/boringssl-libpki/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -341,7 +341,7 @@
     "line": "error: libpki: cannot parse the server certificate: ERROR: Empty subject and subjectAltName is not critical",
     "version": "main 44fd761 (2026-12-21)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/boringssl-libpki/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -352,7 +352,7 @@
     "line": "error: libpki: cannot parse the server certificate: ERROR: Empty subject and subjectAltName is not critical",
     "version": "main 44fd761 (2026-12-21)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/boringssl-libpki/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -363,7 +363,7 @@
     "line": "error: libpki: cannot parse the server certificate: ERROR: Empty subject and subjectAltName is not critical",
     "version": "main 44fd761 (2026-12-21)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/boringssl-libpki/cactus/nodejs/default": {
     "kind": "verifier",
@@ -374,7 +374,7 @@
     "line": "error: libpki: cannot parse the server certificate: ERROR: Empty subject and subjectAltName is not critical",
     "version": "main 44fd761 (2026-12-21)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/boringssl-libpki/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -385,7 +385,7 @@
     "line": "error: libpki: cannot parse the server certificate: ERROR: Empty subject and subjectAltName is not critical",
     "version": "main 44fd761 (2026-12-21)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/boringssl-libpki/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -396,7 +396,7 @@
     "line": "error: libpki: cannot parse the server certificate: ERROR: Empty subject and subjectAltName is not critical",
     "version": "main 44fd761 (2026-12-21)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/boringssl-libpki/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -407,14 +407,14 @@
     "line": "error: libpki: cannot parse the server certificate: ERROR: Empty subject and subjectAltName is not critical",
     "version": "main 44fd761 (2026-12-21)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "error-curl-link-failed-with-3-and-returned": {
   "text": "ERROR curl \"Link,https://...\" failed with 3 and returned",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "client/getssl/cactus/issue": {
     "kind": "client",
@@ -422,10 +422,10 @@
     "name": "getssl",
     "ca": "cactus",
     "cell": "issue",
-    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/7fc8248c604809062257d58e94f58bc0\" failed with 3 and returned \"\"",
+    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/85b88fb359a60e70794b621a864aa577\" failed with 3 and returned \"\"",
     "version": "2.53",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "client/getssl/cactus/issue-own-csr": {
     "kind": "client",
@@ -433,17 +433,17 @@
     "name": "getssl",
     "ca": "cactus",
     "cell": "issue-own-csr",
-    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/bc7826f2d0812711461010e77ca6bf40\" failed with 3 and returned \"\"",
+    "line": "getssl: ERROR curl \"Link,https://localhost:14443/order/1a26ae787a5978305041c9fff9715620\" failed with 3 and returned \"\"",
     "version": "2.53",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "failed-to-read-certificate": {
   "text": "Failed to read certificate",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "client/posh-acme/cactus/issue": {
     "kind": "client",
@@ -454,14 +454,14 @@
     "line": "ERROR: Exception calling \"ReadObject\" with \"0\" argument(s): \"problem parsing cert: Org.BouncyCastle.Security.Certificates.CertificateException: Failed to read certificate",
     "version": "4.37.1",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "invalid-peer-certificate-unsupportedsignaturealgorithmcontext": {
   "text": "invalid peer certificate: UnsupportedSignatureAlgorithmContext",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "verifier/rustls/boulder/apache/seclevel0": {
     "kind": "verifier",
@@ -472,7 +472,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/boulder/caddy/default": {
     "kind": "verifier",
@@ -483,7 +483,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/boulder/haproxy/seclevel0": {
     "kind": "verifier",
@@ -494,7 +494,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/boulder/nginx/seclevel0": {
     "kind": "verifier",
@@ -505,7 +505,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/boulder/nginx/docker-image": {
     "kind": "verifier",
@@ -516,7 +516,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/boulder/nodejs/default": {
     "kind": "verifier",
@@ -527,7 +527,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/boulder/nodejs/seclevel0": {
     "kind": "verifier",
@@ -538,7 +538,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/boulder/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -549,7 +549,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/boulder/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -560,7 +560,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -571,7 +571,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/cactus/caddy/default": {
     "kind": "verifier",
@@ -582,7 +582,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -593,7 +593,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -604,7 +604,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -615,7 +615,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/cactus/nodejs/default": {
     "kind": "verifier",
@@ -626,7 +626,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -637,7 +637,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -648,7 +648,7 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/rustls/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -659,14 +659,14 @@
     "line": "1: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 43, 6, 1, 5, 5, 7, 6, 67], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d040304, 0x06032b6570, 0x06092a864886f70d...",
     "version": "0.23.46 (xh 0.26.3)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "key-size-not-supported-2048": {
   "text": "key size not supported: 2048",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "client/cert-manager/boulder/issue": {
     "kind": "client",
@@ -677,7 +677,7 @@
     "line": "Order bench-default-1-1932749787: erroredFailed to finalize Order: 400 urn:ietf:params:acme:error:badCSR: Error finalizing order :: invalid public key in CSR: key size not supported: 2048",
     "version": "1.22.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "client/uacme/boulder/issue": {
     "kind": "client",
@@ -688,14 +688,14 @@
     "line": "\"detail\": \"Error finalizing order :: invalid public key in CSR: key size not supported: 2048\",",
     "version": "1.8.1",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "key-size-not-supported-3072": {
   "text": "key size not supported: 3072",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "client/posh-acme/boulder/issue": {
     "kind": "client",
@@ -706,14 +706,14 @@
     "line": "ERROR: Error finalizing order :: invalid public key in CSR: key size not supported: 3072",
     "version": "4.37.1",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "less-than-2-certificates-in-chain": {
   "text": "less than 2 certificates in chain",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "client/certbot/cactus/issue": {
     "kind": "client",
@@ -724,7 +724,7 @@
     "line": "failed to parse fullchain into cert and chain: less than 2 certificates in chain",
     "version": "5.12.1",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "client/certbot/boulder/issue-own-csr": {
     "kind": "client",
@@ -735,7 +735,7 @@
     "line": "failed to parse fullchain into cert and chain: less than 2 certificates in chain",
     "version": "5.12.1",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "client/certbot/cactus/issue-own-csr": {
     "kind": "client",
@@ -746,14 +746,14 @@
     "line": "failed to parse fullchain into cert and chain: less than 2 certificates in chain",
     "version": "5.12.1",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "net-err-cert-authority-invalid": {
   "text": "net::ERR_CERT_AUTHORITY_INVALID",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "verifier/chrome-stable/boulder/apache/seclevel0": {
     "kind": "verifier",
@@ -764,7 +764,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/boulder/caddy/default": {
     "kind": "verifier",
@@ -775,7 +775,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/boulder/haproxy/seclevel0": {
     "kind": "verifier",
@@ -786,7 +786,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/boulder/nginx/seclevel0": {
     "kind": "verifier",
@@ -797,7 +797,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/boulder/nginx/docker-image": {
     "kind": "verifier",
@@ -808,7 +808,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/boulder/nodejs/default": {
     "kind": "verifier",
@@ -819,7 +819,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/boulder/nodejs/seclevel0": {
     "kind": "verifier",
@@ -830,7 +830,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/boulder/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -841,7 +841,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/boulder/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -852,7 +852,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/boulder/apache/seclevel0": {
     "kind": "verifier",
@@ -863,7 +863,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/boulder/caddy/default": {
     "kind": "verifier",
@@ -874,7 +874,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/boulder/haproxy/seclevel0": {
     "kind": "verifier",
@@ -885,7 +885,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/boulder/nginx/seclevel0": {
     "kind": "verifier",
@@ -896,7 +896,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/boulder/nginx/docker-image": {
     "kind": "verifier",
@@ -907,7 +907,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/boulder/nodejs/default": {
     "kind": "verifier",
@@ -918,7 +918,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/boulder/nodejs/seclevel0": {
     "kind": "verifier",
@@ -929,7 +929,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/boulder/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -940,7 +940,7 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/boulder/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -951,14 +951,14 @@
     "line": "net::ERR_CERT_AUTHORITY_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_AUTHORITY_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "net-err-cert-invalid": {
   "text": "net::ERR_CERT_INVALID",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "verifier/chrome-beta/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -969,7 +969,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "161.0.8219.4",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-beta/cactus/caddy/default": {
     "kind": "verifier",
@@ -980,7 +980,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "161.0.8219.4",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-beta/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -991,7 +991,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "161.0.8219.4",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-beta/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -1002,7 +1002,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "161.0.8219.4",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-beta/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -1013,7 +1013,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "161.0.8219.4",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-beta/cactus/nodejs/default": {
     "kind": "verifier",
@@ -1024,7 +1024,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "161.0.8219.4",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-beta/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -1035,7 +1035,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "161.0.8219.4",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-beta/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1046,7 +1046,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "161.0.8219.4",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-beta/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1057,7 +1057,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "161.0.8219.4",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -1068,7 +1068,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/cactus/caddy/default": {
     "kind": "verifier",
@@ -1079,7 +1079,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -1090,7 +1090,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -1101,7 +1101,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -1112,7 +1112,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/cactus/nodejs/default": {
     "kind": "verifier",
@@ -1123,7 +1123,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -1134,7 +1134,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1145,7 +1145,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1156,7 +1156,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -1167,7 +1167,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/cactus/caddy/default": {
     "kind": "verifier",
@@ -1178,7 +1178,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -1189,7 +1189,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -1200,7 +1200,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -1211,7 +1211,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/cactus/nodejs/default": {
     "kind": "verifier",
@@ -1222,7 +1222,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -1233,7 +1233,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_256_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1244,7 +1244,7 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/chrome-stable-flag/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1255,14 +1255,14 @@
     "line": "net::ERR_CERT_INVALID { navigation failed: securityState=insecure-broken, protocol=TLS 1.3, keyExchangeGroup=X25519MLKEM768, cipher=AES_128_GCM, certificateNetworkError=net::ERR_CERT_INVALID }",
     "version": "159.0.8154.112",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "public-key-signature-verification-has-failed": {
   "text": "Public key signature verification has failed",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "verifier/gnutls/boulder/apache/seclevel0": {
     "kind": "verifier",
@@ -1273,7 +1273,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/boulder/caddy/default": {
     "kind": "verifier",
@@ -1284,7 +1284,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/boulder/haproxy/seclevel0": {
     "kind": "verifier",
@@ -1295,7 +1295,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/boulder/nginx/seclevel0": {
     "kind": "verifier",
@@ -1306,7 +1306,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/boulder/nginx/docker-image": {
     "kind": "verifier",
@@ -1317,7 +1317,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/boulder/nodejs/default": {
     "kind": "verifier",
@@ -1328,7 +1328,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/boulder/nodejs/seclevel0": {
     "kind": "verifier",
@@ -1339,7 +1339,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/boulder/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1350,7 +1350,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/boulder/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1361,7 +1361,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -1372,7 +1372,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/cactus/caddy/default": {
     "kind": "verifier",
@@ -1383,7 +1383,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -1394,7 +1394,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -1405,7 +1405,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -1416,7 +1416,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/cactus/nodejs/default": {
     "kind": "verifier",
@@ -1427,7 +1427,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -1438,7 +1438,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1449,7 +1449,7 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/gnutls/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1460,14 +1460,14 @@
     "line": "*** Fatal error: Public key signature verification has failed.",
     "version": "3.8.12",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "tls-handshake-failure": {
   "text": "tls: handshake failure",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "verifier/go/boulder/nginx/seclevel0": {
     "kind": "verifier",
@@ -1478,7 +1478,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/boulder/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1489,7 +1489,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/boulder/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1500,7 +1500,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -1511,7 +1511,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1522,7 +1522,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1533,7 +1533,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/boulder/apache/seclevel0": {
     "kind": "verifier",
@@ -1544,7 +1544,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/boulder/haproxy/seclevel0": {
     "kind": "verifier",
@@ -1555,7 +1555,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/boulder/nginx/docker-image": {
     "kind": "verifier",
@@ -1566,7 +1566,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/boulder/nodejs/default": {
     "kind": "verifier",
@@ -1577,7 +1577,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/boulder/nodejs/seclevel0": {
     "kind": "verifier",
@@ -1588,7 +1588,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -1599,7 +1599,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -1610,7 +1610,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -1621,7 +1621,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/cactus/nodejs/default": {
     "kind": "verifier",
@@ -1632,7 +1632,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/go/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -1643,7 +1643,7 @@
     "line": "verified: no: remote error: tls: handshake failure",
     "version": "1.27.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/renewal-while-serving/boulder/acmesh-redirect: renew behind an http to https redirect with only the mtc": {
     "kind": "scenario",
@@ -1651,17 +1651,17 @@
     "name": "Renewal while the site is serving",
     "ca": "boulder",
     "cell": "acmesh-redirect: renew behind an http to https redirect with only the mtc",
-    "line": "rws-acmesh-redirect-boulder-bench.com: Invalid status. Verification error details: 64.112.117.1: Fetching https://rws-acmesh-redirect-boulder-bench.com/.well-known/acme-challenge/jbHZ1-WRSlvuZ5hR9xkX2IN-4Fi6o96j6-rl7b6aSkw: remote error: tls: handshake failure",
+    "line": "rws-acmesh-redirect-boulder-bench.com: Invalid status. Verification error details: 64.112.117.1: Fetching https://rws-acmesh-redirect-boulder-bench.com/.well-known/acme-challenge/NW8LfZxMp0qqCuVES_IAhpta8jVsAubMOHAGEv_NCps: remote error: tls: handshake failure",
     "version": "nginx 1.28.3 (Ubuntu)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "unable-to-get-local-issuer-certificate": {
   "text": "unable to get local issuer certificate",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "verifier/curl/boulder/nginx/seclevel0": {
     "kind": "verifier",
@@ -1672,7 +1672,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/boulder/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1683,7 +1683,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/boulder/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1694,7 +1694,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -1705,7 +1705,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1716,7 +1716,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1727,7 +1727,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/boulder/nginx/seclevel0": {
     "kind": "verifier",
@@ -1738,7 +1738,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/boulder/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1749,7 +1749,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/boulder/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1760,7 +1760,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -1771,7 +1771,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -1782,7 +1782,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -1793,7 +1793,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/boulder/apache/seclevel0": {
     "kind": "verifier",
@@ -1804,7 +1804,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/boulder/caddy/default": {
     "kind": "verifier",
@@ -1815,7 +1815,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/boulder/haproxy/seclevel0": {
     "kind": "verifier",
@@ -1826,7 +1826,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/boulder/nginx/docker-image": {
     "kind": "verifier",
@@ -1837,7 +1837,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/boulder/nodejs/default": {
     "kind": "verifier",
@@ -1848,7 +1848,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/boulder/nodejs/seclevel0": {
     "kind": "verifier",
@@ -1859,7 +1859,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -1870,7 +1870,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/cactus/caddy/default": {
     "kind": "verifier",
@@ -1881,7 +1881,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -1892,7 +1892,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -1903,7 +1903,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/cactus/nodejs/default": {
     "kind": "verifier",
@@ -1914,7 +1914,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/curl/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -1925,7 +1925,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "8.18.0",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/boulder/apache/seclevel0": {
     "kind": "verifier",
@@ -1936,7 +1936,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/boulder/caddy/default": {
     "kind": "verifier",
@@ -1947,7 +1947,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/boulder/haproxy/seclevel0": {
     "kind": "verifier",
@@ -1958,7 +1958,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/boulder/nginx/docker-image": {
     "kind": "verifier",
@@ -1969,7 +1969,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/boulder/nodejs/default": {
     "kind": "verifier",
@@ -1980,7 +1980,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/boulder/nodejs/seclevel0": {
     "kind": "verifier",
@@ -1991,7 +1991,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -2002,7 +2002,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/cactus/caddy/default": {
     "kind": "verifier",
@@ -2013,7 +2013,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -2024,7 +2024,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -2035,7 +2035,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/cactus/nodejs/default": {
     "kind": "verifier",
@@ -2046,7 +2046,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/openssl-distro/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -2057,7 +2057,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "3.5.5",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/boulder/apache/seclevel0": {
     "kind": "verifier",
@@ -2068,7 +2068,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/boulder/caddy/default": {
     "kind": "verifier",
@@ -2079,7 +2079,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/boulder/haproxy/seclevel0": {
     "kind": "verifier",
@@ -2090,7 +2090,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/boulder/nginx/seclevel0": {
     "kind": "verifier",
@@ -2101,7 +2101,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/boulder/nginx/docker-image": {
     "kind": "verifier",
@@ -2112,7 +2112,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/boulder/nodejs/default": {
     "kind": "verifier",
@@ -2123,7 +2123,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/boulder/nodejs/seclevel0": {
     "kind": "verifier",
@@ -2134,7 +2134,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/boulder/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -2145,7 +2145,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/boulder/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -2156,7 +2156,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -2167,7 +2167,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/cactus/caddy/default": {
     "kind": "verifier",
@@ -2178,7 +2178,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -2189,7 +2189,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -2200,7 +2200,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -2211,7 +2211,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/cactus/nodejs/default": {
     "kind": "verifier",
@@ -2222,7 +2222,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -2233,7 +2233,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -2244,7 +2244,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/python/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -2255,7 +2255,7 @@
     "line": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)",
     "version": "3.14.4 (OpenSSL 3.5.5 27 Jan 2026)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/boulder/nginx: openssl-distro": {
     "kind": "scenario",
@@ -2266,7 +2266,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/boulder/nginx: curl": {
     "kind": "scenario",
@@ -2277,7 +2277,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/boulder/apache: openssl-distro": {
     "kind": "scenario",
@@ -2288,7 +2288,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/boulder/apache: curl": {
     "kind": "scenario",
@@ -2299,7 +2299,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/boulder/caddy: openssl-distro": {
     "kind": "scenario",
@@ -2310,7 +2310,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/boulder/caddy: curl": {
     "kind": "scenario",
@@ -2321,7 +2321,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/boulder/openssl-mtcbranch: openssl-distro": {
     "kind": "scenario",
@@ -2332,7 +2332,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/boulder/openssl-mtcbranch: curl": {
     "kind": "scenario",
@@ -2343,7 +2343,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/cactus/nginx: openssl-distro": {
     "kind": "scenario",
@@ -2354,7 +2354,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/cactus/nginx: curl": {
     "kind": "scenario",
@@ -2365,7 +2365,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/cactus/apache: openssl-distro": {
     "kind": "scenario",
@@ -2376,7 +2376,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/cactus/apache: curl": {
     "kind": "scenario",
@@ -2387,7 +2387,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/cactus/caddy: openssl-distro": {
     "kind": "scenario",
@@ -2398,7 +2398,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/cactus/caddy: curl": {
     "kind": "scenario",
@@ -2409,7 +2409,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/cactus/openssl-mtcbranch: openssl-distro": {
     "kind": "scenario",
@@ -2420,7 +2420,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/dual-cert/cactus/openssl-mtcbranch: curl": {
     "kind": "scenario",
@@ -2431,7 +2431,7 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "OpenSSL 3.5.5 on the servers",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/landmark-relative/cactus/openssl-stock": {
     "kind": "scenario",
@@ -2442,7 +2442,7 @@
     "line": "verify error:num=20:unable to get local issuer certificate",
     "version": "cactus e07fde7, OpenSSL MTC branch f162afa",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "scenario/landmark-relative/cactus/curl-stock": {
     "kind": "scenario",
@@ -2453,14 +2453,14 @@
     "line": "curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)",
     "version": "cactus e07fde7, OpenSSL MTC branch f162afa",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "unable-to-verify-the-first-certificate": {
   "text": "unable to verify the first certificate",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "verifier/nodejs/boulder/apache/seclevel0": {
     "kind": "verifier",
@@ -2471,7 +2471,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/boulder/caddy/default": {
     "kind": "verifier",
@@ -2482,7 +2482,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/boulder/haproxy/seclevel0": {
     "kind": "verifier",
@@ -2493,7 +2493,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/boulder/nginx/seclevel0": {
     "kind": "verifier",
@@ -2504,7 +2504,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/boulder/nginx/docker-image": {
     "kind": "verifier",
@@ -2515,7 +2515,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/boulder/nodejs/default": {
     "kind": "verifier",
@@ -2526,7 +2526,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/boulder/nodejs/seclevel0": {
     "kind": "verifier",
@@ -2537,7 +2537,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/boulder/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -2548,7 +2548,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/boulder/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -2559,7 +2559,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/cactus/apache/seclevel0": {
     "kind": "verifier",
@@ -2570,7 +2570,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/cactus/caddy/default": {
     "kind": "verifier",
@@ -2581,7 +2581,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/cactus/haproxy/seclevel0": {
     "kind": "verifier",
@@ -2592,7 +2592,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/cactus/nginx/seclevel0": {
     "kind": "verifier",
@@ -2603,7 +2603,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/cactus/nginx/docker-image": {
     "kind": "verifier",
@@ -2614,7 +2614,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/cactus/nodejs/default": {
     "kind": "verifier",
@@ -2625,7 +2625,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/cactus/nodejs/seclevel0": {
     "kind": "verifier",
@@ -2636,7 +2636,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/cactus/openssl-distro/seclevel0": {
     "kind": "verifier",
@@ -2647,7 +2647,7 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "verifier/nodejs/cactus/openssl-mtcbranch/default": {
     "kind": "verifier",
@@ -2658,14 +2658,14 @@
     "line": "Error [UNABLE_TO_VERIFY_LEAF_SIGNATURE]: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
     "version": "26.15.1 (OpenSSL 3.5.10)",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  },
  "unrecognized-key-type-mldsa44": {
   "text": "unrecognized key type: mldsa44",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24",
+  "last_seen": "2026-12-25",
   "seen": {
    "client/caddy/boulder/issue-mldsa44": {
     "kind": "client",
@@ -2673,10 +2673,10 @@
     "name": "Caddy",
     "ca": "boulder",
     "cell": "issue-mldsa44",
-    "line": "{\"level\":\"error\",\"ts\":1798127679.1536968,\"msg\":\"loading http app module: provision http: getting tls app: loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
+    "line": "{\"level\":\"error\",\"ts\":1798191658.7723205,\"msg\":\"loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
     "version": "2.11.9",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    },
    "client/caddy/cactus/issue-mldsa44": {
     "kind": "client",
@@ -2684,10 +2684,10 @@
     "name": "Caddy",
     "ca": "cactus",
     "cell": "issue-mldsa44",
-    "line": "{\"level\":\"error\",\"ts\":1798127570.7912977,\"msg\":\"loading http app module: provision http: getting tls app: loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
+    "line": "{\"level\":\"error\",\"ts\":1798191445.4440606,\"msg\":\"loading http app module: provision http: getting tls app: loading tls app module: provision tls: provisioning automation policy 0: unrecognized key type: mldsa44\"}",
     "version": "2.11.9",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24"
+    "last_seen": "2026-12-25"
    }
   }
  }
