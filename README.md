@@ -53,7 +53,7 @@ A fixed number of days in your configuration changes the result. [The full page]
 Every full run rewrites this part.
 
 <!-- matrix:start -->
-**Last full run: 25 Dec 2026.** 13 ACME clients, 7 servers, 13 TLS clients. "Failed" means failed in our set-up, with these versions.
+**Last full run: 26 Dec 2026.** 13 ACME clients, 7 servers, 13 TLS clients. "Failed" means failed in our set-up, with these versions.
 
 | ACME client | Version | Boulder: get an MTC | Boulder: renew | cactus: get an MTC | cactus: renew | Another way that worked |
 |---|---|---|---|---|---|---|
@@ -101,7 +101,7 @@ Every full run rewrites this part.
 |---|---|---|
 | [Landmark-relative certificate](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/scenarios/landmark-relative/) | not tested | 15 of 17 |
 | [MTC and ECDSA certificate on the same name](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/scenarios/dual-cert/) | 54 of 63 | 54 of 63 |
-| [Renewal while the site is serving](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/scenarios/renewal-while-serving/) | 12 of 17 | 8 of 9 |
+| [Renewal while the site is serving](https://smith-synapsis-ai.github.io/lab-p010-mtc-bench/scenarios/renewal-while-serving/) | 14 of 17 | 8 of 9 |
 <!-- matrix:end -->
 
 ## Test your own client in CI
